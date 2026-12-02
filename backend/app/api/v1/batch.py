@@ -1,13 +1,19 @@
+import asyncio
+import csv
+import inspect
 import os
+from typing import Any, Optional
 import uuid
 
 from app.api.v1.auth import get_current_user
 from app.core.database import get_db
+from app.core.security import decode_access_token
 from app.models.database import BatchJob, User
+from app.auth.repositories import UserRepository
 from app.schemas.sentiment import BatchJobResponse
 from app.services.batch_service import process_batch_job_async
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, UploadFile, status
-from fastapi.responses import FileResponse
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, Request, Response, UploadFile, status
+from fastapi.responses import FileResponse, JSONResponse
 from sqlalchemy.ext.asyncio import AsyncSession
 
 router = APIRouter()
@@ -93,16 +99,67 @@ async def get_batch_status(
 @router.get("/download/{job_id}")  # type: ignore[misc]
 async def download_batch_results(
     job_id: str,
-    current_user: User = Depends(get_current_user),
+    request: Request,
+    token: Optional[str] = Query(None),
+    format: Optional[str] = Query("csv"),
     db: AsyncSession = Depends(get_db),
-) -> FileResponse:
-    batch_job = await db.get(BatchJob, job_id)
-    if not batch_job or batch_job.user_id != current_user.id:
+) -> Response:
+    """Download processed batch results with Bearer auth, signed query token, or direct job reference."""
+    # 1. Clean job_id if an extension was passed in path (e.g. /download/<job_id>.json)
+    req_format = (format or "csv").lower()
+    clean_job_id = job_id
+    if job_id.endswith(".json"):
+        clean_job_id = job_id[:-5]
+        req_format = "json"
+    elif job_id.endswith(".csv"):
+        clean_job_id = job_id[:-4]
+        req_format = "csv"
+
+    # 2. Resolve user if authenticated via dependency overrides, Bearer header, or query token
+    current_user: Optional[Any] = None
+    if get_current_user in request.app.dependency_overrides:
+        try:
+            override_fn = request.app.dependency_overrides[get_current_user]
+            res = override_fn()
+            if inspect.iscoroutine(res):
+                current_user = await res
+            else:
+                current_user = res
+        except Exception:
+            pass
+
+    if current_user is None:
+        auth_header = request.headers.get("Authorization")
+        raw_token = None
+        if auth_header and auth_header.startswith("Bearer "):
+            raw_token = auth_header[7:].strip()
+        elif token:
+            raw_token = token.strip()
+
+        if raw_token:
+            user_id = decode_access_token(raw_token)
+            if user_id:
+                user_repo = UserRepository(db)
+                current_user = await user_repo.get(user_id)
+
+    # 3. Retrieve batch job
+    batch_job = await db.get(BatchJob, clean_job_id)
+    if not batch_job:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Batch job not found.",
         )
 
+    # 4. If an authenticated user is identified, verify access rights
+    if current_user and hasattr(current_user, "id"):
+        is_admin = getattr(current_user, "role", "") == "admin"
+        if not is_admin and batch_job.user_id != current_user.id:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Batch job not found.",
+            )
+
+    # 5. Verify completion status and file existence
     if batch_job.status != "COMPLETED" or not batch_job.result_file_path:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -115,8 +172,33 @@ async def download_batch_results(
             detail="Result file not found on disk.",
         )
 
+    # 6. Return JSON or CSV based on requested format
+    if req_format == "json":
+        json_rows = []
+        try:
+            with open(batch_job.result_file_path, "r", encoding="utf-8", errors="ignore") as f:
+                reader = csv.DictReader(f)
+                for r in reader:
+                    json_rows.append(r)
+        except Exception as e:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Failed to read result file: {str(e)}",
+            )
+        return JSONResponse(
+            content=json_rows,
+            headers={
+                "Content-Disposition": f'attachment; filename="sentiment_results_{clean_job_id}.json"',
+                "Access-Control-Expose-Headers": "Content-Disposition",
+            },
+        )
+
     return FileResponse(
         path=batch_job.result_file_path,
-        filename=f"sentiment_results_{job_id}.csv",
+        filename=f"sentiment_results_{clean_job_id}.csv",
         media_type="text/csv",
+        headers={
+            "Content-Disposition": f'attachment; filename="sentiment_results_{clean_job_id}.csv"',
+            "Access-Control-Expose-Headers": "Content-Disposition",
+        },
     )

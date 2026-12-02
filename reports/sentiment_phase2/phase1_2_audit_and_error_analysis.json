@@ -1,0 +1,869 @@
+{
+  "reproduced_metrics": {
+    "val": {
+      "n": 2121,
+      "accuracy": 0.7388,
+      "macro_f1": 0.725,
+      "weighted_f1": 0.7396,
+      "per_class_f1": {
+        "NEGATIVE": 0.7576,
+        "NEUTRAL": 0.58,
+        "POSITIVE": 0.8375
+      },
+      "confusion_matrix": [
+        [
+          558,
+          174,
+          37
+        ],
+        [
+          120,
+          339,
+          109
+        ],
+        [
+          26,
+          88,
+          670
+        ]
+      ]
+    },
+    "test_combined": {
+      "n": 3232,
+      "accuracy": 0.7438,
+      "macro_f1": 0.7165,
+      "weighted_f1": 0.747,
+      "per_class_f1": {
+        "NEGATIVE": 0.7796,
+        "NEUTRAL": 0.5275,
+        "POSITIVE": 0.8424
+      },
+      "confusion_matrix": [
+        [
+          941,
+          253,
+          59
+        ],
+        [
+          180,
+          407,
+          143
+        ],
+        [
+          40,
+          153,
+          1056
+        ]
+      ]
+    },
+    "test_amazon": {
+      "n": 1022,
+      "accuracy": 0.7896,
+      "macro_f1": 0.791,
+      "weighted_f1": 0.7909,
+      "per_class_f1": {
+        "NEGATIVE": 0.7851,
+        "NEUTRAL": 0.7167,
+        "POSITIVE": 0.8713
+      },
+      "confusion_matrix": [
+        [
+          263,
+          70,
+          8
+        ],
+        [
+          59,
+          253,
+          29
+        ],
+        [
+          7,
+          42,
+          291
+        ]
+      ]
+    },
+    "test_sst5": {
+      "n": 2210,
+      "accuracy": 0.7226,
+      "macro_f1": 0.6592,
+      "weighted_f1": 0.7278,
+      "per_class_f1": {
+        "NEGATIVE": 0.7775,
+        "NEUTRAL": 0.368,
+        "POSITIVE": 0.832
+      },
+      "confusion_matrix": [
+        [
+          678,
+          183,
+          51
+        ],
+        [
+          121,
+          154,
+          114
+        ],
+        [
+          33,
+          111,
+          765
+        ]
+      ]
+    }
+  },
+  "total_test_errors": 828,
+  "error_pair_counts": {
+    "NEUTRAL_to_POSITIVE": 143,
+    "NEGATIVE_to_POSITIVE": 59,
+    "POSITIVE_to_NEUTRAL": 153,
+    "NEGATIVE_to_NEUTRAL": 253,
+    "POSITIVE_to_NEGATIVE": 40,
+    "NEUTRAL_to_NEGATIVE": 180
+  },
+  "error_category_counts": {
+    "sst5_neutral_subjectivity": 104,
+    "contrastive_or_mixed": 240,
+    "ambiguous_low_confidence": 145,
+    "short_sentence": 107,
+    "domain_or_lexical_cue": 87,
+    "negation": 121,
+    "long_review": 16,
+    "amazon_3star_mixed_or_noisy": 8
+  },
+  "representative_errors_by_pair": {
+    "NEUTRAL_to_POSITIVE": [
+      {
+        "text": "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.042,
+          "NEUTRAL": 0.0667,
+          "POSITIVE": 0.8912
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "a cinematic sleeping pill of impressive potency .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0495,
+          "NEUTRAL": 0.063,
+          "POSITIVE": 0.8875
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "short_sentence",
+        "likely_reason": "Short fragment lacks sufficient contextual cues for 3-way disambiguation."
+      },
+      {
+        "text": "a gorgeous , somnolent show that is splendidly mummified and thoroughly unsurprising .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0482,
+          "NEUTRAL": 0.0659,
+          "POSITIVE": 0.8859
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "the film provides some great insight into the neurotic mindset of all comics -- even those who have reached the absolute top of the game .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0403,
+          "NEUTRAL": 0.079,
+          "POSITIVE": 0.8807
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "it 's often infuriatingly glib and posturing , and yet it has been made with great evident care and manages to deliver up the man in a way to arouse further curiosity in even the most unknowing viewer .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0455,
+          "NEUTRAL": 0.0805,
+          "POSITIVE": 0.874
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "engrossing and affecting , if ultimately not quite satisfying .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0428,
+          "NEUTRAL": 0.0836,
+          "POSITIVE": 0.8736
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "even if you feel like you 've seen this movie a thousand times before , it is kind of enjoyable thanks mainly to belushi 's easy-going likableness .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0471,
+          "NEUTRAL": 0.081,
+          "POSITIVE": 0.8719
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "perfectly enjoyable , instantly forgettable , nothing to write home about .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0535,
+          "NEUTRAL": 0.0754,
+          "POSITIVE": 0.8712
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_POSITIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      }
+    ],
+    "NEGATIVE_to_POSITIVE": [
+      {
+        "text": "Spiritual uplifting, every song with Praise & worshiping. Myself",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0442,
+          "NEUTRAL": 0.0697,
+          "POSITIVE": 0.8862
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 1.0,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "short_sentence",
+        "likely_reason": "Short fragment lacks sufficient contextual cues for 3-way disambiguation."
+      },
+      {
+        "text": "Great Gift. Great item. arrived quickly",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.051,
+          "NEUTRAL": 0.0717,
+          "POSITIVE": 0.8773
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 1.0,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "short_sentence",
+        "likely_reason": "Short fragment lacks sufficient contextual cues for 3-way disambiguation."
+      },
+      {
+        "text": "Fast cooking but lots to learn.. I was so excited to receive this product. I had been dreaming of an induction range for years and when we updated our kitchen I thought the time was right. It was a little slow in arriving, but that was just a lesson in patience for me. Two days after it arrived we had modified the cabinet space for it so it would fit and I started cooking on it. I was blown away. So fast. Water started to boil in a fairly large pot in less than a minute and was at full boil in three minutes. I love how easy the cooktop is to clean. Matching the pans to the correct diameter cooking area is easy because you have four different sizes to choose from. The convection oven takes a little getting used to. The waves of heat coming out of the door when I opened it were surprising. And it took forever for it to cool down. I checked and rechecked the controls because it felt like the oven was still on. When I used the oven as a conventional oven I didn't have that problem. Also, a cookie sheet actually blew over the edge of the oven rack when I opened the door using convection. I will probably use the oven in the conventional mode more. It heats up much more quickly than the convection mode too. I say I will probably use that feature because I don't know what will happen after the service technician gets here next week. I read so many reviews on this range and most were good. There will always be some bad reviews, but I wish I had paid more attention and definitely wish I had purchased it locally so I could return it. Just eight days after it arrived the cooktop failed, in the middle of cooking breakfast. The lights came on and blinked and then shut off. Later the same day it was working fine. Still later the problem had returned. Eight days! And during that time we were out of town for three days so it didn't get used at all while we traveled. So really this very expensive induction range lasted all of 5 days and very few meals. I could not be more disappointed. GE will be sending a service technician out next week, but in the meantime, we have no way to cook. Thank heaven that we have a microwave and a toaster oven that can handle most jobs. I would not recommend this range to anyone. Take the bad reviews to heart and stay away! UPDATE: While the GE service man was here we discovered that the problem wasn't in the range, but in the plan placement. By moving a pan less than a quarter of an inch it caused the burner to &#34;catch&#34; or &#34;lose&#34; the pan. You need to be VERY aware of pan size and placement on the top of the range. This can result in not being able to use all the burners if you don't have exactly the right size pan to fit. Yesterday I had to use a much bigger pan than I needed because the smallest burner was already taken and the next size burner would not recognize a small pan. This is explained in the owner's manual, but I didn't realize how precise the size of each pan on each burner has to be. I will probably need to buy a few more pots and pans to accommodate the various size burners.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0482,
+          "NEUTRAL": 0.0747,
+          "POSITIVE": 0.877
+        },
+        "source": "amazon_2023_Appliances",
+        "raw_label": 1.0,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "when the first few villians are introduced as `` spider '' and `` snake '' you know you 're in for a real winner , creativity at its peak .",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0496,
+          "NEUTRAL": 0.0798,
+          "POSITIVE": 0.8706
+        },
+        "source": "sst5",
+        "raw_label": 1,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      },
+      {
+        "text": "there are films that try the patience of even the most cinema-besotted critic -- and this was one of them .",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0521,
+          "NEUTRAL": 0.0956,
+          "POSITIVE": 0.8524
+        },
+        "source": "sst5",
+        "raw_label": 1,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      },
+      {
+        "text": "even die-hard fans of japanese animation ... will find this one a challenge .",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.058,
+          "NEUTRAL": 0.1013,
+          "POSITIVE": 0.8407
+        },
+        "source": "sst5",
+        "raw_label": 0,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      },
+      {
+        "text": "a well acted and well intentioned snoozer .",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.05,
+          "NEUTRAL": 0.1137,
+          "POSITIVE": 0.8363
+        },
+        "source": "sst5",
+        "raw_label": 1,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "short_sentence",
+        "likely_reason": "Short fragment lacks sufficient contextual cues for 3-way disambiguation."
+      },
+      {
+        "text": "on the right track to something that 's creepy and effective ... it 's just going to take more than a man in a bullwinkle costume to get there .",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "POSITIVE",
+        "probabilities": {
+          "NEGATIVE": 0.0558,
+          "NEUTRAL": 0.1109,
+          "POSITIVE": 0.8334
+        },
+        "source": "sst5",
+        "raw_label": 1,
+        "error_pair": "NEGATIVE_to_POSITIVE",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      }
+    ],
+    "NEUTRAL_to_NEGATIVE": [
+      {
+        "text": "Piece of junk and customer service is worthless. Very noisy and the customer service for this unit is absolutely worthless. 4 emails and not a single useful response. Spend a couple of extra dollars and you can get a useful, reliable unit from a different company.",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.883,
+          "NEUTRAL": 0.0658,
+          "POSITIVE": 0.0513
+        },
+        "source": "amazon_2023_Appliances",
+        "raw_label": 3.0,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "the worst kind of independent ; the one where actors play dress down hicks and ponderously mope around trying to strike lightning as captured by their 1970s predecessors",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8819,
+          "NEUTRAL": 0.0634,
+          "POSITIVE": 0.0547
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "feels like the grittiest movie that was ever made for the lifetime cable television network .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8782,
+          "NEUTRAL": 0.0807,
+          "POSITIVE": 0.0411
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "Not worth it!. Jar was half empty, no seal.",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8766,
+          "NEUTRAL": 0.0815,
+          "POSITIVE": 0.0419
+        },
+        "source": "amazon_2023_All_Beauty",
+        "raw_label": 3.0,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "I bought the Thor oven/range that this matches. I eventually had this range hood installed. It looks great. It moves a lot of air. Now let's get down to cases: It's LOUD. VERY LOUD. On the lowest setting. It's LOUD. You can forget about hearing yourself think or carrying on a conversation in the kitchen it's so loud. Worse is that the blue and red LEDs *face the user* and are *bare* meaning you can enjoy macular degeneration from the LED light as you cook. This is, to be charitable, just a bonehead stupid design decision. Really dumb. I'm looking at fabricating an opaque plastic diffuser to make his functional. Harsh, needle-like LED light right in my eyes, at eye level?!?! Who designed this?! The range hood has two lights which produce weak, anemic light which does a poor job of illuminating the range top! It looks palid, washed-out. Again, who designed this? My 20+ year old Sears range hood had a couple of 40-watt incandescent bulbs and I wish this thing came with them, not halogen bulbs or whatever they are. Dismal. Very disappointing. This was not inexpensive. It's loud as heck, it has bare LEDs that shine right in your eyes at eye level. The two bulbs it has are North Korean Prison Camp creepy. I am not particularly happy with this product aside from the fact that it looks good and it does move hot air. Once more, who designed this? Who made these horrible design decisions??",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8737,
+          "NEUTRAL": 0.0876,
+          "POSITIVE": 0.0387
+        },
+        "source": "amazon_2023_Appliances",
+        "raw_label": 3.0,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "-lrb- hawn 's character -rrb- is so bluntly written , without a trace of sentimentality , and so blisteringly defined , that every other character seems overlooked and underwritten .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8721,
+          "NEUTRAL": 0.0782,
+          "POSITIVE": 0.0497
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "this charmless nonsense ensues amid clanging film references that make jay and silent bob 's excellent adventure seem understated .",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8706,
+          "NEUTRAL": 0.0794,
+          "POSITIVE": 0.05
+        },
+        "source": "sst5",
+        "raw_label": 2,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "sst5_neutral_subjectivity",
+        "likely_reason": "SST-5 label 2 contains literary/sarcastic/evaluative movie fragments with high annotator subjectivity."
+      },
+      {
+        "text": "All Email Providers. downloaded for mail and discovered I had an icon for mail already. deleted. when I went to enter info on this app it took me to the web page. I can go their all by myself",
+        "actual_label": "NEUTRAL",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8688,
+          "NEUTRAL": 0.0902,
+          "POSITIVE": 0.041
+        },
+        "source": "amazon_2023_Software",
+        "raw_label": 3.0,
+        "error_pair": "NEUTRAL_to_NEGATIVE",
+        "error_category": "amazon_3star_mixed_or_noisy",
+        "likely_reason": "Amazon 3-star reviews frequently contain strong complaints or praise despite a middle rating."
+      }
+    ],
+    "POSITIVE_to_NEUTRAL": [
+      {
+        "text": "Slightly metallic flavor. Good price and seems to do the job except it leaves behind a slightly metallic taste to the water. 1 filter lasts us about 3-4 months for moderate usage in a 2-person household. That seems really fast to me when other brands have lasted 6 months or more.",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0674,
+          "NEUTRAL": 0.8809,
+          "POSITIVE": 0.0517
+        },
+        "source": "amazon_2023_Appliances",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "long_review",
+        "likely_reason": "Multi-sentence review mixes positive and negative aspects; truncation/pooling dilutes neutral balance."
+      },
+      {
+        "text": "The music from this movie is fabulous. However, .... The music from this movie is fabulous. However, the piece &#34;Mountain Dance' also by Dave G., is not part of this CD. Mountain Dance is played right at the beginning of the movie and played again when she is 'changing clothes'. A bit disappointing; however, the music is lovely.",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0659,
+          "NEUTRAL": 0.8732,
+          "POSITIVE": 0.0609
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "Nice, but not my favorite fragrance and a bit overpriced. This is an expensive facial moisturizer at $60. It comes in a little squeeze tube that has a pump dispenser opening, which are personally my favorite because I think these are just too neat. They claim a visibly smoothing of wrinkles which I personally can\u2019t say that I have seen happening. This moisturizer is light to medium weight and absorbs pretty quickly into the skin. It leaves some residue on the skin. That residue does go away within I would say 15 minutes or so. It has a decent fragrance that reminds me of essential oils, probably because it contains hemp and some other ingredients that would fall into that category that have that kind of fragrance. The scent leaves pretty quickly though. My skin feels nicely moisturized but I didn\u2019t feel like it really did much for wrinkles to be honest. So I can recommend this for a moisturizer but not really for a wrinkle remedy. Downside, it is pretty expensive and I have moisturizers that are less expensive and also have a better fragrance.",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.076,
+          "NEUTRAL": 0.8722,
+          "POSITIVE": 0.0518
+        },
+        "source": "amazon_2023_All_Beauty",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "Average, but Distinctive Vocals Over Decent Urban Girl Pop Music.. UPDATED Dec 6, 2017 FOR GRAMMATICAL AND STRUCTURAL REASONS. My views have significantly changed since the writing of this review, and I am a lot more Biblically grounded now. If you're not a Christian, do not concern yourself with that, just read my original review. ORIGINAL REVIEW 2001: Willa(Amanda) Ford, had one thing other female pop singers at the time didn't have, swagger and confidence. That is ultimately what sank her, that and mediocre material. She had a unique image, but it is too cartoonish to be taken seriously, and after traditional instrumentation and hard urban music took over after the release of this album, she could never even get close to the success of the single, &#34;I Wanna Be Bad&#34;. This isn't the strongest debut, but it works as collection of self-pronounced egotistical fame hungry Amanda Ford's obsession with fame, predating Lady Gaga's debut by 7yrs. Willa was Officially been dubbed the &#34;Bad Girl&#34; in pop music. While not entirely true,but at least she only has one ballad on the this album. For throwaway pop music, this remains an oddity, and one of the more interesting and unlikely outputs of the early 2000's. While nothing original or spectacular, it is brash, rude, cocky, egotistical, and idiosyncratic, with blunt comparisons to artists she never had a hope of competing with. What is interesting is that Amanda co-wrote 9 of the 11 tracks here, including the crude &#34; I Wanna Be Bad&#34;, while not crude enough to cause any rela controversy, it was crude enough to keep it from being a bigger hit.. Willa has more of a distinct personality, confidence, and prowress then most of her peers combined. This album is above average for the time it was released, and while it is by-product of it's time, it remains a highlight in a period littered with albums from faceless and personality-less female pop singers. Give Willa a try if you enjoy early 2000's pop. Just because she doesn't have Christina's power vocals doesn't mean she can't sing or that the music is bad for what it is. Willa has a distinctive, but average vocal range, which gives the sometimes mundane material color. God Bless ~Amy",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0732,
+          "NEUTRAL": 0.8569,
+          "POSITIVE": 0.0698
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "Not bad. Nice mix",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0788,
+          "NEUTRAL": 0.8481,
+          "POSITIVE": 0.0731
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "3 year grandson starts with this one. My 3 year old grandson starts with this one, before moving on to puzzles and such... He LOVES it. I thought he would get tired of it but so far, not. I find myself doodling with it from time to time. It does appear to carry spy or bloatware so that is a bonus too.",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0635,
+          "NEUTRAL": 0.837,
+          "POSITIVE": 0.0995
+        },
+        "source": "amazon_2023_Software",
+        "raw_label": 5.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "Good but not the best collection.. Good but \"16 biggest hits\" is more bang for your buck.",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.1126,
+          "NEUTRAL": 0.8354,
+          "POSITIVE": 0.0519
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "package received much sooner than expected.. I haven't played it yet but it appears to be what I expected.",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.1059,
+          "NEUTRAL": 0.83,
+          "POSITIVE": 0.0641
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 5.0,
+        "error_pair": "POSITIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      }
+    ],
+    "NEGATIVE_to_NEUTRAL": [
+      {
+        "text": "Not very magnetic. I followed the instructions carefully and did not get any magnetic effect. It is kind of pretty and the color does shift somewhat. Amazon refunded my purchase so I am still happy.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0939,
+          "NEUTRAL": 0.8714,
+          "POSITIVE": 0.0347
+        },
+        "source": "amazon_2023_All_Beauty",
+        "raw_label": 2.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "When I buy a game for my Kindle, I am looking for something that will help pass a bit of time when I am stuck in a waiting room, or such. I don't want to devote a lot of time to trying to figure out the game itself. So, this game was not my cup of tea. I am sure that many people will find it good fun and won't mind working out the rules, etc.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0915,
+          "NEUTRAL": 0.8628,
+          "POSITIVE": 0.0457
+        },
+        "source": "amazon_2023_Software",
+        "raw_label": 2.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "Shouldn't Have Bothered. It's a knock off of Ed Murrow's \"I Can Hear It Now.\" Audio is appreciated, though.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0847,
+          "NEUTRAL": 0.8551,
+          "POSITIVE": 0.0602
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 2.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "the plot is straight off the shelf , the performances are television - caliber and the message of providing solace through deception is a little creepy .",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.0748,
+          "NEUTRAL": 0.8503,
+          "POSITIVE": 0.0749
+        },
+        "source": "sst5",
+        "raw_label": 1,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      },
+      {
+        "text": "not my style but her meditation cds are really good. Did not care for the music at all",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.1093,
+          "NEUTRAL": 0.8427,
+          "POSITIVE": 0.048
+        },
+        "source": "amazon_2023_Digital_Music",
+        "raw_label": 2.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "Interesting concept, way overpriced and fell short in my eyes. This is an interesting concept. You get 15 bubble pads in this container. Each pad is dry though when you get them. You can actually slip your fingers into the pad which makes it easier to use these pads. With these pads you can exfoliate so that is in theory nice but I found in execution it just didn't work as well. The pads didn't have a pleasant scent, well they were actually rather scentless so to me that was rather boring. So when you use them you wet the pads and then clean your face with them. I found that there wasn't as many bubbles as I would have expected from a \"bubble pad\" so that to me was disappointing. They overall cleaned my face ok and I found they didn't dry out my face too much. All in all these worked ok but I wasn't too impressed. You can get a bottle of a nice cleanser for the same price or maybe more but that will last you a lot more than just 15 applications! so to me this is way overpriced and a bit of a waste to be honest.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.1083,
+          "NEUTRAL": 0.8402,
+          "POSITIVE": 0.0515
+        },
+        "source": "amazon_2023_All_Beauty",
+        "raw_label": 2.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "Be warned for fine hair!. I love this... however it is a poor design because it pulls at my hair, took me 2 minuets to try and get it out.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.1013,
+          "NEUTRAL": 0.8346,
+          "POSITIVE": 0.0641
+        },
+        "source": "amazon_2023_All_Beauty",
+        "raw_label": 1.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "I don't have thick hair, my hair is on the thinner side and this brush does not penetrate my hair. I have gotten better brushes by Goody. Also, the bristles themselves are very short, which is parts of the problem, if they were longer this would be a nicer brush.",
+        "actual_label": "NEGATIVE",
+        "predicted_label": "NEUTRAL",
+        "probabilities": {
+          "NEGATIVE": 0.1138,
+          "NEUTRAL": 0.8322,
+          "POSITIVE": 0.054
+        },
+        "source": "amazon_2023_All_Beauty",
+        "raw_label": 2.0,
+        "error_pair": "NEGATIVE_to_NEUTRAL",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      }
+    ],
+    "POSITIVE_to_NEGATIVE": [
+      {
+        "text": "never -lrb- sinks -rrb- into exploitation .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8408,
+          "NEUTRAL": 0.1141,
+          "POSITIVE": 0.045
+        },
+        "source": "sst5",
+        "raw_label": 3,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "Need to know what to buy to make this work. What do I have to buy to make this cd to work your help would be great with a regular radio with cd does not work",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8256,
+          "NEUTRAL": 0.1277,
+          "POSITIVE": 0.0467
+        },
+        "source": "amazon_2023_Software",
+        "raw_label": 4.0,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      },
+      {
+        "text": "a pleasurably jacked-up piece of action moviemaking .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.815,
+          "NEUTRAL": 0.1319,
+          "POSITIVE": 0.0531
+        },
+        "source": "sst5",
+        "raw_label": 3,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "short_sentence",
+        "likely_reason": "Short fragment lacks sufficient contextual cues for 3-way disambiguation."
+      },
+      {
+        "text": "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant camp classic .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.8051,
+          "NEUTRAL": 0.1337,
+          "POSITIVE": 0.0612
+        },
+        "source": "sst5",
+        "raw_label": 3,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      },
+      {
+        "text": "gets under the skin of a man who has just lost his wife .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.7899,
+          "NEUTRAL": 0.1553,
+          "POSITIVE": 0.0548
+        },
+        "source": "sst5",
+        "raw_label": 3,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "domain_or_lexical_cue",
+        "likely_reason": "Strong positive/negative lexical tokens override nuanced or neutral context."
+      },
+      {
+        "text": "it is not a mass-market entertainment but an uncompromising attempt by one artist to think about another .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.7603,
+          "NEUTRAL": 0.1758,
+          "POSITIVE": 0.0638
+        },
+        "source": "sst5",
+        "raw_label": 3,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "contrastive_or_mixed",
+        "likely_reason": "Contrastive clause ('but'/'however') splits polarity across clauses; classifier anchors on stronger clause."
+      },
+      {
+        "text": "much monkeyfun for all .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.7416,
+          "NEUTRAL": 0.2032,
+          "POSITIVE": 0.0552
+        },
+        "source": "sst5",
+        "raw_label": 4,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "short_sentence",
+        "likely_reason": "Short fragment lacks sufficient contextual cues for 3-way disambiguation."
+      },
+      {
+        "text": "that zhang would make such a strainingly cute film -- with a blind orphan at its center , no less -- indicates where his ambitions have wandered .",
+        "actual_label": "POSITIVE",
+        "predicted_label": "NEGATIVE",
+        "probabilities": {
+          "NEGATIVE": 0.7329,
+          "NEUTRAL": 0.2142,
+          "POSITIVE": 0.0529
+        },
+        "source": "sst5",
+        "raw_label": 3,
+        "error_pair": "POSITIVE_to_NEGATIVE",
+        "error_category": "negation",
+        "likely_reason": "Negation scope alters sentiment polarity of positive/negative lexical anchors."
+      }
+    ]
+  }
+}

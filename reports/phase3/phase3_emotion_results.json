@@ -1,0 +1,377 @@
+{
+  "dataset_audit": {
+    "source": "google-research-datasets/go_emotions (simplified, Apache-2.0)",
+    "train_raw": 43410,
+    "train_leak_removed": 445,
+    "train_final": 42965,
+    "val": 5426,
+    "test": 5427
+  },
+  "existing_default_th_test": {
+    "micro_f1": 0.5834,
+    "macro_f1": 0.5035,
+    "hamming_loss": 0.0388,
+    "mean_brier": 0.0235
+  },
+  "existing_val_recal_th_test": {
+    "micro_f1": 0.6025,
+    "macro_f1": 0.5064,
+    "hamming_loss": 0.0366,
+    "mean_brier": 0.0235
+  },
+  "v3_roberta": {
+    "best_epoch": 4,
+    "elapsed_seconds": 1063.61,
+    "calibrated_thresholds": {
+      "admiration": 0.65,
+      "amusement": 0.7,
+      "anger": 0.65,
+      "annoyance": 0.6,
+      "approval": 0.45,
+      "caring": 0.7,
+      "confusion": 0.65,
+      "curiosity": 0.7,
+      "desire": 0.6,
+      "disappointment": 0.6,
+      "disapproval": 0.6,
+      "disgust": 0.5,
+      "embarrassment": 0.65,
+      "excitement": 0.65,
+      "fear": 0.65,
+      "gratitude": 0.65,
+      "grief": 0.2,
+      "joy": 0.7,
+      "love": 0.65,
+      "nervousness": 0.65,
+      "optimism": 0.6,
+      "pride": 0.3,
+      "realization": 0.7,
+      "relief": 0.5,
+      "remorse": 0.7,
+      "sadness": 0.7,
+      "surprise": 0.65,
+      "neutral": 0.35
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.3495,
+        "val_micro_f1": 0.5909,
+        "val_macro_f1": 0.4914
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.218,
+        "val_micro_f1": 0.6056,
+        "val_macro_f1": 0.5305
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.1895,
+        "val_micro_f1": 0.6086,
+        "val_macro_f1": 0.5406
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.1721,
+        "val_micro_f1": 0.611,
+        "val_macro_f1": 0.5477
+      }
+    ],
+    "test_metrics": {
+      "micro_f1": 0.6069,
+      "macro_f1": 0.513,
+      "hamming_loss": 0.0362,
+      "mean_brier": 0.0309
+    },
+    "test_per_label": {
+      "admiration": {
+        "p": 0.6667,
+        "r": 0.7619,
+        "f1": 0.7111,
+        "sup": 504
+      },
+      "amusement": {
+        "p": 0.7625,
+        "r": 0.9242,
+        "f1": 0.8356,
+        "sup": 264
+      },
+      "anger": {
+        "p": 0.4416,
+        "r": 0.6111,
+        "f1": 0.5127,
+        "sup": 198
+      },
+      "annoyance": {
+        "p": 0.3469,
+        "r": 0.4531,
+        "f1": 0.393,
+        "sup": 320
+      },
+      "approval": {
+        "p": 0.3664,
+        "r": 0.547,
+        "f1": 0.4389,
+        "sup": 351
+      },
+      "caring": {
+        "p": 0.3937,
+        "r": 0.4667,
+        "f1": 0.4271,
+        "sup": 135
+      },
+      "confusion": {
+        "p": 0.3716,
+        "r": 0.5294,
+        "f1": 0.4367,
+        "sup": 153
+      },
+      "curiosity": {
+        "p": 0.508,
+        "r": 0.6725,
+        "f1": 0.5788,
+        "sup": 284
+      },
+      "desire": {
+        "p": 0.5942,
+        "r": 0.494,
+        "f1": 0.5395,
+        "sup": 83
+      },
+      "disappointment": {
+        "p": 0.3115,
+        "r": 0.3775,
+        "f1": 0.3413,
+        "sup": 151
+      },
+      "disapproval": {
+        "p": 0.3803,
+        "r": 0.5056,
+        "f1": 0.4341,
+        "sup": 267
+      },
+      "disgust": {
+        "p": 0.4121,
+        "r": 0.6098,
+        "f1": 0.4918,
+        "sup": 123
+      },
+      "embarrassment": {
+        "p": 0.5926,
+        "r": 0.4324,
+        "f1": 0.5,
+        "sup": 37
+      },
+      "excitement": {
+        "p": 0.3982,
+        "r": 0.4369,
+        "f1": 0.4167,
+        "sup": 103
+      },
+      "fear": {
+        "p": 0.5225,
+        "r": 0.7436,
+        "f1": 0.6138,
+        "sup": 78
+      },
+      "gratitude": {
+        "p": 0.9104,
+        "r": 0.9233,
+        "f1": 0.9168,
+        "sup": 352
+      },
+      "grief": {
+        "p": 0.0833,
+        "r": 0.1667,
+        "f1": 0.1111,
+        "sup": 6
+      },
+      "joy": {
+        "p": 0.587,
+        "r": 0.6708,
+        "f1": 0.6261,
+        "sup": 161
+      },
+      "love": {
+        "p": 0.727,
+        "r": 0.895,
+        "f1": 0.8023,
+        "sup": 238
+      },
+      "nervousness": {
+        "p": 0.4375,
+        "r": 0.3043,
+        "f1": 0.359,
+        "sup": 23
+      },
+      "optimism": {
+        "p": 0.5,
+        "r": 0.5968,
+        "f1": 0.5441,
+        "sup": 186
+      },
+      "pride": {
+        "p": 0.6667,
+        "r": 0.375,
+        "f1": 0.48,
+        "sup": 16
+      },
+      "realization": {
+        "p": 0.3699,
+        "r": 0.1862,
+        "f1": 0.2477,
+        "sup": 145
+      },
+      "relief": {
+        "p": 0.2,
+        "r": 0.0909,
+        "f1": 0.125,
+        "sup": 11
+      },
+      "remorse": {
+        "p": 0.5568,
+        "r": 0.875,
+        "f1": 0.6806,
+        "sup": 56
+      },
+      "sadness": {
+        "p": 0.466,
+        "r": 0.6154,
+        "f1": 0.5304,
+        "sup": 156
+      },
+      "surprise": {
+        "p": 0.5172,
+        "r": 0.6383,
+        "f1": 0.5714,
+        "sup": 141
+      },
+      "neutral": {
+        "p": 0.6415,
+        "r": 0.7661,
+        "f1": 0.6983,
+        "sup": 1787
+      }
+    },
+    "hard_examples": [
+      {
+        "text": "The product arrived broken and customer support refused to refund my money!",
+        "expected_any": [
+          "anger",
+          "annoyance",
+          "disappointment",
+          "disapproval"
+        ],
+        "detected": [
+          {
+            "label": "disappointment",
+            "prob": 0.8538
+          }
+        ]
+      },
+      {
+        "text": "I was disappointed with the battery life, though the screen is nice.",
+        "expected_any": [
+          "disappointment",
+          "admiration",
+          "approval"
+        ],
+        "detected": [
+          {
+            "label": "disappointment",
+            "prob": 0.9047
+          }
+        ]
+      },
+      {
+        "text": "Thank you so much for the fast replacement, that fixed everything!",
+        "expected_any": [
+          "gratitude",
+          "relief",
+          "joy"
+        ],
+        "detected": [
+          {
+            "label": "gratitude",
+            "prob": 0.9849
+          }
+        ]
+      },
+      {
+        "text": "The package arrived yesterday afternoon.",
+        "expected_any": [
+          "neutral"
+        ],
+        "detected": [
+          {
+            "label": "neutral",
+            "prob": 0.9254
+          }
+        ]
+      },
+      {
+        "text": "I am worried this charger might overheat overnight.",
+        "expected_any": [
+          "fear",
+          "nervousness"
+        ],
+        "detected": [
+          {
+            "label": "fear",
+            "prob": 0.9443
+          },
+          {
+            "label": "nervousness",
+            "prob": 0.7507
+          }
+        ]
+      },
+      {
+        "text": "Wait, I didn't realize it needed a separate adapter.",
+        "expected_any": [
+          "realization",
+          "confusion",
+          "surprise"
+        ],
+        "detected": [
+          {
+            "label": "realization",
+            "prob": 0.9415
+          }
+        ]
+      },
+      {
+        "text": "I love how quiet and fast this laptop runs!",
+        "expected_any": [
+          "love",
+          "joy",
+          "admiration"
+        ],
+        "detected": [
+          {
+            "label": "love",
+            "prob": 0.9636
+          }
+        ]
+      },
+      {
+        "text": "Not bad at all, actually works quite well for the price.",
+        "expected_any": [
+          "approval",
+          "admiration"
+        ],
+        "detected": [
+          {
+            "label": "admiration",
+            "prob": 0.8816
+          },
+          {
+            "label": "approval",
+            "prob": 0.6153
+          }
+        ]
+      }
+    ]
+  }
+}

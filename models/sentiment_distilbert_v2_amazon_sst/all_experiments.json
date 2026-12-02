@@ -1,0 +1,182 @@
+[
+  {
+    "exp_name": "exp1_lr2e5_ls005",
+    "base_model": "distilbert-base-uncased",
+    "lr": 2e-05,
+    "epochs_configured": 4,
+    "best_epoch": 4,
+    "label_smoothing": 0.05,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "effective_batch_size": 32,
+    "max_length": 256,
+    "fp16": true,
+    "seed": 42,
+    "elapsed_seconds": 558.52,
+    "best_val_metrics": {
+      "loss": 0.8055,
+      "accuracy": 0.7393,
+      "macro_f1": 0.7254,
+      "weighted_f1": 0.74,
+      "macro_precision": 0.7263,
+      "macro_recall": 0.7261,
+      "per_class_f1": {
+        "NEGATIVE": 0.7576,
+        "NEUTRAL": 0.5805,
+        "POSITIVE": 0.8382
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.8345,
+        "loss": 0.7233,
+        "accuracy": 0.7374,
+        "macro_f1": 0.7063,
+        "weighted_f1": 0.725,
+        "macro_precision": 0.7184,
+        "macro_recall": 0.7101,
+        "per_class_f1": {
+          "NEGATIVE": 0.7759,
+          "NEUTRAL": 0.5172,
+          "POSITIVE": 0.8256
+        }
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.6308,
+        "loss": 0.7463,
+        "accuracy": 0.7303,
+        "macro_f1": 0.7135,
+        "weighted_f1": 0.7284,
+        "macro_precision": 0.7169,
+        "macro_recall": 0.7151,
+        "per_class_f1": {
+          "NEGATIVE": 0.7455,
+          "NEUTRAL": 0.5649,
+          "POSITIVE": 0.8301
+        }
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.5211,
+        "loss": 0.7684,
+        "accuracy": 0.7336,
+        "macro_f1": 0.72,
+        "weighted_f1": 0.7342,
+        "macro_precision": 0.7223,
+        "macro_recall": 0.721,
+        "per_class_f1": {
+          "NEGATIVE": 0.7517,
+          "NEUTRAL": 0.5782,
+          "POSITIVE": 0.83
+        }
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.4427,
+        "loss": 0.8055,
+        "accuracy": 0.7393,
+        "macro_f1": 0.7254,
+        "weighted_f1": 0.74,
+        "macro_precision": 0.7263,
+        "macro_recall": 0.7261,
+        "per_class_f1": {
+          "NEGATIVE": 0.7576,
+          "NEUTRAL": 0.5805,
+          "POSITIVE": 0.8382
+        }
+      }
+    ]
+  },
+  {
+    "exp_name": "exp2_lr3e5_ls000",
+    "base_model": "distilbert-base-uncased",
+    "lr": 3e-05,
+    "epochs_configured": 4,
+    "best_epoch": 3,
+    "label_smoothing": 0.0,
+    "batch_size": 16,
+    "grad_accum": 2,
+    "effective_batch_size": 32,
+    "max_length": 256,
+    "fp16": true,
+    "seed": 42,
+    "elapsed_seconds": 554.69,
+    "best_val_metrics": {
+      "loss": 0.7806,
+      "accuracy": 0.7355,
+      "macro_f1": 0.7215,
+      "weighted_f1": 0.736,
+      "macro_precision": 0.7244,
+      "macro_recall": 0.7227,
+      "per_class_f1": {
+        "NEGATIVE": 0.7514,
+        "NEUTRAL": 0.5768,
+        "POSITIVE": 0.8363
+      }
+    },
+    "history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.7814,
+        "loss": 0.6797,
+        "accuracy": 0.744,
+        "macro_f1": 0.7111,
+        "weighted_f1": 0.7299,
+        "macro_precision": 0.7286,
+        "macro_recall": 0.7155,
+        "per_class_f1": {
+          "NEGATIVE": 0.7843,
+          "NEUTRAL": 0.5214,
+          "POSITIVE": 0.8277
+        }
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.5356,
+        "loss": 0.7183,
+        "accuracy": 0.7355,
+        "macro_f1": 0.7175,
+        "weighted_f1": 0.7323,
+        "macro_precision": 0.7217,
+        "macro_recall": 0.7193,
+        "per_class_f1": {
+          "NEGATIVE": 0.7488,
+          "NEUTRAL": 0.5696,
+          "POSITIVE": 0.834
+        }
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.3698,
+        "loss": 0.7806,
+        "accuracy": 0.7355,
+        "macro_f1": 0.7215,
+        "weighted_f1": 0.736,
+        "macro_precision": 0.7244,
+        "macro_recall": 0.7227,
+        "per_class_f1": {
+          "NEGATIVE": 0.7514,
+          "NEUTRAL": 0.5768,
+          "POSITIVE": 0.8363
+        }
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.251,
+        "loss": 0.8712,
+        "accuracy": 0.7284,
+        "macro_f1": 0.7134,
+        "weighted_f1": 0.7296,
+        "macro_precision": 0.714,
+        "macro_recall": 0.7135,
+        "per_class_f1": {
+          "NEGATIVE": 0.7601,
+          "NEUTRAL": 0.5511,
+          "POSITIVE": 0.829
+        }
+      }
+    ]
+  }
+]

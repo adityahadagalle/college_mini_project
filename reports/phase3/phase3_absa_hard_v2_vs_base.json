@@ -1,0 +1,243 @@
+[
+  {
+    "text": "The battery life is great, but the plastic quality feels cheap.",
+    "expected": [
+      [
+        "battery life",
+        "POSITIVE"
+      ],
+      [
+        "plastic quality",
+        "NEGATIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "battery life",
+        "POSITIVE"
+      ],
+      [
+        "plastic quality",
+        "NEGATIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "battery life",
+        "POSITIVE"
+      ],
+      [
+        "plastic quality",
+        "NEGATIVE"
+      ]
+    ]
+  },
+  {
+    "text": "Fast charging works well, though the screen brightness is disappointing.",
+    "expected": [
+      [
+        "fast charging",
+        "POSITIVE"
+      ],
+      [
+        "screen brightness",
+        "NEGATIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "Fast charging",
+        "POSITIVE"
+      ],
+      [
+        "screen brightness",
+        "NEGATIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "Fast charging",
+        "POSITIVE"
+      ],
+      [
+        "screen brightness",
+        "NEGATIVE"
+      ]
+    ]
+  },
+  {
+    "text": "Delivery was delayed by a week and customer support never replied.",
+    "expected": [
+      [
+        "delivery",
+        "NEGATIVE"
+      ],
+      [
+        "customer support",
+        "NEGATIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "Delivery",
+        "NEGATIVE"
+      ],
+      [
+        "customer support",
+        "NEGATIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "Delivery",
+        "NEGATIVE"
+      ],
+      [
+        "customer support",
+        "NEGATIVE"
+      ]
+    ]
+  },
+  {
+    "text": "The product arrived yesterday.",
+    "expected": [],
+    "base_alsc": [],
+    "v2_alsc": []
+  },
+  {
+    "text": "I love the build quality, camera, and audio, yet the price is too high.",
+    "expected": [
+      [
+        "build quality",
+        "POSITIVE"
+      ],
+      [
+        "camera",
+        "POSITIVE"
+      ],
+      [
+        "audio",
+        "POSITIVE"
+      ],
+      [
+        "price",
+        "NEGATIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "build quality",
+        "POSITIVE"
+      ],
+      [
+        "camera",
+        "POSITIVE"
+      ],
+      [
+        "audio",
+        "POSITIVE"
+      ],
+      [
+        "price",
+        "NEGATIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "build quality",
+        "POSITIVE"
+      ],
+      [
+        "camera",
+        "POSITIVE"
+      ],
+      [
+        "audio",
+        "POSITIVE"
+      ],
+      [
+        "price",
+        "NEGATIVE"
+      ]
+    ]
+  },
+  {
+    "text": "The new update fixed the crash bug, although startup is still slow.",
+    "expected": [
+      [
+        "update",
+        "POSITIVE"
+      ],
+      [
+        "startup",
+        "NEGATIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "startup",
+        "NEGATIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "startup",
+        "NEGATIVE"
+      ]
+    ]
+  },
+  {
+    "text": "The laptop is not bad, and the keyboard is surprisingly comfortable.",
+    "expected": [
+      [
+        "keyboard",
+        "POSITIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "keyboard",
+        "POSITIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "keyboard",
+        "POSITIVE"
+      ]
+    ]
+  },
+  {
+    "text": "Sound quality is crisp, however Bluetooth connectivity drops constantly.",
+    "expected": [
+      [
+        "sound quality",
+        "POSITIVE"
+      ],
+      [
+        "bluetooth connectivity",
+        "NEGATIVE"
+      ]
+    ],
+    "base_alsc": [
+      [
+        "Sound quality",
+        "POSITIVE"
+      ],
+      [
+        "Bluetooth connectivity",
+        "POSITIVE"
+      ]
+    ],
+    "v2_alsc": [
+      [
+        "Sound quality",
+        "POSITIVE"
+      ],
+      [
+        "Bluetooth connectivity",
+        "NEGATIVE"
+      ]
+    ]
+  }
+]

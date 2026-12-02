@@ -1,0 +1,1236 @@
+{
+  "unseen_corpus": {
+    "n": 120,
+    "categories": {
+      "Electronics": 54,
+      "Home_and_Kitchen": 54,
+      "Video_Games": 12
+    },
+    "leakage_overlap": 0
+  },
+  "sentiment": {
+    "production_model": {
+      "dir": "models\\sentiment_roberta_v3_amazon_sst",
+      "name": "roberta-base-amazon-sst5-v3",
+      "version": "3.0.0"
+    },
+    "ood_amazon_120_roberta_v3": {
+      "n": 120,
+      "accuracy": 0.8,
+      "macro_f1": 0.8012,
+      "per_class_f1": {
+        "NEGATIVE": 0.7848,
+        "NEUTRAL": 0.7073,
+        "POSITIVE": 0.9114
+      },
+      "confusion_matrix": [
+        [
+          31,
+          9,
+          0
+        ],
+        [
+          8,
+          29,
+          3
+        ],
+        [
+          0,
+          4,
+          36
+        ]
+      ],
+      "mean_confidence": 0.7836,
+      "uncertain_pct": 15.0,
+      "sample_errors": [
+        {
+          "text": "This devices brought my wifi network to its knees. Not sure why this has good reviews. My devices had a hard time connecting. And even if my devices weren't connected it would hog a bunch of bandwidth and slow the whole ",
+          "category": "Electronics",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6181,
+          "is_uncertain": false
+        },
+        {
+          "text": "Disappointed. Not very accurate in tracking steps taken. Wrist band started coming off after 3 months of use.",
+          "category": "Electronics",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.545,
+          "is_uncertain": true
+        },
+        {
+          "text": "Doesn't have NFC as stated!. Works well enough, microphone and pairing work well. But does not have NFC. This would be ok if the price wasn't so high and it wasn't advertised as having it.<br />I contacted their support ",
+          "category": "Electronics",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.7511,
+          "is_uncertain": false
+        },
+        {
+          "text": "Lid very loose- needs a gasket imo. Small base.. [[VIDEOID:c87e962bc893a948856b0f1b285ce6cc]] I wanted to love this bc I previously bought a matching turquoise teapot, but the loose lid (defective or design flaw? Idk) on",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.4902,
+          "is_uncertain": true
+        },
+        {
+          "text": "Cute. BUT. Stuck together. These are cute but I worried and it happened as other reviewers stated quite a few were very stuck together and ruined them even gently trying to separate. The few that remained I just used dec",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6716,
+          "is_uncertain": false
+        },
+        {
+          "text": "I love the color but the candle is so small!",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.7062,
+          "is_uncertain": false
+        },
+        {
+          "text": "It\u2019ll do the trick but I would t recommend this pillow. Very little stuffing inside. Will be okay for an ornamental pillow",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.8609,
+          "is_uncertain": false
+        },
+        {
+          "text": "Cheap product. These are cheap bowls and came with a couple scratches on the \u201ccopper\u201d coating. They will definitely scratch off more with time. 4 bowls for $20 isn\u2019t bad though. You get what you pay for.",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6083,
+          "is_uncertain": false
+        },
+        {
+          "text": "Different styles depending on size and not blackout. I ordered two different sizes of these curtains for different windows and they cane with different tps for the curtain hangers... one has just a loop for a rod and one",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5104,
+          "is_uncertain": true
+        },
+        {
+          "text": "Smells like gasoline! Going back!. First & most offensive: they reek of gasoline so if you are sensitive/allergic to petroleum products like I am you will want to pass on these. Second: the phone adapter is useless as-is",
+          "category": "Electronics",
+          "actual": "NEUTRAL",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8699,
+          "is_uncertain": false
+        },
+        {
+          "text": "I love the colors & systles of the mugs, but they were smaller in size that I was anticipating. They are a great size for kids though. The stand was a bit cheap too, but has no problem holding them.",
+          "category": "Home_and_Kitchen",
+          "actual": "NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.5996,
+          "is_uncertain": true
+        },
+        {
+          "text": "Mine was warped.. My pan arrived but got put away so, I didn't use it for a while. I have a smoothtop cooking surface (not gas) and the pan would twirl because it never sat flat. It was warped from day one. After using i",
+          "category": "Home_and_Kitchen",
+          "actual": "NEUTRAL",
+          "predicted": "NEGATIVE",
+          "confidence": 0.7775,
+          "is_uncertain": false
+        }
+      ]
+    },
+    "ood_amazon_120_distilbert_v2": {
+      "n": 120,
+      "accuracy": 0.8,
+      "macro_f1": 0.8026,
+      "per_class_f1": {
+        "NEGATIVE": 0.7692,
+        "NEUTRAL": 0.7294,
+        "POSITIVE": 0.9091
+      },
+      "confusion_matrix": [
+        [
+          30,
+          9,
+          1
+        ],
+        [
+          8,
+          31,
+          1
+        ],
+        [
+          0,
+          5,
+          35
+        ]
+      ],
+      "mean_confidence": 0.7815,
+      "uncertain_pct": 14.17,
+      "sample_errors": [
+        {
+          "text": "This devices brought my wifi network to its knees. Not sure why this has good reviews. My devices had a hard time connecting. And even if my devices weren't connected it would hog a bunch of bandwidth and slow the whole ",
+          "category": "Electronics",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6656,
+          "is_uncertain": false
+        },
+        {
+          "text": "This thing has a mind of its own\u2026... This cameras seems to focus on what \u201cit\u201d wants. I will try to capture and watch an area by moving the cameras visual area using the app but it will quickly return to another area. Not",
+          "category": "Electronics",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5755,
+          "is_uncertain": true
+        },
+        {
+          "text": "Doesn't have NFC as stated!. Works well enough, microphone and pairing work well. But does not have NFC. This would be ok if the price wasn't so high and it wasn't advertised as having it.<br />I contacted their support ",
+          "category": "Electronics",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.8462,
+          "is_uncertain": false
+        },
+        {
+          "text": "Lid very loose- needs a gasket imo. Small base.. [[VIDEOID:c87e962bc893a948856b0f1b285ce6cc]] I wanted to love this bc I previously bought a matching turquoise teapot, but the loose lid (defective or design flaw? Idk) on",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.534,
+          "is_uncertain": true
+        },
+        {
+          "text": "Reduced 5 stars to 1. Dryer/Fire risk! Previously I wrote a lovely glowing review for this comforter. Even tho it is a comforter I had covered it with a cotton duvet cover so this is the first time since my purchase that",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.8288,
+          "is_uncertain": false
+        },
+        {
+          "text": "Pls fix this!!. Dries rice out in less than 24 hrs. my last Zojirushi was absolutely fantastic. I bought it 15 years ago. It lasted about 13 years. I did not hesitate to buy another one. They missed the mark with the hea",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.792,
+          "is_uncertain": false
+        },
+        {
+          "text": "I love the color but the candle is so small!",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.6592,
+          "is_uncertain": false
+        },
+        {
+          "text": "It\u2019ll do the trick but I would t recommend this pillow. Very little stuffing inside. Will be okay for an ornamental pillow",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.789,
+          "is_uncertain": false
+        },
+        {
+          "text": "Different styles depending on size and not blackout. I ordered two different sizes of these curtains for different windows and they cane with different tps for the curtain hangers... one has just a loop for a rod and one",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.8153,
+          "is_uncertain": false
+        },
+        {
+          "text": "Pricey for one time use.. It is not sturdy. Intended for one time use.",
+          "category": "Home_and_Kitchen",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5233,
+          "is_uncertain": true
+        },
+        {
+          "text": "Smells like gasoline! Going back!. First & most offensive: they reek of gasoline so if you are sensitive/allergic to petroleum products like I am you will want to pass on these. Second: the phone adapter is useless as-is",
+          "category": "Electronics",
+          "actual": "NEUTRAL",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8685,
+          "is_uncertain": false
+        },
+        {
+          "text": "Great tv it\u2019s just too wide to fit on the chest I was going to set it on. I returned it because it was too wide for the chest I was going to set it on\u2026.",
+          "category": "Electronics",
+          "actual": "NEUTRAL",
+          "predicted": "NEGATIVE",
+          "confidence": 0.5986,
+          "is_uncertain": true
+        }
+      ]
+    },
+    "diagnostic_10_roberta_v3": {
+      "n": 10,
+      "accuracy": 0.7,
+      "macro_f1": 0.6556,
+      "per_class_f1": {
+        "NEGATIVE": 0.5,
+        "NEUTRAL": 0.8,
+        "POSITIVE": 0.6667
+      },
+      "confusion_matrix": [
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          4,
+          0
+        ],
+        [
+          1,
+          1,
+          2
+        ]
+      ],
+      "mean_confidence": 0.6778,
+      "uncertain_pct": 20.0,
+      "sample_errors": [
+        {
+          "text": "The product is cheap and affordable.",
+          "category": "implicit_positive_lexical",
+          "actual": "POSITIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.4892,
+          "is_uncertain": true
+        },
+        {
+          "text": "The product is cheap, but the quality is excellent.",
+          "category": "contrastive_positive",
+          "actual": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5241,
+          "is_uncertain": true
+        },
+        {
+          "text": "Oh great, another cracked screen right out of the box, just what I needed!",
+          "category": "sarcasm_negative",
+          "actual": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6107,
+          "is_uncertain": false
+        }
+      ]
+    },
+    "diagnostic_10_distilbert_v2": {
+      "n": 10,
+      "accuracy": 0.6,
+      "macro_f1": 0.6444,
+      "per_class_f1": {
+        "NEGATIVE": 1.0,
+        "NEUTRAL": 0.6,
+        "POSITIVE": 0.3333
+      },
+      "confusion_matrix": [
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          0,
+          3,
+          1
+        ]
+      ],
+      "mean_confidence": 0.6374,
+      "uncertain_pct": 40.0,
+      "sample_errors": [
+        {
+          "text": "The product is cheap and affordable.",
+          "category": "implicit_positive_lexical",
+          "actual": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6487,
+          "is_uncertain": false
+        },
+        {
+          "text": "I expected better quality, but it works fine.",
+          "category": "mixed_neutral",
+          "actual": "NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.5995,
+          "is_uncertain": true
+        },
+        {
+          "text": "Compared to the previous model, this one loads twice as fast.",
+          "category": "comparative_positive",
+          "actual": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.4318,
+          "is_uncertain": true
+        },
+        {
+          "text": "Not bad at all, actually quite comfortable for long flights.",
+          "category": "litotes_positive",
+          "actual": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.7677,
+          "is_uncertain": false
+        }
+      ]
+    }
+  },
+  "absa": {
+    "production_model": {
+      "ate_dir": "models/absa/ate",
+      "alsc_dir": "models/absa/alsc",
+      "version": "v2.0.0"
+    },
+    "mams_100_ate": {
+      "precision": 0.7112,
+      "recall": 0.6203,
+      "f1": 0.6626,
+      "tp": 165,
+      "fp": 67,
+      "fn": 101
+    },
+    "mams_100_alsc": {
+      "n_aspects": 266,
+      "accuracy": 0.8609,
+      "macro_f1": 0.859,
+      "confusion_matrix": [
+        [
+          56,
+          7,
+          2
+        ],
+        [
+          6,
+          104,
+          8
+        ],
+        [
+          4,
+          10,
+          69
+        ]
+      ]
+    },
+    "unseen_product_joint": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.9474,
+      "details": [
+        {
+          "text": "The battery life is great, but the plastic quality feels cheap.",
+          "expected": [
+            [
+              "battery life",
+              "POSITIVE"
+            ],
+            [
+              "plastic quality",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "battery life",
+              "polarity": "POSITIVE",
+              "conf": 0.9814
+            },
+            {
+              "term": "plastic quality",
+              "polarity": "NEGATIVE",
+              "conf": 0.9849
+            }
+          ]
+        },
+        {
+          "text": "Fast charging works well, though the screen brightness is disappointing.",
+          "expected": [
+            [
+              "fast charging",
+              "POSITIVE"
+            ],
+            [
+              "screen brightness",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "Fast charging",
+              "polarity": "POSITIVE",
+              "conf": 0.9858
+            },
+            {
+              "term": "screen brightness",
+              "polarity": "NEGATIVE",
+              "conf": 0.9839
+            }
+          ]
+        },
+        {
+          "text": "Delivery was delayed by a week and customer support never replied.",
+          "expected": [
+            [
+              "delivery",
+              "NEGATIVE"
+            ],
+            [
+              "customer support",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "Delivery",
+              "polarity": "NEGATIVE",
+              "conf": 0.9717
+            },
+            {
+              "term": "customer support",
+              "polarity": "NEGATIVE",
+              "conf": 0.9878
+            }
+          ]
+        },
+        {
+          "text": "I love the build quality, camera, and audio, yet the price is too high.",
+          "expected": [
+            [
+              "build quality",
+              "POSITIVE"
+            ],
+            [
+              "camera",
+              "POSITIVE"
+            ],
+            [
+              "audio",
+              "POSITIVE"
+            ],
+            [
+              "price",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "build quality",
+              "polarity": "POSITIVE",
+              "conf": 0.9805
+            },
+            {
+              "term": "camera",
+              "polarity": "POSITIVE",
+              "conf": 0.9771
+            },
+            {
+              "term": "audio",
+              "polarity": "POSITIVE",
+              "conf": 0.9712
+            },
+            {
+              "term": "price",
+              "polarity": "NEGATIVE",
+              "conf": 0.9712
+            }
+          ]
+        },
+        {
+          "text": "Sound quality is crisp, however Bluetooth connectivity drops constantly.",
+          "expected": [
+            [
+              "sound quality",
+              "POSITIVE"
+            ],
+            [
+              "bluetooth connectivity",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "Sound quality",
+              "polarity": "POSITIVE",
+              "conf": 0.9863
+            },
+            {
+              "term": "Bluetooth connectivity",
+              "polarity": "NEGATIVE",
+              "conf": 0.9849
+            }
+          ]
+        },
+        {
+          "text": "The keyboard is comfortable and quiet, while the trackpad feels stiff.",
+          "expected": [
+            [
+              "keyboard",
+              "POSITIVE"
+            ],
+            [
+              "trackpad",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "keyboard",
+              "polarity": "POSITIVE",
+              "conf": 0.9824
+            },
+            {
+              "term": "trackpad",
+              "polarity": "NEGATIVE",
+              "conf": 0.9844
+            }
+          ]
+        },
+        {
+          "text": "Setup was effortless, though the mobile app crashes on login.",
+          "expected": [
+            [
+              "setup",
+              "POSITIVE"
+            ],
+            [
+              "mobile app",
+              "NEGATIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "Setup",
+              "polarity": "POSITIVE",
+              "conf": 0.9844
+            }
+          ]
+        },
+        {
+          "text": "The product arrived yesterday.",
+          "expected": [],
+          "predicted": []
+        },
+        {
+          "text": "The cooling fan is loud, but thermal performance stays steady under load.",
+          "expected": [
+            [
+              "cooling fan",
+              "NEGATIVE"
+            ],
+            [
+              "thermal performance",
+              "POSITIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "cooling fan",
+              "polarity": "NEGATIVE",
+              "conf": 0.9766
+            },
+            {
+              "term": "thermal performance",
+              "polarity": "POSITIVE",
+              "conf": 0.979
+            }
+          ]
+        },
+        {
+          "text": "Packaging was torn, yet the headphones inside work fine.",
+          "expected": [
+            [
+              "packaging",
+              "NEGATIVE"
+            ],
+            [
+              "headphones",
+              "POSITIVE"
+            ]
+          ],
+          "predicted": [
+            {
+              "term": "Packaging",
+              "polarity": "NEGATIVE",
+              "conf": 0.9824
+            }
+          ]
+        }
+      ]
+    },
+    "sample_ate_errors": [
+      {
+        "text": "The food was served promptly but the meal wasn't rushed - we had plenty of time to enjoy the appetizers and our entrees as well as sit and chat while finishing up our drinks even after we paid.",
+        "gt": [
+          "appetizers",
+          "food",
+          "served"
+        ],
+        "pred": [
+          "appetizers",
+          "drinks",
+          "entrees",
+          "food",
+          "meal",
+          "served"
+        ]
+      },
+      {
+        "text": "When I got home, there was a message on the machine because the owner realized that our waitress forgot to charge us for our wine.",
+        "gt": [
+          "owner",
+          "waitress",
+          "wine"
+        ],
+        "pred": [
+          "waitress",
+          "wine"
+        ]
+      },
+      {
+        "text": "to be honest we only had drinks and appetizers downstairs as we were there for a collegues leaving drinks but the staff was very friendly (typical aussies) and the food i did have was pretty darn good.",
+        "gt": [
+          "appetizers",
+          "food",
+          "staff"
+        ],
+        "pred": [
+          "appetizers",
+          "staff"
+        ]
+      },
+      {
+        "text": "The brasserie-style menu remains relatively unchanged, featuring classic bistro choices like frisee salad with bacon, blue cheese and a poached egg, steak tartare, moules and steak frites, and various burgers and sandwiches.",
+        "gt": [
+          "a poached egg",
+          "bistro choices",
+          "brasserie-style menu",
+          "burgers",
+          "frisee salad with bacon, blue cheese",
+          "moules",
+          "steak frites",
+          "steak tartare"
+        ],
+        "pred": [
+          "bistro choices",
+          "blue cheese and",
+          "brasserie",
+          "burgers",
+          "frisee salad with bacon",
+          "sandwiches",
+          "steak tartare"
+        ]
+      },
+      {
+        "text": "we all liked the brunch items we had but when we later asked if the chips were supposed to come with the meal, the waitress explained it away by saying sometimes they forget instead of apologizing and offering something extra.",
+        "gt": [
+          "brunch",
+          "chips",
+          "waitress"
+        ],
+        "pred": [
+          "brunch items",
+          "chips",
+          "meal",
+          "waitress"
+        ]
+      },
+      {
+        "text": "Appetizers are the safest bet, including a bountiful calamari plate or the appropriately earthy mushroom polenta.",
+        "gt": [
+          "appetizers",
+          "appropriately earthy mushroom polenta",
+          "bountiful calamari plate"
+        ],
+        "pred": [
+          "appetizer",
+          "calamari",
+          "mushroom polenta"
+        ]
+      }
+    ],
+    "sample_alsc_errors": [
+      {
+        "text": "The food was served promptly but the meal wasn't rushed - we had plenty of time to enjoy the appetizers and our entrees as well as sit and chat while finishing up our drinks even after we paid.",
+        "aspect": "food",
+        "actual": "NEUTRAL",
+        "pred": "POSITIVE",
+        "conf": 0.9814
+      },
+      {
+        "text": "When I got home, there was a message on the machine because the owner realized that our waitress forgot to charge us for our wine.",
+        "aspect": "owner",
+        "actual": "NEUTRAL",
+        "pred": "NEGATIVE",
+        "conf": 0.9312
+      },
+      {
+        "text": "The Scene Shun Lee Palace is popular with midtown locals, possibly because the upscale room means you can impress a client and have Chinese for lunch at the same time.",
+        "aspect": "Scene",
+        "actual": "POSITIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.8931
+      },
+      {
+        "text": "The brasserie-style menu remains relatively unchanged, featuring classic bistro choices like frisee salad with bacon, blue cheese and a poached egg, steak tartare, moules and steak frites, and various burgers and sandwiches.",
+        "aspect": "brasserie-style menu",
+        "actual": "NEUTRAL",
+        "pred": "POSITIVE",
+        "conf": 0.5386
+      },
+      {
+        "text": "The brasserie-style menu remains relatively unchanged, featuring classic bistro choices like frisee salad with bacon, blue cheese and a poached egg, steak tartare, moules and steak frites, and various burgers and sandwiches.",
+        "aspect": "burgers",
+        "actual": "POSITIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.9575
+      },
+      {
+        "text": "The Scene Hunky waiters dub diners darling and it sounds like they mean it.",
+        "aspect": "waiters",
+        "actual": "NEGATIVE",
+        "pred": "POSITIVE",
+        "conf": 0.9683
+      }
+    ]
+  },
+  "emotion": {
+    "production_model": {
+      "dir": "C:\\Users\\adity\\Downloads\\sentiment-intelligence-platform-main\\models\\emotion",
+      "name": "RoBERTa-GoEmotions-MultiLabel",
+      "version": "v2.0.0-finetuned-cuda"
+    },
+    "n_test": 120,
+    "micro_f1": 0.6218,
+    "macro_f1": 0.3963,
+    "hamming_loss": 0.0351,
+    "mean_brier": 0.0236,
+    "sample_errors": [
+      {
+        "text": "I\u2019m really sorry about your situation :( Although I love the names Sapphira, Cirilla, and Scarlett!",
+        "actual": [
+          "sadness"
+        ],
+        "predicted": [
+          "love",
+          "remorse"
+        ]
+      },
+      {
+        "text": "It's wonderful because it's awful. At not with.",
+        "actual": [
+          "admiration"
+        ],
+        "predicted": [
+          "admiration",
+          "disgust"
+        ]
+      },
+      {
+        "text": "Kings fan here, good luck to you guys! Will be an interesting game to watch! ",
+        "actual": [
+          "excitement"
+        ],
+        "predicted": [
+          "optimism"
+        ]
+      },
+      {
+        "text": "100%! Congrats on your job too!",
+        "actual": [
+          "gratitude"
+        ],
+        "predicted": [
+          "admiration",
+          "gratitude"
+        ]
+      },
+      {
+        "text": "[NAME] has towed the line of the Dark Side. He wouldn't cross it by doing something like this.",
+        "actual": [
+          "annoyance",
+          "disapproval"
+        ],
+        "predicted": [
+          "neutral"
+        ]
+      },
+      {
+        "text": "I never wanted to punch osap harder after seeing that However not too hardly I cant afford them taking everything away",
+        "actual": [
+          "disapproval"
+        ],
+        "predicted": [
+          "annoyance",
+          "neutral"
+        ]
+      },
+      {
+        "text": "The thought of shooting anything at asylum seekers is appalling.",
+        "actual": [
+          "fear"
+        ],
+        "predicted": [
+          "disgust"
+        ]
+      },
+      {
+        "text": "if the pain doesn't go away after 4 hours or so, it's broke.",
+        "actual": [
+          "sadness",
+          "neutral"
+        ],
+        "predicted": []
+      },
+      {
+        "text": "I know you're joking, but there are people here either stupid or desperate enough to believe and perpetuate such idiocy. ",
+        "actual": [
+          "amusement"
+        ],
+        "predicted": [
+          "amusement",
+          "annoyance"
+        ]
+      },
+      {
+        "text": "This guy is a little turd but I love him so dearly. I'll pass on your kisses :)",
+        "actual": [
+          "admiration",
+          "love"
+        ],
+        "predicted": [
+          "love"
+        ]
+      }
+    ]
+  },
+  "topics": {
+    "production_model": {
+      "dir": "C:\\Users\\adity\\Downloads\\sentiment-intelligence-platform-main\\models\\topics\\embedding_model",
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "dim": 384
+    },
+    "discovery_n": 100,
+    "num_clusters": 2,
+    "outlier_count": 0,
+    "outlier_ratio": 0.0,
+    "silhouette_non_outlier": 0.2219,
+    "cluster_keywords": {
+      "0": [
+        "br",
+        "just",
+        "use",
+        "did",
+        "love"
+      ],
+      "1": [
+        "stars",
+        "stars pretty",
+        "amazon",
+        "pretty",
+        "good"
+      ]
+    },
+    "projection_samples": [
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.1347,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Excellent for yarn!. I use these to store yarn. They easily hold 12 of the 10.5 ounce Bernat Pipsque"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.1051,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Perfect for tea leaves!. This is the perfect size for me being single and it\u2019s great for brewing sun"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": 0,
+        "similarity_score": 0.46,
+        "is_outlier": false,
+        "topic_keywords": [
+          "br",
+          "just",
+          "use"
+        ],
+        "text_preview": "Excellent!. Lost my old one during my last move. This works perfectly. I can\u2019t stop making bread and"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.1917,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "100% cotton! Yay!!!!!. This duvet set is a serious bubble gum girly pink. After raising 5 kids and 2"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.1803,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Soft and sturdy at the same time. I purchased this after having purchased some other lower quality p"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": 0,
+        "similarity_score": 0.3703,
+        "is_outlier": false,
+        "topic_keywords": [
+          "br",
+          "just",
+          "use"
+        ],
+        "text_preview": "Love it!. My favorite storage containers. All good."
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": 0,
+        "similarity_score": 0.5139,
+        "is_outlier": false,
+        "topic_keywords": [
+          "br",
+          "just",
+          "use"
+        ],
+        "text_preview": "Absolutely love mine! It's on my desk at work and even my staff love spinning it. \ud83d\ude01 I also purchased"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": 0,
+        "similarity_score": 0.3551,
+        "is_outlier": false,
+        "topic_keywords": [
+          "br",
+          "just",
+          "use"
+        ],
+        "text_preview": "Perfect mattress. OK, we bought this mattress for our guest room, but now I'm wishing it was OUR mat"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.1714,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Great bed frame. Husband reports that the frame was easy to assemble and it's very sturdy! Would def"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.2588,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Great bar stools!. These stools (we purchased the cherry color) are definitely worth the effort of a"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.3289,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Unique and sturdy!. This is absolutely perfect! We're using it as an entry table. The unit arrived f"
+      },
+      {
+        "category": "Home_and_Kitchen",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.0995,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "Totally. Obsessed. With dehydrating food. Thanks to Nesco. :-). This is really a great dehydrator - "
+      }
+    ],
+    "outlier_samples": [
+      {
+        "category": "synthetic_outlier",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.1198,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "xzq991 lorem ipsum test string with no product meaning whatsoever."
+      },
+      {
+        "category": "synthetic_outlier",
+        "assigned_cluster_id": -1,
+        "similarity_score": 0.07,
+        "is_outlier": true,
+        "topic_keywords": [
+          "Outlier / Unassigned"
+        ],
+        "text_preview": "The quick brown fox jumps over the lazy dog near the river."
+      }
+    ]
+  },
+  "mixed_cross_engine": [
+    {
+      "text": "The battery life is great, though the plastic quality feels cheap and I am disappointed.",
+      "sentiment": {
+        "label": "NEUTRAL",
+        "conf": 0.7381,
+        "probs": {
+          "POSITIVE": 0.2023,
+          "NEUTRAL": 0.7381,
+          "NEGATIVE": 0.0596
+        }
+      },
+      "absa": [
+        [
+          "battery life",
+          "POSITIVE"
+        ],
+        [
+          "plastic quality",
+          "NEGATIVE"
+        ]
+      ],
+      "emotion_cats": [
+        "Disappointment"
+      ]
+    },
+    {
+      "text": "This device makes me furious and annoyed, but I am very grateful for the quick refund.",
+      "sentiment": {
+        "label": "NEUTRAL",
+        "conf": 0.4862,
+        "probs": {
+          "POSITIVE": 0.2837,
+          "NEUTRAL": 0.4862,
+          "NEGATIVE": 0.23
+        }
+      },
+      "absa": [
+        [
+          "refund",
+          "POSITIVE"
+        ]
+      ],
+      "emotion_cats": [
+        "Frustration / Anger",
+        "Satisfaction / Gratitude"
+      ]
+    },
+    {
+      "text": "Fast charging works well, however the screen brightness is disappointing and customer support ignored me.",
+      "sentiment": {
+        "label": "NEUTRAL",
+        "conf": 0.5583,
+        "probs": {
+          "POSITIVE": 0.0459,
+          "NEUTRAL": 0.5583,
+          "NEGATIVE": 0.3959
+        }
+      },
+      "absa": [
+        [
+          "Fast charging",
+          "POSITIVE"
+        ],
+        [
+          "screen brightness",
+          "NEGATIVE"
+        ],
+        [
+          "customer support",
+          "NEGATIVE"
+        ]
+      ],
+      "emotion_cats": [
+        "Disappointment",
+        "Frustration / Anger"
+      ]
+    },
+    {
+      "text": "Sound quality is crisp and the earcups are comfortable, yet Bluetooth connectivity drops constantly.",
+      "sentiment": {
+        "label": "NEUTRAL",
+        "conf": 0.6976,
+        "probs": {
+          "POSITIVE": 0.2036,
+          "NEUTRAL": 0.6976,
+          "NEGATIVE": 0.0988
+        }
+      },
+      "absa": [
+        [
+          "Sound quality",
+          "POSITIVE"
+        ],
+        [
+          "earcups",
+          "POSITIVE"
+        ],
+        [
+          "Bluetooth connectivity",
+          "NEGATIVE"
+        ]
+      ],
+      "emotion_cats": [
+        "Satisfaction / Gratitude",
+        "Neutral / Informative"
+      ]
+    },
+    {
+      "text": "I expected better build quality, but the software update improved speed and it works fine overall.",
+      "sentiment": {
+        "label": "NEUTRAL",
+        "conf": 0.7243,
+        "probs": {
+          "POSITIVE": 0.2353,
+          "NEUTRAL": 0.7243,
+          "NEGATIVE": 0.0404
+        }
+      },
+      "absa": [
+        [
+          "build quality",
+          "NEGATIVE"
+        ],
+        [
+          "software",
+          "POSITIVE"
+        ],
+        [
+          "speed",
+          "POSITIVE"
+        ]
+      ],
+      "emotion_cats": [
+        "Satisfaction / Gratitude",
+        "Delight / Excitement"
+      ]
+    }
+  ]
+}

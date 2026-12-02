@@ -22,6 +22,7 @@ import {
   Layers,
   ShieldAlert,
   CornerDownLeft,
+  Download,
 } from 'lucide-react';
 import { apiService } from '../../services/api';
 import {
@@ -180,6 +181,45 @@ export const ReviewIntelligence: React.FC<ReviewIntelligenceProps> = ({ onNaviga
     reader.readAsText(file);
   };
 
+  const handleExportBatchCSV = () => {
+    if (!batchJob?.results || batchJob.results.length === 0) return;
+    const headers = ['#', 'Review Text', 'Sentiment', 'Confidence', 'Aspects', 'Primary CX Emotion', 'Topic', 'Is Outlier'];
+    const rows = batchJob.results.map((r, i) => [
+      i + 1,
+      `"${(r.text_content || '').replace(/"/g, '""')}"`,
+      r.overall_sentiment?.sentiment || 'UNKNOWN',
+      r.overall_sentiment?.confidence || 0,
+      `"${(r.aspects || []).map((a) => `${a.aspect_term} (${a.sentiment})`).join('; ')}"`,
+      r.emotions?.primary_cx_category || 'UNKNOWN',
+      `"${r.topic?.topic_label || 'Unassigned'}"`,
+      r.topic?.is_outlier ? 'true' : 'false',
+    ]);
+    const csvContent = [headers.join(','), ...rows.map((r) => r.join(','))].join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `intelligence_batch_${batchJob.job_id.slice(0, 8)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportBatchJSON = () => {
+    if (!batchJob?.results || batchJob.results.length === 0) return;
+    const jsonContent = JSON.stringify(batchJob.results, null, 2);
+    const blob = new Blob([jsonContent], { type: 'application/json;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.setAttribute('download', `intelligence_batch_${batchJob.job_id.slice(0, 8)}.json`);
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+  };
+
   // Helper to render Prodigy / Stripe style inline text highlights from aspect character offsets
   const renderInteractiveText = (text: string, aspects: UnifiedAspectItem[]) => {
     if (!aspects || aspects.length === 0) {
@@ -267,7 +307,7 @@ export const ReviewIntelligence: React.FC<ReviewIntelligenceProps> = ({ onNaviga
               <Badge variant="zinc" size="sm">Multi-Model Pipeline</Badge>
             </div>
             <p className="text-xs text-zinc-400 mt-0.5">
-              Simultaneous multi-task neural inference across Sentiment (BiLSTM), ABSA (DeBERTa-v3), Emotion (RoBERTa), and Topic Projection (MiniLM).
+              Simultaneous multi-task neural inference across Sentiment (DistilBERT), ABSA (DeBERTa-v3), Emotion (RoBERTa), and Topic Projection (MiniLM).
             </p>
           </div>
         </div>
@@ -537,31 +577,31 @@ export const ReviewIntelligence: React.FC<ReviewIntelligenceProps> = ({ onNaviga
                           <div className="w-full bg-[#07080C] rounded-full h-2 overflow-hidden flex border border-white/[0.08]">
                             <div
                               style={{
-                                width: `${(analyzedResult.overall_sentiment.probabilities.positive || 0) * 100}%`,
+                                width: `${((analyzedResult.overall_sentiment.probabilities.positive ?? (analyzedResult.overall_sentiment.probabilities as any).POSITIVE) || 0) * 100}%`,
                               }}
                               className="bg-emerald-500 h-full"
-                              title={`Positive: ${((analyzedResult.overall_sentiment.probabilities.positive || 0) * 100).toFixed(1)}%`}
+                              title={`Positive: ${(((analyzedResult.overall_sentiment.probabilities.positive ?? (analyzedResult.overall_sentiment.probabilities as any).POSITIVE) || 0) * 100).toFixed(1)}%`}
                             />
                             <div
                               style={{
-                                width: `${(analyzedResult.overall_sentiment.probabilities.neutral || 0) * 100}%`,
+                                width: `${((analyzedResult.overall_sentiment.probabilities.neutral ?? (analyzedResult.overall_sentiment.probabilities as any).NEUTRAL) || 0) * 100}%`,
                               }}
                               className="bg-amber-500 h-full"
-                              title={`Neutral: ${((analyzedResult.overall_sentiment.probabilities.neutral || 0) * 100).toFixed(1)}%`}
+                              title={`Neutral: ${(((analyzedResult.overall_sentiment.probabilities.neutral ?? (analyzedResult.overall_sentiment.probabilities as any).NEUTRAL) || 0) * 100).toFixed(1)}%`}
                             />
                             <div
                               style={{
-                                width: `${(analyzedResult.overall_sentiment.probabilities.negative || 0) * 100}%`,
+                                width: `${((analyzedResult.overall_sentiment.probabilities.negative ?? (analyzedResult.overall_sentiment.probabilities as any).NEGATIVE) || 0) * 100}%`,
                               }}
                               className="bg-rose-500 h-full"
-                              title={`Negative: ${((analyzedResult.overall_sentiment.probabilities.negative || 0) * 100).toFixed(1)}%`}
+                              title={`Negative: ${(((analyzedResult.overall_sentiment.probabilities.negative ?? (analyzedResult.overall_sentiment.probabilities as any).NEGATIVE) || 0) * 100).toFixed(1)}%`}
                             />
                           </div>
 
                           <div className="flex justify-between text-[10px] font-mono tabular-nums text-zinc-500">
-                            <span>Pos: {((analyzedResult.overall_sentiment.probabilities.positive || 0) * 100).toFixed(0)}%</span>
-                            <span>Neu: {((analyzedResult.overall_sentiment.probabilities.neutral || 0) * 100).toFixed(0)}%</span>
-                            <span>Neg: {((analyzedResult.overall_sentiment.probabilities.negative || 0) * 100).toFixed(0)}%</span>
+                            <span>Pos: {(((analyzedResult.overall_sentiment.probabilities.positive ?? (analyzedResult.overall_sentiment.probabilities as any).POSITIVE) || 0) * 100).toFixed(0)}%</span>
+                            <span>Neu: {(((analyzedResult.overall_sentiment.probabilities.neutral ?? (analyzedResult.overall_sentiment.probabilities as any).NEUTRAL) || 0) * 100).toFixed(0)}%</span>
+                            <span>Neg: {(((analyzedResult.overall_sentiment.probabilities.negative ?? (analyzedResult.overall_sentiment.probabilities as any).NEGATIVE) || 0) * 100).toFixed(0)}%</span>
                           </div>
                         </div>
                       ) : (
@@ -690,7 +730,7 @@ export const ReviewIntelligence: React.FC<ReviewIntelligenceProps> = ({ onNaviga
                             variant={analyzedResult.topic.is_outlier ? 'amber' : 'zinc'}
                             size="sm"
                           >
-                            {analyzedResult.topic.is_outlier ? 'Outlier (< 0.45 threshold)' : 'Cluster Assigned'}
+                            {analyzedResult.topic.is_outlier ? 'Outlier (< 0.32 threshold)' : 'Cluster Assigned'}
                           </Badge>
                         )}
                       </div>
@@ -841,7 +881,33 @@ export const ReviewIntelligence: React.FC<ReviewIntelligenceProps> = ({ onNaviga
 
               {/* Synchronous Results Preview Table */}
               {batchJob.results && batchJob.results.length > 0 && (
-                <div className="overflow-x-auto rounded-lg border border-zinc-800 mt-4">
+                <div className="mt-4 space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-semibold text-zinc-300">
+                      Processed Results ({batchJob.results.length} rows)
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        type="button"
+                        variant="secondary"
+                        size="sm"
+                        icon={Download}
+                        onClick={handleExportBatchJSON}
+                      >
+                        Download JSON
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="primary"
+                        size="sm"
+                        icon={Download}
+                        onClick={handleExportBatchCSV}
+                      >
+                        Download Results CSV
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="overflow-x-auto rounded-lg border border-zinc-800">
                   <table className="w-full text-left text-xs">
                     <thead className="bg-zinc-950 text-zinc-400 uppercase font-mono text-[10px] border-b border-zinc-800">
                       <tr>
@@ -916,7 +982,8 @@ export const ReviewIntelligence: React.FC<ReviewIntelligenceProps> = ({ onNaviga
                     </tbody>
                   </table>
                 </div>
-              )}
+              </div>
+            )}
             </Card>
           )}
         </div>

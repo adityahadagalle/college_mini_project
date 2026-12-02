@@ -15,6 +15,7 @@ Provides:
 """
 
 import hashlib
+import html
 import json
 import logging
 import os
@@ -27,7 +28,7 @@ import numpy as np
 import torch
 from sklearn.cluster import HDBSCAN
 from sklearn.decomposition import TruncatedSVD
-from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.feature_extraction.text import ENGLISH_STOP_WORDS, CountVectorizer
 from sqlalchemy import desc, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -72,10 +73,14 @@ STOP_WORDS_CUSTOM = {
 
 
 def normalize_text(text: str) -> str:
-    """Normalize text content for consistent hashing and embedding."""
+    """Normalize text content for consistent hashing, embedding, and c-TF-IDF."""
     if not text:
         return ""
-    cleaned = re.sub(r"\s+", " ", text).strip()
+    # Unescape HTML entities (including double-escaped tags like &lt;br /&gt;) then strip tags
+    cleaned = html.unescape(text)
+    cleaned = html.unescape(cleaned)
+    cleaned = re.sub(r"<[^>]+>", " ", cleaned)
+    cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 
 
@@ -258,7 +263,8 @@ class TopicDiscoveryService:
     ) -> np.ndarray:
         """Dimension reduction with UMAP (when enabled) or TruncatedSVD (CPU-optimized LSA)."""
         n_samples = embeddings.shape[0]
-        eff_components = min(n_components, max(2, n_samples - 2))
+        target_components = 10 if (n_samples >= 60 and n_components == 5) else n_components
+        eff_components = min(target_components, max(2, n_samples - 2))
         eff_neighbors = min(n_neighbors, max(2, n_samples - 1))
 
         # Check if UMAP is explicitly requested via environment or parameter
@@ -297,11 +303,16 @@ class TopicDiscoveryService:
     ) -> np.ndarray:
         """HDBSCAN density-based clustering with outlier support (-1)."""
         n_samples = reduced_embeddings.shape[0]
-        eff_min_size = min(min_cluster_size, max(2, n_samples // 4))
+        if n_samples >= 60 and min_cluster_size == 3:
+            eff_min_size = max(5, min(12, n_samples // 40))
+            eff_min_samples = min_samples if min_samples is not None else 2
+        else:
+            eff_min_size = min(min_cluster_size, max(2, n_samples // 4))
+            eff_min_samples = min_samples
 
         clusterer = HDBSCAN(
             min_cluster_size=eff_min_size,
-            min_samples=min_samples,
+            min_samples=eff_min_samples,
             metric="euclidean",
             cluster_selection_method="eom",
         )
@@ -320,12 +331,15 @@ class TopicDiscoveryService:
 
         for lbl in unique_labels:
             indices = [i for i, x in enumerate(labels) if x == lbl]
-            cluster_docs[lbl] = " ".join([corpus[i] for i in indices])
+            cluster_docs[lbl] = " ".join([normalize_text(corpus[i]) for i in indices])
 
         doc_list = [cluster_docs[lbl] for lbl in unique_labels]
 
+        combined_stop_words = list(
+            ENGLISH_STOP_WORDS | STOP_WORDS_CUSTOM | {"stars", "star", "amazon", "did", "just", "use", "used", "using"}
+        )
         vectorizer = CountVectorizer(
-            stop_words="english",
+            stop_words=combined_stop_words,
             ngram_range=(1, 2),
             max_features=4000,
             min_df=1,
@@ -1014,7 +1028,7 @@ class TopicDiscoveryService:
         # Pairwise cosine similarity: (len_a, len_b)
         sim_matrix = np.dot(mat_a, mat_b.T)
 
-        SIMILARITY_THRESHOLD = 0.45
+        SIMILARITY_THRESHOLD = 0.32
 
         # Check topics in B against A
         for idx_b, topic_b in enumerate(topics_b):

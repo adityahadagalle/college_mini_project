@@ -11,6 +11,7 @@ Provides:
 import json
 import logging
 import os
+import re
 import time
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -150,10 +151,31 @@ class EmotionDetectionService:
             for i in range(len(GO_EMOTIONS_LABELS))
         }
 
+        # Conflict-Resolution Protocol: Product Experience vs Support Resolution
+        # In customer feedback, secondary support/refund gratitude must not overshadow primary product anger/defects.
+        SEVERE_NEGATIVE_EMOTIONS = ("anger", "annoyance", "disgust")
+        SECONDARY_RESOLUTION_EMOTIONS = ("gratitude", "relief", "approval", "admiration")
+
+        has_neg_signal = any(
+            raw_scores.get(emo, 0.0) >= max(0.18, self.thresholds.get(emo, 0.30) * 0.70)
+            for emo in SEVERE_NEGATIVE_EMOTIONS
+        )
+        has_resolution_signal = any(
+            raw_scores.get(emo, 0.0) >= self.thresholds.get(emo, 0.35)
+            for emo in SECONDARY_RESOLUTION_EMOTIONS
+        )
+
+        if has_neg_signal and has_resolution_signal:
+            # Apply multiplier to product-anger logits/probabilities so the primary emotion reflects the product defect
+            PRODUCT_ANGER_MULTIPLIER = 1.75
+            for emo in SEVERE_NEGATIVE_EMOTIONS:
+                if emo in raw_scores:
+                    raw_scores[emo] = min(1.0, round(raw_scores[emo] * PRODUCT_ANGER_MULTIPLIER, 4))
+
         # Apply per-class calibrated thresholds
         detected_emotions: List[DetectedEmotionItem] = []
         for i, label in enumerate(GO_EMOTIONS_LABELS):
-            prob = float(probs[i])
+            prob = float(raw_scores[label])
             th = self.thresholds.get(label, 0.35)
             if prob >= th:
                 detected_emotions.append(
@@ -183,6 +205,16 @@ class EmotionDetectionService:
                 )
 
         detected_cx.sort(key=lambda x: x.score, reverse=True)
+
+        # Conflict resolution ranking for CX categories:
+        # If Frustration / Anger co-occurs with Satisfaction / Gratitude,
+        # prioritize the root product defect experience as Primary CX Category
+        if detected_cx:
+            frust_idx = next((i for i, c in enumerate(detected_cx) if c.category == "Frustration / Anger"), None)
+            sat_idx = next((i for i, c in enumerate(detected_cx) if c.category == "Satisfaction / Gratitude"), None)
+            if frust_idx is not None and sat_idx is not None and frust_idx > 0:
+                frust_cat = detected_cx.pop(frust_idx)
+                detected_cx.insert(0, frust_cat)
 
         # Determine primary emotion and confidence
         if detected_cx:

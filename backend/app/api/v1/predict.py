@@ -50,6 +50,8 @@ async def predict_sentiment(
         text_content=pred_entity.text_content,
         sentiment=pred_entity.sentiment_label,
         confidence=pred_entity.confidence_score,
+        is_uncertain=res.get("is_uncertain"),
+        uncertainty_threshold=res.get("uncertainty_threshold"),
         probabilities={
             "POSITIVE": pred_entity.positive_prob,
             "NEUTRAL": pred_entity.neutral_prob,

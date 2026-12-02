@@ -1,0 +1,10 @@
+{
+  "temperature": 1.3242,
+  "uncertainty_threshold": 0.6,
+  "val_ece_before": 0.0795,
+  "val_ece_after": 0.034,
+  "val_brier_before": 0.3396,
+  "val_brier_after": 0.328,
+  "val_nll_before": 0.5985,
+  "val_nll_after": 0.5732
+}

@@ -1,0 +1,579 @@
+{
+  "model_dir": "models\\sentiment_distilbert_v2_amazon_sst",
+  "model_size_mb": 256.15,
+  "distilbert_batch_latency_ms_per_sample": 1.47,
+  "baseline_bart_latency_ms_per_sample": 85.52,
+  "calibration": {
+    "fitted_temperature": 1.4522,
+    "validation_before": {
+      "ece": 0.1068,
+      "brier": 0.3919
+    },
+    "validation_after": {
+      "ece": 0.0299,
+      "brier": 0.3719
+    },
+    "test_combined_before": {
+      "ece": 0.0915,
+      "brier": 0.3703
+    },
+    "test_combined_after": {
+      "ece": 0.0513,
+      "brier": 0.3552
+    },
+    "uncertainty": {
+      "chosen_threshold": 0.6,
+      "validation_curve": [
+        {
+          "threshold": 0.4,
+          "uncertain_pct": 0.24,
+          "uncertain_acc": 0.0,
+          "confident_acc": 0.741
+        },
+        {
+          "threshold": 0.45,
+          "uncertain_pct": 1.27,
+          "uncertain_acc": 0.2222,
+          "confident_acc": 0.7459
+        },
+        {
+          "threshold": 0.5,
+          "uncertain_pct": 6.84,
+          "uncertain_acc": 0.4621,
+          "confident_acc": 0.7596
+        },
+        {
+          "threshold": 0.55,
+          "uncertain_pct": 12.45,
+          "uncertain_acc": 0.4962,
+          "confident_acc": 0.7738
+        },
+        {
+          "threshold": 0.6,
+          "uncertain_pct": 18.76,
+          "uncertain_acc": 0.5101,
+          "confident_acc": 0.7922
+        }
+      ]
+    }
+  },
+  "new_model_results": {
+    "combined_test_calibrated": {
+      "n": 3232,
+      "accuracy": 0.7438,
+      "macro_precision": 0.7169,
+      "macro_recall": 0.718,
+      "macro_f1": 0.7165,
+      "weighted_f1": 0.747,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.8105,
+          "recall": 0.751,
+          "f1-score": 0.7796,
+          "support": 1253.0
+        },
+        "NEUTRAL": {
+          "precision": 0.5006,
+          "recall": 0.5575,
+          "f1-score": 0.5275,
+          "support": 730.0
+        },
+        "POSITIVE": {
+          "precision": 0.8394,
+          "recall": 0.8455,
+          "f1-score": 0.8424,
+          "support": 1249.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "NEUTRAL",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            941,
+            253,
+            59
+          ],
+          [
+            180,
+            407,
+            143
+          ],
+          [
+            40,
+            153,
+            1056
+          ]
+        ]
+      },
+      "ece": 0.0513,
+      "brier_score": 0.3552
+    },
+    "amazon_test_calibrated": {
+      "n": 1022,
+      "accuracy": 0.7896,
+      "macro_precision": 0.7932,
+      "macro_recall": 0.7897,
+      "macro_f1": 0.791,
+      "weighted_f1": 0.7909,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.7994,
+          "recall": 0.7713,
+          "f1-score": 0.7851,
+          "support": 341.0
+        },
+        "NEUTRAL": {
+          "precision": 0.6932,
+          "recall": 0.7419,
+          "f1-score": 0.7167,
+          "support": 341.0
+        },
+        "POSITIVE": {
+          "precision": 0.8872,
+          "recall": 0.8559,
+          "f1-score": 0.8713,
+          "support": 340.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "NEUTRAL",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            263,
+            70,
+            8
+          ],
+          [
+            59,
+            253,
+            29
+          ],
+          [
+            7,
+            42,
+            291
+          ]
+        ]
+      },
+      "ece": 0.0449,
+      "brier_score": 0.3011
+    },
+    "sst5_test_calibrated": {
+      "n": 2210,
+      "accuracy": 0.7226,
+      "macro_precision": 0.6604,
+      "macro_recall": 0.6603,
+      "macro_f1": 0.6592,
+      "weighted_f1": 0.7278,
+      "per_class": {
+        "NEGATIVE": {
+          "precision": 0.8149,
+          "recall": 0.7434,
+          "f1-score": 0.7775,
+          "support": 912.0
+        },
+        "NEUTRAL": {
+          "precision": 0.3438,
+          "recall": 0.3959,
+          "f1-score": 0.368,
+          "support": 389.0
+        },
+        "POSITIVE": {
+          "precision": 0.8226,
+          "recall": 0.8416,
+          "f1-score": 0.832,
+          "support": 909.0
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "NEGATIVE",
+          "NEUTRAL",
+          "POSITIVE"
+        ],
+        "matrix": [
+          [
+            678,
+            183,
+            51
+          ],
+          [
+            121,
+            154,
+            114
+          ],
+          [
+            33,
+            111,
+            765
+          ]
+        ]
+      },
+      "ece": 0.0588,
+      "brier_score": 0.3802
+    },
+    "generalization_slices": {
+      "short_lt_10_words": {
+        "count": 518,
+        "accuracy": 0.749,
+        "macro_f1": 0.7208
+      },
+      "long_ge_40_words": {
+        "count": 487,
+        "accuracy": 0.7392,
+        "macro_f1": 0.7416
+      },
+      "negation_present": {
+        "count": 851,
+        "accuracy": 0.7227,
+        "macro_f1": 0.7187
+      },
+      "contrast_present": {
+        "count": 801,
+        "accuracy": 0.7004,
+        "macro_f1": 0.7051
+      },
+      "expressive_punct": {
+        "count": 558,
+        "accuracy": 0.7832,
+        "macro_f1": 0.7682
+      },
+      "strongly_negative_raw": {
+        "count": 477,
+        "accuracy": 0.8595,
+        "macro_f1": 0.3082
+      },
+      "strongly_positive_raw": {
+        "count": 659,
+        "accuracy": 0.9181,
+        "macro_f1": 0.3191
+      }
+    }
+  },
+  "baseline_bart_results_600_stratified": {
+    "n": 600,
+    "accuracy": 0.6,
+    "macro_precision": 0.5933,
+    "macro_recall": 0.6,
+    "macro_f1": 0.5105,
+    "weighted_f1": 0.5105,
+    "per_class": {
+      "NEGATIVE": {
+        "precision": 0.5409,
+        "recall": 0.925,
+        "f1-score": 0.6827,
+        "support": 200.0
+      },
+      "NEUTRAL": {
+        "precision": 0.55,
+        "recall": 0.055,
+        "f1-score": 0.1,
+        "support": 200.0
+      },
+      "POSITIVE": {
+        "precision": 0.6891,
+        "recall": 0.82,
+        "f1-score": 0.7489,
+        "support": 200.0
+      }
+    },
+    "confusion_matrix": {
+      "labels": [
+        "NEGATIVE",
+        "NEUTRAL",
+        "POSITIVE"
+      ],
+      "matrix": [
+        [
+          185,
+          4,
+          11
+        ],
+        [
+          126,
+          11,
+          63
+        ],
+        [
+          31,
+          5,
+          164
+        ]
+      ]
+    },
+    "ece": 0.207,
+    "brier_score": 0.5828
+  },
+  "error_analysis": {
+    "error_pair_counts": {
+      "NEG_to_NEU": 253,
+      "NEU_to_NEG": 180,
+      "NEU_to_POS": 143,
+      "POS_to_NEU": 153,
+      "NEG_to_POS": 59,
+      "POS_to_NEG": 40
+    },
+    "high_confidence_error_examples": {
+      "NEG_to_NEU": [
+        {
+          "text": "Not very magnetic. I followed the instructions carefully and did not get any magnetic effect. It is kind of pretty and the color does shift somewhat. Amazon refunded my purchase so I am still happy.",
+          "source": "amazon_2023_All_Beauty",
+          "raw_label": 2.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8714
+        },
+        {
+          "text": "When I buy a game for my Kindle, I am looking for something that will help pass a bit of time when I am stuck in a waiting room, or such. I don't want to devote a lot of time to trying to figure out the game itself. So, ",
+          "source": "amazon_2023_Software",
+          "raw_label": 2.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8629
+        },
+        {
+          "text": "Shouldn't Have Bothered. It's a knock off of Ed Murrow's \"I Can Hear It Now.\" Audio is appreciated, though.",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 2.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.855
+        },
+        {
+          "text": "the plot is straight off the shelf , the performances are television - caliber and the message of providing solace through deception is a little creepy .",
+          "source": "sst5",
+          "raw_label": 1,
+          "true_label": "NEGATIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8502
+        },
+        {
+          "text": "not my style but her meditation cds are really good. Did not care for the music at all",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 2.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8427
+        }
+      ],
+      "NEU_to_NEG": [
+        {
+          "text": "Piece of junk and customer service is worthless. Very noisy and the customer service for this unit is absolutely worthless. 4 emails and not a single useful response. Spend a couple of extra dollars and you can get a use",
+          "source": "amazon_2023_Appliances",
+          "raw_label": 3.0,
+          "true_label": "NEUTRAL",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.883
+        },
+        {
+          "text": "the worst kind of independent ; the one where actors play dress down hicks and ponderously mope around trying to strike lightning as captured by their 1970s predecessors",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8818
+        },
+        {
+          "text": "feels like the grittiest movie that was ever made for the lifetime cable television network .",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8782
+        },
+        {
+          "text": "Not worth it!. Jar was half empty, no seal.",
+          "source": "amazon_2023_All_Beauty",
+          "raw_label": 3.0,
+          "true_label": "NEUTRAL",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8766
+        },
+        {
+          "text": "I bought the Thor oven/range that this matches. I eventually had this range hood installed. It looks great. It moves a lot of air. Now let's get down to cases: It's LOUD. VERY LOUD. On the lowest setting. It's LOUD. You ",
+          "source": "amazon_2023_Appliances",
+          "raw_label": 3.0,
+          "true_label": "NEUTRAL",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8736
+        }
+      ],
+      "NEU_to_POS": [
+        {
+          "text": "an extraordinary swedish film about the soul adventure of marriage -- the kind of intimate and character-driven film that bille august does best .",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8912
+        },
+        {
+          "text": "a cinematic sleeping pill of impressive potency .",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8876
+        },
+        {
+          "text": "a gorgeous , somnolent show that is splendidly mummified and thoroughly unsurprising .",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8859
+        },
+        {
+          "text": "the film provides some great insight into the neurotic mindset of all comics -- even those who have reached the absolute top of the game .",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8806
+        },
+        {
+          "text": "it 's often infuriatingly glib and posturing , and yet it has been made with great evident care and manages to deliver up the man in a way to arouse further curiosity in even the most unknowing viewer .",
+          "source": "sst5",
+          "raw_label": 2,
+          "true_label": "NEUTRAL",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8741
+        }
+      ],
+      "POS_to_NEU": [
+        {
+          "text": "Slightly metallic flavor. Good price and seems to do the job except it leaves behind a slightly metallic taste to the water. 1 filter lasts us about 3-4 months for moderate usage in a 2-person household. That seems reall",
+          "source": "amazon_2023_Appliances",
+          "raw_label": 4.0,
+          "true_label": "POSITIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8809
+        },
+        {
+          "text": "The music from this movie is fabulous. However, .... The music from this movie is fabulous. However, the piece &#34;Mountain Dance' also by Dave G., is not part of this CD. Mountain Dance is played right at the beginning",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 4.0,
+          "true_label": "POSITIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8732
+        },
+        {
+          "text": "Nice, but not my favorite fragrance and a bit overpriced. This is an expensive facial moisturizer at $60. It comes in a little squeeze tube that has a pump dispenser opening, which are personally my favorite because I th",
+          "source": "amazon_2023_All_Beauty",
+          "raw_label": 4.0,
+          "true_label": "POSITIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8721
+        },
+        {
+          "text": "Average, but Distinctive Vocals Over Decent Urban Girl Pop Music.. UPDATED Dec 6, 2017 FOR GRAMMATICAL AND STRUCTURAL REASONS. My views have significantly changed since the writing of this review, and I am a lot more Bib",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 4.0,
+          "true_label": "POSITIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8569
+        },
+        {
+          "text": "Not bad. Nice mix",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 4.0,
+          "true_label": "POSITIVE",
+          "pred_label": "NEUTRAL",
+          "confidence": 0.8482
+        }
+      ],
+      "NEG_to_POS": [
+        {
+          "text": "Spiritual uplifting, every song with Praise & worshiping. Myself",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 1.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8862
+        },
+        {
+          "text": "Great Gift. Great item. arrived quickly",
+          "source": "amazon_2023_Digital_Music",
+          "raw_label": 1.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8773
+        },
+        {
+          "text": "Fast cooking but lots to learn.. I was so excited to receive this product. I had been dreaming of an induction range for years and when we updated our kitchen I thought the time was right. It was a little slow in arrivin",
+          "source": "amazon_2023_Appliances",
+          "raw_label": 1.0,
+          "true_label": "NEGATIVE",
+          "pred_label": "POSITIVE",
+          "confidence": 0.877
+        },
+        {
+          "text": "when the first few villians are introduced as `` spider '' and `` snake '' you know you 're in for a real winner , creativity at its peak .",
+          "source": "sst5",
+          "raw_label": 1,
+          "true_label": "NEGATIVE",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8706
+        },
+        {
+          "text": "there are films that try the patience of even the most cinema-besotted critic -- and this was one of them .",
+          "source": "sst5",
+          "raw_label": 1,
+          "true_label": "NEGATIVE",
+          "pred_label": "POSITIVE",
+          "confidence": 0.8523
+        }
+      ],
+      "POS_to_NEG": [
+        {
+          "text": "never -lrb- sinks -rrb- into exploitation .",
+          "source": "sst5",
+          "raw_label": 3,
+          "true_label": "POSITIVE",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.841
+        },
+        {
+          "text": "Need to know what to buy to make this work. What do I have to buy to make this cd to work your help would be great with a regular radio with cd does not work",
+          "source": "amazon_2023_Software",
+          "raw_label": 4.0,
+          "true_label": "POSITIVE",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8255
+        },
+        {
+          "text": "a pleasurably jacked-up piece of action moviemaking .",
+          "source": "sst5",
+          "raw_label": 3,
+          "true_label": "POSITIVE",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8145
+        },
+        {
+          "text": "christians sensitive to a reductionist view of their lord as a luv-spreading dr. feelgood or omnipotent slacker will feel vastly more affronted than secularists , who might even praise god for delivering such an instant ",
+          "source": "sst5",
+          "raw_label": 3,
+          "true_label": "POSITIVE",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.8051
+        },
+        {
+          "text": "gets under the skin of a man who has just lost his wife .",
+          "source": "sst5",
+          "raw_label": 3,
+          "true_label": "POSITIVE",
+          "pred_label": "NEGATIVE",
+          "confidence": 0.7899
+        }
+      ]
+    }
+  }
+}

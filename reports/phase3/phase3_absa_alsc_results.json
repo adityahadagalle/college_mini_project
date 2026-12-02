@@ -1,0 +1,119 @@
+{
+  "dataset": {
+    "train_aspects": 11186,
+    "val_aspects": 1332,
+    "test_aspects": 1336
+  },
+  "baseline_test": {
+    "accuracy": 0.7665,
+    "macro_f1": 0.7595,
+    "per_class_f1": {
+      "NEGATIVE": 0.7522,
+      "NEUTRAL": 0.7934,
+      "POSITIVE": 0.733
+    },
+    "confusion_matrix": [
+      [
+        252,
+        54,
+        23
+      ],
+      [
+        62,
+        503,
+        42
+      ],
+      [
+        27,
+        104,
+        269
+      ]
+    ]
+  },
+  "v2_best_epoch": 1,
+  "elapsed_seconds": 2593.52,
+  "v2_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.3099,
+      "accuracy": 0.8408,
+      "macro_f1": 0.8362,
+      "per_class_f1": {
+        "NEGATIVE": 0.8166,
+        "NEUTRAL": 0.8603,
+        "POSITIVE": 0.8317
+      },
+      "confusion_matrix": [
+        [
+          265,
+          35,
+          25
+        ],
+        [
+          39,
+          514,
+          51
+        ],
+        [
+          20,
+          42,
+          341
+        ]
+      ]
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2439,
+      "accuracy": 0.8326,
+      "macro_f1": 0.828,
+      "per_class_f1": {
+        "NEGATIVE": 0.8086,
+        "NEUTRAL": 0.8523,
+        "POSITIVE": 0.8231
+      },
+      "confusion_matrix": [
+        [
+          262,
+          37,
+          26
+        ],
+        [
+          39,
+          505,
+          60
+        ],
+        [
+          22,
+          39,
+          342
+        ]
+      ]
+    }
+  ],
+  "v2_test": {
+    "accuracy": 0.8458,
+    "macro_f1": 0.8413,
+    "per_class_f1": {
+      "NEGATIVE": 0.8263,
+      "NEUTRAL": 0.8662,
+      "POSITIVE": 0.8315
+    },
+    "confusion_matrix": [
+      [
+        276,
+        31,
+        22
+      ],
+      [
+        40,
+        521,
+        46
+      ],
+      [
+        23,
+        44,
+        333
+      ]
+    ]
+  }
+}

@@ -1,59 +1,653 @@
 {
-  "model_version": "v3.1.0",
+  "model_version": "v3.4.0-cuda-neutral-augmented",
   "architecture": "DistilBertForSequenceClassification",
   "parameter_count": 66955779,
-  "test_accuracy": 0.8133,
-  "macro_precision": 0.8133,
-  "macro_recall": 0.8133,
-  "macro_f1_score": 0.8089,
+  "hardware": {
+    "cuda_available": true,
+    "device_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "mixed_precision": "FP16 (torch.amp.autocast)"
+  },
+  "epochs_configured": 35,
+  "epochs_trained": 35,
+  "threshold_achieved_epoch": 2,
+  "okay_okay_confidence": 0.8897,
+  "epoch_history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0544,
+      "val_loss": 0.8117,
+      "val_accuracy": 0.6889,
+      "val_macro_f1": 0.6395,
+      "val_neutral_f1": 0.3636,
+      "neutral_cases_passed": "0/3",
+      "regression_cases_passed": "5/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6954,
+      "val_loss": 0.5583,
+      "val_accuracy": 0.8778,
+      "val_macro_f1": 0.8775,
+      "val_neutral_f1": 0.8621,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5125,
+      "val_loss": 0.5089,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8946,
+      "val_neutral_f1": 0.9043,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.3952,
+      "val_loss": 0.5233,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.8889,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.3469,
+      "val_loss": 0.5397,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8835,
+      "val_neutral_f1": 0.8689,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.329,
+      "val_loss": 0.5464,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8834,
+      "val_neutral_f1": 0.876,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.3051,
+      "val_loss": 0.5874,
+      "val_accuracy": 0.8556,
+      "val_macro_f1": 0.8562,
+      "val_neutral_f1": 0.8397,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.3035,
+      "val_loss": 0.5464,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8834,
+      "val_neutral_f1": 0.8689,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.2976,
+      "val_loss": 0.5602,
+      "val_accuracy": 0.8778,
+      "val_macro_f1": 0.8785,
+      "val_neutral_f1": 0.8594,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.2948,
+      "val_loss": 0.5487,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8835,
+      "val_neutral_f1": 0.871,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.2946,
+      "val_loss": 0.5498,
+      "val_accuracy": 0.8889,
+      "val_macro_f1": 0.8891,
+      "val_neutral_f1": 0.88,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.2951,
+      "val_loss": 0.5561,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8835,
+      "val_neutral_f1": 0.873,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.2939,
+      "val_loss": 0.5461,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8945,
+      "val_neutral_f1": 0.8852,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.2926,
+      "val_loss": 0.5374,
+      "val_accuracy": 0.9,
+      "val_macro_f1": 0.8999,
+      "val_neutral_f1": 0.9016,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.2928,
+      "val_loss": 0.5373,
+      "val_accuracy": 0.9,
+      "val_macro_f1": 0.8999,
+      "val_neutral_f1": 0.9,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.2937,
+      "val_loss": 0.573,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8835,
+      "val_neutral_f1": 0.873,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.2928,
+      "val_loss": 0.5715,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8838,
+      "val_neutral_f1": 0.8661,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.2936,
+      "val_loss": 0.5677,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8836,
+      "val_neutral_f1": 0.875,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.2922,
+      "val_loss": 0.588,
+      "val_accuracy": 0.8778,
+      "val_macro_f1": 0.878,
+      "val_neutral_f1": 0.864,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.2929,
+      "val_loss": 0.6105,
+      "val_accuracy": 0.8778,
+      "val_macro_f1": 0.879,
+      "val_neutral_f1": 0.855,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.2922,
+      "val_loss": 0.5573,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.9,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.2924,
+      "val_loss": 0.5816,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8836,
+      "val_neutral_f1": 0.875,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.292,
+      "val_loss": 0.5722,
+      "val_accuracy": 0.8889,
+      "val_macro_f1": 0.8891,
+      "val_neutral_f1": 0.8819,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.2922,
+      "val_loss": 0.5658,
+      "val_accuracy": 0.9,
+      "val_macro_f1": 0.9007,
+      "val_neutral_f1": 0.8889,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 25,
+      "train_loss": 0.2935,
+      "val_loss": 0.5545,
+      "val_accuracy": 0.8889,
+      "val_macro_f1": 0.8888,
+      "val_neutral_f1": 0.8871,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 26,
+      "train_loss": 0.2919,
+      "val_loss": 0.556,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8834,
+      "val_neutral_f1": 0.871,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 27,
+      "train_loss": 0.2921,
+      "val_loss": 0.5676,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8841,
+      "val_neutral_f1": 0.8702,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 28,
+      "train_loss": 0.292,
+      "val_loss": 0.5718,
+      "val_accuracy": 0.8833,
+      "val_macro_f1": 0.8841,
+      "val_neutral_f1": 0.8702,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 29,
+      "train_loss": 0.292,
+      "val_loss": 0.5618,
+      "val_accuracy": 0.8889,
+      "val_macro_f1": 0.889,
+      "val_neutral_f1": 0.88,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 30,
+      "train_loss": 0.2922,
+      "val_loss": 0.5568,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.8943,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 31,
+      "train_loss": 0.2919,
+      "val_loss": 0.5587,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.8943,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 32,
+      "train_loss": 0.2919,
+      "val_loss": 0.5588,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8945,
+      "val_neutral_f1": 0.8871,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 33,
+      "train_loss": 0.2919,
+      "val_loss": 0.5598,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.8943,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 34,
+      "train_loss": 0.2919,
+      "val_loss": 0.558,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.8943,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    },
+    {
+      "epoch": 35,
+      "train_loss": 0.2919,
+      "val_loss": 0.5575,
+      "val_accuracy": 0.8944,
+      "val_macro_f1": 0.8944,
+      "val_neutral_f1": 0.8943,
+      "neutral_cases_passed": "3/3",
+      "regression_cases_passed": "6/6",
+      "vram_mib": 890.8
+    }
+  ],
+  "accuracy": 0.8444,
+  "precision": 0.8504,
+  "recall": 0.8444,
+  "f1_score": 0.8406,
+  "training_date": "2026-11-15",
+  "test_accuracy": 0.8444,
+  "macro_precision": 0.8504,
+  "macro_recall": 0.8444,
+  "macro_f1_score": 0.8406,
   "per_class_metrics": {
     "POSITIVE": {
-      "precision": 0.8679,
-      "recall": 0.92,
-      "f1": 0.8932
+      "precision": 0.8028,
+      "recall": 0.95,
+      "f1": 0.8702
     },
     "NEUTRAL": {
-      "precision": 0.8,
-      "recall": 0.64,
-      "f1": 0.7111
+      "precision": 0.8913,
+      "recall": 0.6833,
+      "f1": 0.7736
     },
     "NEGATIVE": {
-      "precision": 0.7719,
-      "recall": 0.88,
-      "f1": 0.8224
+      "precision": 0.8571,
+      "recall": 0.9,
+      "f1": 0.878
     }
   },
   "confusion_matrix": [
     [
-      46,
-      3,
-      1
-    ],
-    [
-      6,
-      32,
-      12
-    ],
-    [
+      57,
       1,
-      5,
-      44
+      2
+    ],
+    [
+      12,
+      41,
+      7
+    ],
+    [
+      2,
+      4,
+      54
     ]
   ],
-  "average_inference_latency_ms": 31.38,
-  "p95_inference_latency_ms": 37.27,
+  "average_inference_latency_ms": 6.82,
+  "edge_case_evaluation": [
+    {
+      "text": "Product is okay okay, not bad for this price range if you don't expect too much.",
+      "expected": "NEUTRAL",
+      "predicted": "NEUTRAL",
+      "confidence": 0.8897,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0415,
+        "NEUTRAL": 0.8897,
+        "NEGATIVE": 0.0688
+      }
+    },
+    {
+      "text": "It's decent for the money but nothing special.",
+      "expected": "NEUTRAL",
+      "predicted": "NEUTRAL",
+      "confidence": 0.9208,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0226,
+        "NEUTRAL": 0.9208,
+        "NEGATIVE": 0.0566
+      }
+    },
+    {
+      "text": "Not the best, not the worst.",
+      "expected": "NEUTRAL",
+      "predicted": "NEUTRAL",
+      "confidence": 0.9103,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0447,
+        "NEUTRAL": 0.9103,
+        "NEGATIVE": 0.0451
+      }
+    },
+    {
+      "text": "The latest update noticeably improved page load speeds, cutting my daily workflow time in half",
+      "expected": "POSITIVE",
+      "predicted": "POSITIVE",
+      "confidence": 0.9174,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.9174,
+        "NEUTRAL": 0.0316,
+        "NEGATIVE": 0.051
+      }
+    },
+    {
+      "text": "The battery lasts for days and charges super fast. Best phone I've ever owned!",
+      "expected": "POSITIVE",
+      "predicted": "POSITIVE",
+      "confidence": 0.9263,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.9263,
+        "NEUTRAL": 0.0284,
+        "NEGATIVE": 0.0453
+      }
+    },
+    {
+      "text": "The product is cheap and affordable.",
+      "expected": "POSITIVE",
+      "predicted": "POSITIVE",
+      "confidence": 0.8892,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.8892,
+        "NEUTRAL": 0.0721,
+        "NEGATIVE": 0.0387
+      }
+    },
+    {
+      "text": "The color is different from what I expected, but I love it.",
+      "expected": "POSITIVE",
+      "predicted": "POSITIVE",
+      "confidence": 0.9182,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.9182,
+        "NEUTRAL": 0.0342,
+        "NEGATIVE": 0.0476
+      }
+    },
+    {
+      "text": "The product is not broken.",
+      "expected": "NEUTRAL",
+      "predicted": "NEUTRAL",
+      "confidence": 0.8712,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0803,
+        "NEUTRAL": 0.8712,
+        "NEGATIVE": 0.0485
+      }
+    },
+    {
+      "text": "Duplicate product sent by seller, completely different color and very cheap plastic quality.",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "confidence": 0.9253,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0446,
+        "NEUTRAL": 0.03,
+        "NEGATIVE": 0.9253
+      }
+    },
+    {
+      "text": "my product is not good",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "confidence": 0.9295,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0399,
+        "NEUTRAL": 0.0306,
+        "NEGATIVE": 0.9295
+      }
+    },
+    {
+      "text": "The mobile app layout breaks on smaller screens, cutting off important action buttons",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "confidence": 0.9212,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0488,
+        "NEUTRAL": 0.03,
+        "NEGATIVE": 0.9212
+      }
+    },
+    {
+      "text": "never worked properly out of the box",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "confidence": 0.937,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0319,
+        "NEUTRAL": 0.0311,
+        "NEGATIVE": 0.937
+      }
+    },
+    {
+      "text": "isn't worth the money",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "confidence": 0.9395,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0339,
+        "NEUTRAL": 0.0267,
+        "NEGATIVE": 0.9395
+      }
+    },
+    {
+      "text": "good for nothing",
+      "expected": "NEGATIVE",
+      "predicted": "NEGATIVE",
+      "confidence": 0.9351,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0326,
+        "NEUTRAL": 0.0323,
+        "NEGATIVE": 0.9351
+      }
+    },
+    {
+      "text": "It is average.",
+      "expected": "NEUTRAL",
+      "predicted": "NEUTRAL",
+      "confidence": 0.9412,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0231,
+        "NEUTRAL": 0.9412,
+        "NEGATIVE": 0.0357
+      }
+    },
+    {
+      "text": "Standard delivery and regular packaging.",
+      "expected": "NEUTRAL",
+      "predicted": "NEUTRAL",
+      "confidence": 0.9339,
+      "passed": true,
+      "probabilities": {
+        "POSITIVE": 0.0296,
+        "NEUTRAL": 0.9339,
+        "NEGATIVE": 0.0365
+      }
+    }
+  ],
   "dataset_composition": {
     "sources": [
-      "Amazon Product Reviews (fancyzhx/amazon_polarity)",
-      "Stanford Sentiment Treebank (SST-2 & SST-5)",
-      "Domain Telemetry"
+      "Amazon Product Reviews (3-star & polarity)",
+      "Stanford Sentiment Treebank (SST-5 neutral & SST-2)",
+      "Curated Lukewarm & Tech Defect Telemetry"
     ],
-    "total_samples": 1500,
-    "train_samples": 1200,
-    "val_samples": 150,
-    "test_samples": 150,
+    "total_samples": 1800,
+    "train_samples": 1440,
+    "val_samples": 180,
+    "test_samples": 180,
     "class_distribution": "Equal (Balanced 33.3% / 33.3% / 33.3%)"
   },
-  "training_duration_seconds": 355.15,
-  "training_timestamp": "2026-11-15 14:01:35 UTC"
+  "training_duration_seconds": 241.22,
+  "training_timestamp": "2026-11-15 17:53:57 UTC"
 }

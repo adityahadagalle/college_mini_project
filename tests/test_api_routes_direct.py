@@ -146,8 +146,15 @@ class TestBatchRouterDirect:
             assert status_resp.status == "PENDING"
 
             # Download non-completed job raises 400
+            from types import SimpleNamespace
+            from app.api.v1.auth import get_current_user
+
+            mock_req = SimpleNamespace(
+                app=SimpleNamespace(dependency_overrides={get_current_user: lambda: user}),
+                headers={},
+            )
             with pytest.raises(HTTPException) as exc2:
-                await batch.download_batch_results(b_resp.job_id, user, db)
+                await batch.download_batch_results(b_resp.job_id, mock_req, token=None, format="csv", db=db)
             assert exc2.value.status_code == 400
 
             # Status nonexistent raises 404

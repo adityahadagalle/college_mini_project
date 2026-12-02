@@ -181,6 +181,8 @@ class PredictResponse(BaseModel):
     text_content: str
     sentiment: str
     confidence: float
+    is_uncertain: Optional[bool] = None
+    uncertainty_threshold: Optional[float] = None
     probabilities: Dict[str, float]
     latency_ms: float
     explainability: List[ExplainabilityToken] = []

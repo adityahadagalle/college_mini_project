@@ -1,7 +1,7 @@
 """Unified Multi-Capability Orchestration Service.
 
 Integrates:
-1. Overall Sentiment (TensorFlow BiLSTM-SelfAttention)
+1. Overall Sentiment (DistilBERT-SequenceClassification)
 2. Aspect-Based Sentiment Analysis (DeBERTa-v3 ATE + ALSC)
 3. Emotion Detection (RoBERTa-GoEmotions Multi-Label)
 4. Automatic Topic Discovery Projection (frozen-centroid cosine similarity)
@@ -53,7 +53,7 @@ from app.services.topic_service import topic_service
 
 logger = logging.getLogger(__name__)
 
-DRIFT_THRESHOLD = 0.45
+DRIFT_THRESHOLD = 0.25
 
 
 class IntelligenceService:
@@ -196,7 +196,7 @@ class IntelligenceService:
             )
             capability_status["sentiment"] = CapabilityStatusItem(
                 status="completed",
-                model_name="TensorFlow-BiLSTM-SelfAttention",
+                model_name=sent_res.get("model_name", "facebook/bart-large-mnli"),
                 model_version="v1.0.0",
                 latency_ms=round(sent_lat, 2),
             )

@@ -1,0 +1,71 @@
+{
+  "exp_name": "p2_roberta_base",
+  "model_name": "roberta-base",
+  "loss_type": "ce",
+  "label_smoothing": 0.05,
+  "lr": 2e-05,
+  "epochs": 3,
+  "batch_size": 8,
+  "grad_accum": 4,
+  "max_length": 192,
+  "source_balanced": true,
+  "grad_checkpointing": false,
+  "best_epoch": 3,
+  "elapsed_seconds": 1082.3,
+  "best_val_metrics": {
+    "val_loss": 0.7057,
+    "val_acc": 0.7718,
+    "val_macro_f1": 0.7521,
+    "val_sst_macro_f1": 0.6814,
+    "val_amz_macro_f1": 0.7959,
+    "per_class_f1": {
+      "NEGATIVE": 0.8011,
+      "NEUTRAL": 0.5931,
+      "POSITIVE": 0.8622
+    }
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7778,
+      "val_loss": 0.6941,
+      "val_acc": 0.7529,
+      "val_macro_f1": 0.74,
+      "val_sst_macro_f1": 0.6788,
+      "val_amz_macro_f1": 0.7654,
+      "per_class_f1": {
+        "NEGATIVE": 0.7569,
+        "NEUTRAL": 0.6036,
+        "POSITIVE": 0.8596
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5757,
+      "val_loss": 0.6835,
+      "val_acc": 0.7737,
+      "val_macro_f1": 0.7483,
+      "val_sst_macro_f1": 0.6633,
+      "val_amz_macro_f1": 0.7932,
+      "per_class_f1": {
+        "NEGATIVE": 0.8106,
+        "NEUTRAL": 0.5714,
+        "POSITIVE": 0.8629
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5076,
+      "val_loss": 0.7057,
+      "val_acc": 0.7718,
+      "val_macro_f1": 0.7521,
+      "val_sst_macro_f1": 0.6814,
+      "val_amz_macro_f1": 0.7959,
+      "per_class_f1": {
+        "NEGATIVE": 0.8011,
+        "NEUTRAL": 0.5931,
+        "POSITIVE": 0.8622
+      }
+    }
+  ]
+}

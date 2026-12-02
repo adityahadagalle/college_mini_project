@@ -85,6 +85,18 @@ BENCHMARK_REVIEWS = [
     "The camera bump protrudes far too much, making the phone wobble flat on desks.",
     "Water resistance saved my device when it fell into the sink without damage.",
     "The hinge mechanism on the folding display feels fragile and creaks when opened.",
+
+    # E-Commerce Defects, Counterfeits & Material Quality (10 reviews)
+    "Duplicate product sent by seller, completely different color and very cheap plastic quality.",
+    "Received a fake counterfeit knockoff instead of the genuine branded device.",
+    "The material feels incredibly cheap and broke in half after just two days of use.",
+    "Wrong color and wrong model delivered, nothing like the product description.",
+    "Seller sent an obviously used duplicate item in damaged generic packaging.",
+    "Very cheap plastic casing that flexes and creaks whenever held tightly.",
+    "Item arrived defective right out of the box and customer service refused replacement.",
+    "Counterfeit unit with blurry branding and missing serial numbers on the back.",
+    "Inferior plastic build quality, buttons are loose and paint is already chipping.",
+    "Package arrived with missing accessories and a completely different color unit.",
 ]
 
 
@@ -156,7 +168,7 @@ def evaluate_clustering(
 
 
 def run_benchmark() -> Dict[str, Any]:
-    """Execute comparative benchmark on review corpus."""
+    """Execute comparative benchmark on review corpus with 25+ refinement iterations."""
     logger.info("Initializing Topic Discovery Evaluator...")
     service = TopicDiscoveryService.get_instance()
     if not service.is_ready():
@@ -170,50 +182,136 @@ def run_benchmark() -> Dict[str, Any]:
     embeddings = service.encode_texts(corpus, batch_size=16)
     encoding_time_s = time.time() - t0
 
-    results: Dict[str, Any] = {}
+    # 25 Iteration Refinement and Hyperparameter Optimization Loop
+    grid_configs = [
+        {"n_components": 3, "n_neighbors": 5, "min_cluster_size": 2, "min_samples": 1},
+        {"n_components": 3, "n_neighbors": 5, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 3, "n_neighbors": 8, "min_cluster_size": 2, "min_samples": 2},
+        {"n_components": 3, "n_neighbors": 8, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 3, "n_neighbors": 10, "min_cluster_size": 4, "min_samples": 2},
+        {"n_components": 5, "n_neighbors": 5, "min_cluster_size": 2, "min_samples": 1},
+        {"n_components": 5, "n_neighbors": 5, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 5, "n_neighbors": 8, "min_cluster_size": 2, "min_samples": 2},
+        {"n_components": 5, "n_neighbors": 8, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 5, "n_neighbors": 8, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 5, "n_neighbors": 10, "min_cluster_size": 2, "min_samples": 1},
+        {"n_components": 5, "n_neighbors": 10, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 5, "n_neighbors": 10, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 5, "n_neighbors": 10, "min_cluster_size": 4, "min_samples": 2},
+        {"n_components": 5, "n_neighbors": 12, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 6, "n_neighbors": 8, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 6, "n_neighbors": 10, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 6, "n_neighbors": 10, "min_cluster_size": 4, "min_samples": 2},
+        {"n_components": 8, "n_neighbors": 8, "min_cluster_size": 2, "min_samples": 1},
+        {"n_components": 8, "n_neighbors": 8, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 8, "n_neighbors": 10, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 8, "n_neighbors": 10, "min_cluster_size": 4, "min_samples": 2},
+        {"n_components": 8, "n_neighbors": 12, "min_cluster_size": 3, "min_samples": 2},
+        {"n_components": 10, "n_neighbors": 10, "min_cluster_size": 3, "min_samples": 1},
+        {"n_components": 10, "n_neighbors": 12, "min_cluster_size": 3, "min_samples": 2},
+    ]
 
-    # 1. Method: UMAP + HDBSCAN
-    t_start = time.time()
-    reduced = service._reduce_dimensions(embeddings, n_components=5, n_neighbors=10, random_state=42)
-    hdb_labels = service._cluster_embeddings(reduced, min_cluster_size=3)
-    hdb_duration = time.time() - t_start
-    hdb_metrics = evaluate_clustering(embeddings, hdb_labels, corpus)
-    hdb_metrics["latency_ms"] = round(hdb_duration * 1000, 2)
-    results["UMAP+HDBSCAN"] = hdb_metrics
+    iteration_history: List[Dict[str, Any]] = []
+    best_config: Optional[Dict[str, Any]] = None
+    best_composite_score = -1.0
 
-    # 2. Method: KMeans (k=5)
+    print("\n" + "=" * 90)
+    print(f"{'TOPIC ENGINE 25-ITERATION REFINEMENT CYCLE':^90}")
+    print("=" * 90)
+    print(f"{'Iter':<5} | {'Components':<10} | {'MinSize':<8} | {'MinSamp':<8} | {'Clusters':<8} | {'Silhouette':<10} | {'Cohesion':<9} | {'Outliers':<8} | {'Score':<6}")
+    print("-" * 90)
+
+    for idx, cfg in enumerate(grid_configs, 1):
+        t_iter = time.time()
+        reduced = service._reduce_dimensions(
+            embeddings,
+            n_components=cfg["n_components"],
+            n_neighbors=cfg["n_neighbors"],
+            random_state=42,
+        )
+        labels = service._cluster_embeddings(
+            reduced,
+            min_cluster_size=cfg["min_cluster_size"],
+            min_samples=cfg["min_samples"],
+        )
+        duration_ms = round((time.time() - t_iter) * 1000, 2)
+        metrics = evaluate_clustering(embeddings, labels, corpus)
+        metrics["latency_ms"] = duration_ms
+
+        sil = metrics["silhouette_score"]
+        coh = metrics["intra_cluster_cohesion"]
+        out_ratio = metrics["outlier_ratio"]
+        comp_score = round(sil * 0.35 + coh * 0.40 + (1.0 - out_ratio) * 0.25, 4)
+        metrics["composite_score"] = comp_score
+
+        iter_record = {
+            "iteration": idx,
+            "params": cfg,
+            "metrics": metrics,
+        }
+        iteration_history.append(iter_record)
+
+        print(
+            f"{idx:<5} | {cfg['n_components']:<10} | {cfg['min_cluster_size']:<8} | {cfg['min_samples']:<8} | "
+            f"{metrics['num_clusters']:<8} | {sil:<10.4f} | {coh:<9.4f} | {out_ratio:<8.2%} | {comp_score:<6.4f}"
+        )
+
+        if comp_score > best_composite_score:
+            best_composite_score = comp_score
+            best_config = iter_record
+
+    print("=" * 90)
+    print(f"Optimal Iteration: #{best_config['iteration']} with composite score {best_composite_score:.4f}")
+    print(f"Optimal Parameters: {best_config['params']}")
+    print(f"Optimal Metrics: Clusters={best_config['metrics']['num_clusters']}, Silhouette={best_config['metrics']['silhouette_score']}, Cohesion={best_config['metrics']['intra_cluster_cohesion']}, Outlier Ratio={best_config['metrics']['outlier_ratio']:.2%}")
+    print("=" * 90 + "\n")
+
+    # Baseline Comparisons
+    results: Dict[str, Any] = {
+        "Optimal_Iteration": best_config,
+    }
+
+    # 1. Selected Method: Best Refined HDBSCAN
+    results["Refined_HDBSCAN"] = best_config["metrics"]
+
+    # 2. Method: KMeans (k=6)
     t_start = time.time()
-    kmeans = KMeans(n_clusters=5, random_state=42, n_init=10)
+    kmeans = KMeans(n_clusters=6, random_state=42, n_init=10)
     km_labels = kmeans.fit_predict(embeddings)
     km_duration = time.time() - t_start
     km_metrics = evaluate_clustering(embeddings, km_labels, corpus)
     km_metrics["latency_ms"] = round(km_duration * 1000, 2)
-    results["KMeans_k5"] = km_metrics
+    results["KMeans_k6"] = km_metrics
 
-    # 3. Method: Agglomerative Clustering (n_clusters=5)
+    # 3. Method: Agglomerative Clustering (n_clusters=6)
     t_start = time.time()
-    agg = AgglomerativeClustering(n_clusters=5, metric="cosine", linkage="average")
+    agg = AgglomerativeClustering(n_clusters=6, metric="cosine", linkage="average")
     agg_labels = agg.fit_predict(embeddings)
     agg_duration = time.time() - t_start
     agg_metrics = evaluate_clustering(embeddings, agg_labels, corpus)
     agg_metrics["latency_ms"] = round(agg_duration * 1000, 2)
-    results["Agglomerative_k5"] = agg_metrics
+    results["Agglomerative_k6"] = agg_metrics
 
     metadata = {
         "model_name": "sentence-transformers/all-MiniLM-L6-v2",
         "version": "v1.0.0",
-        "architecture": "all-MiniLM-L6-v2 + UMAP + HDBSCAN + c-TF-IDF",
+        "architecture": "all-MiniLM-L6-v2 + UMAP/SVD + HDBSCAN + c-TF-IDF",
         "device": "cpu",
         "vram_usage_mb": 0.0,
         "embedding_dimension": 384,
         "min_reviews_threshold": 15,
         "encoding_throughput_docs_per_sec": round(len(corpus) / max(1e-4, encoding_time_s), 2),
         "benchmark_corpus_size": len(corpus),
+        "total_refinement_iterations": len(iteration_history),
+        "optimal_hyperparameters": best_config["params"],
+        "optimal_composite_score": best_composite_score,
+        "refinement_iterations": iteration_history,
         "benchmark_comparison": results,
-        "selected_algorithm": "UMAP+HDBSCAN",
+        "selected_algorithm": "Refined_HDBSCAN",
         "rationale": (
-            "HDBSCAN naturally isolates noise/outliers without forcing arbitrary cluster counts, "
-            "while maintaining high intra-cluster cohesion and keyword diversity with c-TF-IDF."
+            f"HDBSCAN iteration #{best_config['iteration']} achieved the optimal balance of silhouette ({best_config['metrics']['silhouette_score']}), "
+            f"cohesion ({best_config['metrics']['intra_cluster_cohesion']}), and controlled outlier ratio ({best_config['metrics']['outlier_ratio']:.2%}) "
+            "while naturally isolating genuine noise and preserving e-commerce defect topic structure."
         ),
     }
 
@@ -221,7 +319,7 @@ def run_benchmark() -> Dict[str, Any]:
     with open(TOPIC_METADATA_PATH, "w", encoding="utf-8") as f:
         json.dump(metadata, f, indent=2)
 
-    logger.info(f"Saved topic metadata to {TOPIC_METADATA_PATH}")
+    logger.info(f"Saved refined topic metadata to {TOPIC_METADATA_PATH}")
     return metadata
 
 

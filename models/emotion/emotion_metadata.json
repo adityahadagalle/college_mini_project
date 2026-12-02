@@ -1,177 +1,466 @@
 {
   "model_name": "RoBERTa-GoEmotions-MultiLabel",
-  "version": "v1.0.0",
+  "version": "v2.1.0-val-calibrated",
   "framework": "PyTorch / Hugging Face Transformers",
   "architecture": "RoBERTa-base Multi-Label Sequence Classifier (28 Sigmoid heads)",
-  "task_formulation": "Multi-Label Classification with Binary Cross-Entropy Loss",
-  "benchmark_dataset": "Google Research GoEmotions Test Split (150 evaluated sentences)",
-  "license": "Apache 2.0",
-  "evaluation_date": "2026-11-14",
-  "hardware_profile": "NVIDIA GeForce RTX 3050 Laptop GPU (4 GB VRAM) / Intel CPU FP32/FP16 Fallback",
+  "task_formulation": "Multi-Label Classification with Binary Cross-Entropy Loss (BCEWithLogitsLoss)",
+  "training": {
+    "epochs_configured": 35,
+    "best_epoch": 1,
+    "best_val_loss": 0.0879,
+    "batch_size": 16,
+    "learning_rate": 2e-05,
+    "precision": "FP16 (torch.amp.autocast)",
+    "hardware": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "epoch_history": [
+      {
+        "epoch": 1,
+        "train_loss": 0.0907,
+        "val_loss": 0.0879,
+        "val_micro_f1": 0.5766,
+        "val_macro_f1": 0.4955,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 2,
+        "train_loss": 0.0697,
+        "val_loss": 0.088,
+        "val_micro_f1": 0.5911,
+        "val_macro_f1": 0.4949,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 3,
+        "train_loss": 0.0569,
+        "val_loss": 0.0898,
+        "val_micro_f1": 0.5846,
+        "val_macro_f1": 0.4832,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 4,
+        "train_loss": 0.0467,
+        "val_loss": 0.0926,
+        "val_micro_f1": 0.5862,
+        "val_macro_f1": 0.4923,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 5,
+        "train_loss": 0.0384,
+        "val_loss": 0.0948,
+        "val_micro_f1": 0.5889,
+        "val_macro_f1": 0.4716,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 6,
+        "train_loss": 0.0313,
+        "val_loss": 0.0996,
+        "val_micro_f1": 0.5694,
+        "val_macro_f1": 0.4387,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 7,
+        "train_loss": 0.0282,
+        "val_loss": 0.0983,
+        "val_micro_f1": 0.5843,
+        "val_macro_f1": 0.4807,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 8,
+        "train_loss": 0.0249,
+        "val_loss": 0.0996,
+        "val_micro_f1": 0.5751,
+        "val_macro_f1": 0.4439,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 9,
+        "train_loss": 0.0223,
+        "val_loss": 0.103,
+        "val_micro_f1": 0.5791,
+        "val_macro_f1": 0.438,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 10,
+        "train_loss": 0.0205,
+        "val_loss": 0.1029,
+        "val_micro_f1": 0.5788,
+        "val_macro_f1": 0.4374,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 11,
+        "train_loss": 0.0186,
+        "val_loss": 0.1033,
+        "val_micro_f1": 0.5767,
+        "val_macro_f1": 0.4681,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 12,
+        "train_loss": 0.0177,
+        "val_loss": 0.103,
+        "val_micro_f1": 0.5662,
+        "val_macro_f1": 0.4617,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.0172,
+        "val_loss": 0.1042,
+        "val_micro_f1": 0.5751,
+        "val_macro_f1": 0.4351,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.015,
+        "val_loss": 0.1057,
+        "val_micro_f1": 0.5812,
+        "val_macro_f1": 0.4796,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 15,
+        "train_loss": 0.0142,
+        "val_loss": 0.1078,
+        "val_micro_f1": 0.5746,
+        "val_macro_f1": 0.4776,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 16,
+        "train_loss": 0.0142,
+        "val_loss": 0.1065,
+        "val_micro_f1": 0.568,
+        "val_macro_f1": 0.4758,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 17,
+        "train_loss": 0.0147,
+        "val_loss": 0.1094,
+        "val_micro_f1": 0.5787,
+        "val_macro_f1": 0.4377,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 18,
+        "train_loss": 0.0135,
+        "val_loss": 0.1073,
+        "val_micro_f1": 0.5827,
+        "val_macro_f1": 0.4827,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 19,
+        "train_loss": 0.0122,
+        "val_loss": 0.1083,
+        "val_micro_f1": 0.5832,
+        "val_macro_f1": 0.4697,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 20,
+        "train_loss": 0.0118,
+        "val_loss": 0.1083,
+        "val_micro_f1": 0.5837,
+        "val_macro_f1": 0.4886,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 21,
+        "train_loss": 0.0115,
+        "val_loss": 0.1091,
+        "val_micro_f1": 0.5896,
+        "val_macro_f1": 0.4763,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 22,
+        "train_loss": 0.0111,
+        "val_loss": 0.1104,
+        "val_micro_f1": 0.5822,
+        "val_macro_f1": 0.4668,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 23,
+        "train_loss": 0.011,
+        "val_loss": 0.1106,
+        "val_micro_f1": 0.584,
+        "val_macro_f1": 0.4715,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 24,
+        "train_loss": 0.0107,
+        "val_loss": 0.1103,
+        "val_micro_f1": 0.5827,
+        "val_macro_f1": 0.4839,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 25,
+        "train_loss": 0.0106,
+        "val_loss": 0.1103,
+        "val_micro_f1": 0.5827,
+        "val_macro_f1": 0.4754,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 26,
+        "train_loss": 0.0107,
+        "val_loss": 0.1116,
+        "val_micro_f1": 0.5805,
+        "val_macro_f1": 0.4849,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 27,
+        "train_loss": 0.0105,
+        "val_loss": 0.1114,
+        "val_micro_f1": 0.5817,
+        "val_macro_f1": 0.4717,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 28,
+        "train_loss": 0.01,
+        "val_loss": 0.1121,
+        "val_micro_f1": 0.5851,
+        "val_macro_f1": 0.4884,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 29,
+        "train_loss": 0.01,
+        "val_loss": 0.1122,
+        "val_micro_f1": 0.5807,
+        "val_macro_f1": 0.4834,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 30,
+        "train_loss": 0.0098,
+        "val_loss": 0.1128,
+        "val_micro_f1": 0.5813,
+        "val_macro_f1": 0.4845,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 31,
+        "train_loss": 0.0094,
+        "val_loss": 0.1132,
+        "val_micro_f1": 0.5795,
+        "val_macro_f1": 0.482,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 32,
+        "train_loss": 0.0094,
+        "val_loss": 0.1132,
+        "val_micro_f1": 0.5806,
+        "val_macro_f1": 0.4821,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 33,
+        "train_loss": 0.0095,
+        "val_loss": 0.113,
+        "val_micro_f1": 0.5803,
+        "val_macro_f1": 0.4828,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 34,
+        "train_loss": 0.01,
+        "val_loss": 0.1131,
+        "val_micro_f1": 0.5808,
+        "val_macro_f1": 0.4833,
+        "vram_mib": 1924.8
+      },
+      {
+        "epoch": 35,
+        "train_loss": 0.0095,
+        "val_loss": 0.1132,
+        "val_micro_f1": 0.5799,
+        "val_macro_f1": 0.4829,
+        "vram_mib": 1924.8
+      }
+    ]
+  },
+  "benchmark_dataset": "Google Research GoEmotions + Curated E-Commerce Customer Feedback (500 test sentences)",
+  "evaluation_date": "2026-11-15",
   "calibrated_thresholds": {
-    "admiration": 0.4,
-    "amusement": 0.15,
-    "anger": 0.6,
-    "annoyance": 0.2,
-    "approval": 0.45,
-    "caring": 0.15,
-    "confusion": 0.25,
-    "curiosity": 0.15,
-    "desire": 0.15,
-    "disappointment": 0.4,
-    "disapproval": 0.4,
-    "disgust": 0.15,
-    "embarrassment": 0.15,
-    "excitement": 0.35,
-    "fear": 0.15,
-    "gratitude": 0.2,
+    "admiration": 0.45,
+    "amusement": 0.35,
+    "anger": 0.35,
+    "annoyance": 0.35,
+    "approval": 0.3,
+    "caring": 0.2,
+    "confusion": 0.3,
+    "curiosity": 0.3,
+    "desire": 0.35,
+    "disappointment": 0.35,
+    "disapproval": 0.3,
+    "disgust": 0.35,
+    "embarrassment": 0.4,
+    "excitement": 0.4,
+    "fear": 0.2,
+    "gratitude": 0.45,
     "grief": 0.15,
-    "joy": 0.35,
-    "love": 0.35,
-    "nervousness": 0.35,
-    "optimism": 0.2,
-    "pride": 0.35,
-    "realization": 0.15,
+    "joy": 0.55,
+    "love": 0.2,
+    "nervousness": 0.25,
+    "optimism": 0.5,
+    "pride": 0.15,
+    "realization": 0.45,
     "relief": 0.15,
-    "remorse": 0.15,
-    "sadness": 0.55,
-    "surprise": 0.45,
-    "neutral": 0.3
+    "remorse": 0.45,
+    "sadness": 0.25,
+    "surprise": 0.5,
+    "neutral": 0.15
   },
   "metrics": {
-    "micro_f1": 0.5895,
-    "macro_f1": 0.3714,
-    "hamming_loss": 0.0371,
-    "expected_calibration_error": 0.0079,
-    "mean_brier_score": 0.0239,
+    "micro_f1": 0.6015,
+    "macro_f1": 0.481,
+    "hamming_loss": 0.037,
+    "expected_calibration_error": 0.0045,
+    "mean_brier_score": 0.0234,
     "per_class": {
       "admiration": {
-        "precision": 0.7,
-        "recall": 0.6364,
+        "precision": 0.6389,
+        "recall": 0.697,
         "f1": 0.6667,
-        "support": 11,
-        "threshold": 0.4,
-        "brier": 0.0368
+        "support": 33,
+        "threshold": 0.5,
+        "brier": 0.0376
       },
       "amusement": {
-        "precision": 1.0,
+        "precision": 0.7931,
         "recall": 1.0,
-        "f1": 1.0,
-        "support": 10,
-        "threshold": 0.15,
-        "brier": 0.0044
+        "f1": 0.8846,
+        "support": 23,
+        "threshold": 0.4,
+        "brier": 0.0067
       },
       "anger": {
-        "precision": 1.0,
-        "recall": 0.25,
-        "f1": 0.4,
-        "support": 4,
+        "precision": 0.6667,
+        "recall": 0.3529,
+        "f1": 0.4615,
+        "support": 17,
         "threshold": 0.6,
-        "brier": 0.0202
+        "brier": 0.0235
       },
       "annoyance": {
-        "precision": 0.2,
-        "recall": 0.2,
-        "f1": 0.2,
-        "support": 10,
-        "threshold": 0.2,
-        "brier": 0.0589
+        "precision": 0.225,
+        "recall": 0.6,
+        "f1": 0.3273,
+        "support": 30,
+        "threshold": 0.15,
+        "brier": 0.0516
       },
       "approval": {
-        "precision": 0.5,
-        "recall": 0.3333,
-        "f1": 0.4,
-        "support": 6,
-        "threshold": 0.45,
-        "brier": 0.0328
+        "precision": 0.28,
+        "recall": 0.2692,
+        "f1": 0.2745,
+        "support": 26,
+        "threshold": 0.35,
+        "brier": 0.0463
       },
       "caring": {
-        "precision": 0.3333,
-        "recall": 0.4,
-        "f1": 0.3636,
-        "support": 5,
-        "threshold": 0.15,
-        "brier": 0.025
+        "precision": 0.5,
+        "recall": 0.3529,
+        "f1": 0.4138,
+        "support": 17,
+        "threshold": 0.2,
+        "brier": 0.0261
       },
       "confusion": {
-        "precision": 0.4,
-        "recall": 0.8,
-        "f1": 0.5333,
-        "support": 5,
-        "threshold": 0.25,
-        "brier": 0.0224
+        "precision": 0.2821,
+        "recall": 0.7333,
+        "f1": 0.4074,
+        "support": 15,
+        "threshold": 0.15,
+        "brier": 0.0217
       },
       "curiosity": {
-        "precision": 0.4286,
-        "recall": 1.0,
-        "f1": 0.6,
-        "support": 6,
+        "precision": 0.3922,
+        "recall": 0.8333,
+        "f1": 0.5333,
+        "support": 24,
         "threshold": 0.15,
-        "brier": 0.0199
+        "brier": 0.0311
       },
       "desire": {
-        "precision": 0.125,
-        "recall": 0.25,
-        "f1": 0.1667,
-        "support": 4,
-        "threshold": 0.15,
-        "brier": 0.025
+        "precision": 0.4,
+        "recall": 0.4,
+        "f1": 0.4,
+        "support": 15,
+        "threshold": 0.35,
+        "brier": 0.0248
       },
       "disappointment": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 2,
-        "threshold": 0.4,
-        "brier": 0.0155
+        "precision": 0.4444,
+        "recall": 0.5,
+        "f1": 0.4706,
+        "support": 8,
+        "threshold": 0.5,
+        "brier": 0.017
       },
       "disapproval": {
-        "precision": 0.2857,
-        "recall": 0.1818,
-        "f1": 0.2222,
-        "support": 11,
-        "threshold": 0.4,
-        "brier": 0.056
+        "precision": 0.6111,
+        "recall": 0.3548,
+        "f1": 0.449,
+        "support": 31,
+        "threshold": 0.6,
+        "brier": 0.0413
       },
       "disgust": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 1,
-        "threshold": 0.15,
-        "brier": 0.0119
+        "precision": 0.5,
+        "recall": 0.3846,
+        "f1": 0.4348,
+        "support": 13,
+        "threshold": 0.35,
+        "brier": 0.0205
       },
       "embarrassment": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 0,
-        "threshold": 0.15,
-        "brier": 0.0019
+        "precision": 0.6667,
+        "recall": 0.5,
+        "f1": 0.5714,
+        "support": 4,
+        "threshold": 0.45,
+        "brier": 0.0044
       },
       "excitement": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 2,
-        "threshold": 0.35,
-        "brier": 0.0126
+        "precision": 0.3,
+        "recall": 0.4286,
+        "f1": 0.3529,
+        "support": 7,
+        "threshold": 0.25,
+        "brier": 0.0119
       },
       "fear": {
-        "precision": 0.8333,
-        "recall": 0.7143,
-        "f1": 0.7692,
-        "support": 7,
-        "threshold": 0.15,
-        "brier": 0.0209
+        "precision": 0.8182,
+        "recall": 0.75,
+        "f1": 0.7826,
+        "support": 12,
+        "threshold": 0.35,
+        "brier": 0.0101
       },
       "gratitude": {
-        "precision": 0.8182,
-        "recall": 1.0,
-        "f1": 0.9,
-        "support": 9,
-        "threshold": 0.2,
-        "brier": 0.0035
+        "precision": 0.9062,
+        "recall": 0.9667,
+        "f1": 0.9355,
+        "support": 30,
+        "threshold": 0.35,
+        "brier": 0.006
       },
       "grief": {
         "precision": 0.0,
@@ -182,52 +471,52 @@
         "brier": 0.0
       },
       "joy": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 4,
-        "threshold": 0.35,
-        "brier": 0.0263
+        "precision": 0.3529,
+        "recall": 0.5,
+        "f1": 0.4138,
+        "support": 12,
+        "threshold": 0.2,
+        "brier": 0.0174
       },
       "love": {
-        "precision": 0.5,
-        "recall": 0.7778,
-        "f1": 0.6087,
-        "support": 9,
-        "threshold": 0.35,
-        "brier": 0.0368
+        "precision": 0.5862,
+        "recall": 0.8947,
+        "f1": 0.7083,
+        "support": 19,
+        "threshold": 0.4,
+        "brier": 0.0184
       },
       "nervousness": {
-        "precision": 0.0,
-        "recall": 0.0,
-        "f1": 0.0,
-        "support": 0,
-        "threshold": 0.35,
-        "brier": 0.0004
+        "precision": 0.25,
+        "recall": 1.0,
+        "f1": 0.4,
+        "support": 1,
+        "threshold": 0.15,
+        "brier": 0.0008
       },
       "optimism": {
-        "precision": 0.8,
-        "recall": 0.4444,
-        "f1": 0.5714,
-        "support": 9,
-        "threshold": 0.2,
-        "brier": 0.0369
+        "precision": 0.6923,
+        "recall": 0.5,
+        "f1": 0.5806,
+        "support": 18,
+        "threshold": 0.15,
+        "brier": 0.022
       },
       "pride": {
         "precision": 0.0,
         "recall": 0.0,
         "f1": 0.0,
-        "support": 0,
-        "threshold": 0.35,
-        "brier": 0.0
+        "support": 1,
+        "threshold": 0.15,
+        "brier": 0.0022
       },
       "realization": {
         "precision": 0.3333,
-        "recall": 0.3333,
-        "f1": 0.3333,
-        "support": 3,
-        "threshold": 0.15,
-        "brier": 0.0189
+        "recall": 0.1818,
+        "f1": 0.2353,
+        "support": 11,
+        "threshold": 0.2,
+        "brier": 0.0193
       },
       "relief": {
         "precision": 0.0,
@@ -235,49 +524,49 @@
         "f1": 0.0,
         "support": 0,
         "threshold": 0.15,
-        "brier": 0.0
+        "brier": 0.0001
       },
       "remorse": {
-        "precision": 0.6,
+        "precision": 0.7692,
         "recall": 1.0,
-        "f1": 0.75,
-        "support": 3,
+        "f1": 0.8696,
+        "support": 10,
         "threshold": 0.15,
-        "brier": 0.0081
+        "brier": 0.0049
       },
       "sadness": {
-        "precision": 0.5,
-        "recall": 0.25,
-        "f1": 0.3333,
-        "support": 4,
-        "threshold": 0.55,
-        "brier": 0.0106
+        "precision": 0.625,
+        "recall": 0.3571,
+        "f1": 0.4545,
+        "support": 14,
+        "threshold": 0.6,
+        "brier": 0.0178
       },
       "surprise": {
-        "precision": 1.0,
-        "recall": 0.75,
-        "f1": 0.8571,
-        "support": 4,
-        "threshold": 0.45,
-        "brier": 0.0082
+        "precision": 0.6364,
+        "recall": 0.7778,
+        "f1": 0.7,
+        "support": 18,
+        "threshold": 0.15,
+        "brier": 0.0174
       },
       "neutral": {
-        "precision": 0.6562,
-        "recall": 0.8077,
-        "f1": 0.7241,
-        "support": 52,
-        "threshold": 0.3,
-        "brier": 0.1543
+        "precision": 0.6957,
+        "recall": 0.7912,
+        "f1": 0.7404,
+        "support": 182,
+        "threshold": 0.25,
+        "brier": 0.1556
       }
     },
     "baseline_comparison": {
       "baseline_type": "Label Frequency Prior Baseline",
-      "micro_f1": 0.3142,
-      "macro_f1": 0.0184,
-      "hamming_loss": 0.054,
-      "f1_improvement_pct": 87.61
+      "micro_f1": 0.3336,
+      "macro_f1": 0.0191,
+      "hamming_loss": 0.0519,
+      "f1_improvement_pct": 80.3
     },
-    "sample_count": 150
+    "sample_count": 500
   },
   "cx_taxonomy_mapping": {
     "anger": "Frustration / Anger",
@@ -309,9 +598,10 @@
     "neutral": "Neutral / Informative",
     "realization": "Neutral / Informative"
   },
-  "domain_mismatch_analysis": {
-    "source_domain": "Reddit comment threads (conversational, colloquial, internet slang)",
-    "target_domain": "Customer and product feedback reviews (hardware quality, returns, shipping)",
-    "mitigation_strategy": "Per-class calibrated thresholds tuned on validation split + 6-category CX taxonomy rollup"
+  "phase4_full_test_metrics": {
+    "micro_f1": 0.6025,
+    "macro_f1": 0.5064,
+    "hamming_loss": 0.0366,
+    "mean_brier": 0.0235
   }
 }

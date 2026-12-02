@@ -1,0 +1,214 @@
+{
+  "cold_load_and_memory": {
+    "sentiment_s": 4.185,
+    "absa_s": 4.48,
+    "emotion_s": 0.963,
+    "topic_s": 0.387,
+    "total_ram_mb": 2034.4,
+    "gpu_vram_allocated_mb": 1462.3
+  },
+  "loaded_checkpoints": {
+    "sentiment": {
+      "dir": "models\\sentiment_roberta_v3_amazon_sst",
+      "name": "roberta-base-amazon-sst5-v3",
+      "version": "3.0.0",
+      "temp": 1.3242,
+      "thr": 0.6
+    },
+    "absa": {
+      "ate_dir": "models/absa/ate",
+      "alsc_dir": "models/absa/alsc",
+      "version": "v2.0.0"
+    },
+    "emotion": {
+      "dir": "C:\\Users\\adity\\Downloads\\sentiment-intelligence-platform-main\\models\\emotion",
+      "version": "v2.1.0-val-calibrated",
+      "anger_th": 0.35,
+      "neutral_th": 0.15
+    },
+    "topics": {
+      "dir": "C:\\Users\\adity\\Downloads\\sentiment-intelligence-platform-main\\models\\topics\\embedding_model",
+      "name": "sentence-transformers/all-MiniLM-L6-v2",
+      "html_norm_test": "A B&C"
+    }
+  },
+  "ood_corpus": {
+    "n": 300,
+    "categories": {
+      "Office_Products": 114,
+      "Sports_and_Outdoors": 114,
+      "Tools_and_Home_Improvement": 72
+    },
+    "leakage": 0
+  },
+  "sentiment_ood_300": {
+    "n": 300,
+    "accuracy": 0.7433,
+    "macro_f1": 0.7479,
+    "per_class_f1": {
+      "NEGATIVE": 0.7404,
+      "NEUTRAL": 0.6507,
+      "POSITIVE": 0.8525
+    },
+    "confusion_matrix": [
+      [
+        77,
+        23,
+        0
+      ],
+      [
+        27,
+        68,
+        5
+      ],
+      [
+        4,
+        18,
+        78
+      ]
+    ],
+    "batch_throughput_docs_per_sec": 187.52,
+    "sample_errors": [
+      {
+        "category": "Office_Products",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.5156,
+        "text": "product but didn\u2019t work. Unfortunately it didn\u2019t work"
+      },
+      {
+        "category": "Office_Products",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.4983,
+        "text": "Remanufactured Ink Cartridge Replacement for HP 901 (Color, 2-Pack). ITEM BEING RETURNED. . . . PROBLEM WITH SHIPPING. . . . .<br /><br />NO COMMENTS"
+      },
+      {
+        "category": "Office_Products",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.6642,
+        "text": "Not as secure around the sides whenyou roll it up .... Not as secure around the sides whenyou roll it up, the pencils kind of push out when you roll it"
+      },
+      {
+        "category": "Office_Products",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.7918,
+        "text": "Not very tacky when using. Color variety though is nice."
+      },
+      {
+        "category": "Office_Products",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.7028,
+        "text": "not what i was hoping for. my original review of this said i loved it but the more i use them the more i dont love them .. heavy and the keep slipping off my glasses im probably re"
+      },
+      {
+        "category": "Office_Products",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.4937,
+        "text": "I purchased this corded phone for when the power goes out. It is white... the buttons are fairly large and there is a speaker phone option. There are buttons for speed dial - I don"
+      },
+      {
+        "category": "Sports_and_Outdoors",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.6574,
+        "text": "Hardest to use.... I'm terrible with planks so I was terrible at this. Maybe my abs are in need of a lot of strengthening but I couldn't do exercises with this for the life of me. "
+      },
+      {
+        "category": "Sports_and_Outdoors",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.5021,
+        "text": "Broke after a few months. I ordered this 2 months ago to use while running or biking. Today the connector between the hose and the bag broke, spilling water all over the place. I r"
+      },
+      {
+        "category": "Sports_and_Outdoors",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.7606,
+        "text": "My daughter wanted but doesn\u2019t fit. Too large and not for little girls. More for adults or older teens."
+      },
+      {
+        "category": "Sports_and_Outdoors",
+        "actual": "NEGATIVE",
+        "pred": "NEUTRAL",
+        "conf": 0.759,
+        "text": "Now it doesn't work at all... I am returning this.. Update... after charging approximately 3 times, now it won't turn on or do anything at all.<br /><br />I chose this one because "
+      }
+    ]
+  },
+  "absa_full_mams": {
+    "mams_sentences": 500,
+    "mams_aspects": 1336,
+    "ate": {
+      "precision": 0.7209,
+      "recall": 0.6362,
+      "f1": 0.6759
+    },
+    "alsc": {
+      "accuracy": 0.8466,
+      "macro_f1": 0.8421,
+      "confusion_matrix": [
+        [
+          276,
+          31,
+          22
+        ],
+        [
+          40,
+          521,
+          46
+        ],
+        [
+          23,
+          43,
+          334
+        ]
+      ]
+    },
+    "elapsed_s": 66.36
+  },
+  "emotion_full_test": {
+    "n": 5427,
+    "micro_f1": 0.6025,
+    "macro_f1": 0.5064,
+    "hamming_loss": 0.0366,
+    "mean_brier": 0.0235,
+    "throughput_docs_per_sec": 1194.5
+  },
+  "topics_ood_300": {
+    "n": 300,
+    "num_clusters": 3,
+    "outlier_ratio": 0.0933,
+    "silhouette": 0.072,
+    "html_artifacts_found": [],
+    "throughput_docs_per_sec": 41.28,
+    "cluster_keywords": {
+      "0": [
+        "printer",
+        "okay",
+        "easily",
+        "works",
+        "don"
+      ],
+      "1": [
+        "work",
+        "like",
+        "great",
+        "love",
+        "good"
+      ],
+      "2": [
+        "tattoos",
+        "hallmark",
+        "sketch",
+        "cards",
+        "resin"
+      ]
+    }
+  }
+}

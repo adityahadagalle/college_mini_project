@@ -1,0 +1,267 @@
+{
+  "mams_ate": {
+    "strategy_a_current": {
+      "precision": 0.5893,
+      "recall": 0.5509,
+      "f1": 0.5695,
+      "tp": 736,
+      "fp": 513,
+      "fn": 600
+    },
+    "strategy_b_pure_neural": {
+      "precision": 0.7209,
+      "recall": 0.6362,
+      "f1": 0.6759,
+      "tp": 850,
+      "fp": 329,
+      "fn": 486
+    },
+    "strategy_c_compound_rescue": {
+      "precision": 0.7034,
+      "recall": 0.6213,
+      "f1": 0.6598,
+      "tp": 830,
+      "fp": 350,
+      "fn": 506
+    }
+  },
+  "hard_examples": [
+    {
+      "text": "The battery life is great, but the plastic quality feels cheap.",
+      "expected": [
+        [
+          "battery life",
+          "POSITIVE"
+        ],
+        [
+          "plastic quality",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "battery life",
+          "POSITIVE"
+        ],
+        [
+          "plastic quality",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "battery life",
+          "POSITIVE"
+        ],
+        [
+          "plastic quality",
+          "NEGATIVE"
+        ]
+      ]
+    },
+    {
+      "text": "Fast charging works well, though the screen brightness is disappointing.",
+      "expected": [
+        [
+          "fast charging",
+          "POSITIVE"
+        ],
+        [
+          "screen brightness",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "screen brightness",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "Fast charging",
+          "POSITIVE"
+        ],
+        [
+          "screen brightness",
+          "NEGATIVE"
+        ]
+      ]
+    },
+    {
+      "text": "Delivery was delayed by a week and customer support never replied.",
+      "expected": [
+        [
+          "delivery",
+          "NEGATIVE"
+        ],
+        [
+          "customer support",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "Delivery",
+          "NEGATIVE"
+        ],
+        [
+          "customer support",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "Delivery",
+          "NEGATIVE"
+        ],
+        [
+          "customer support",
+          "NEGATIVE"
+        ]
+      ]
+    },
+    {
+      "text": "The product arrived yesterday.",
+      "expected": [],
+      "strategy_a": [],
+      "strategy_b": []
+    },
+    {
+      "text": "I love the build quality, camera, and audio, yet the price is too high.",
+      "expected": [
+        [
+          "build quality",
+          "POSITIVE"
+        ],
+        [
+          "camera",
+          "POSITIVE"
+        ],
+        [
+          "audio",
+          "POSITIVE"
+        ],
+        [
+          "price",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "build quality",
+          "POSITIVE"
+        ],
+        [
+          "camera",
+          "POSITIVE"
+        ],
+        [
+          "price",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "build quality",
+          "POSITIVE"
+        ],
+        [
+          "camera",
+          "POSITIVE"
+        ],
+        [
+          "audio",
+          "POSITIVE"
+        ],
+        [
+          "price",
+          "NEGATIVE"
+        ]
+      ]
+    },
+    {
+      "text": "The new update fixed the crash bug, although startup is still slow.",
+      "expected": [
+        [
+          "update",
+          "POSITIVE"
+        ],
+        [
+          "startup",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "update",
+          "NEGATIVE"
+        ],
+        [
+          "startup",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "startup",
+          "NEGATIVE"
+        ]
+      ]
+    },
+    {
+      "text": "The laptop is not bad, and the keyboard is surprisingly comfortable.",
+      "expected": [
+        [
+          "keyboard",
+          "POSITIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "keyboard",
+          "POSITIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "keyboard",
+          "POSITIVE"
+        ]
+      ]
+    },
+    {
+      "text": "Sound quality is crisp, however Bluetooth connectivity drops constantly.",
+      "expected": [
+        [
+          "sound quality",
+          "POSITIVE"
+        ],
+        [
+          "bluetooth connectivity",
+          "NEGATIVE"
+        ]
+      ],
+      "strategy_a": [
+        [
+          "Sound quality",
+          "POSITIVE"
+        ],
+        [
+          "Bluetooth connectivity",
+          "POSITIVE"
+        ]
+      ],
+      "strategy_b": [
+        [
+          "Sound quality",
+          "POSITIVE"
+        ],
+        [
+          "Bluetooth connectivity",
+          "POSITIVE"
+        ]
+      ]
+    }
+  ]
+}

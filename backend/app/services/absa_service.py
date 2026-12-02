@@ -33,6 +33,26 @@ from transformers import (
 logger = logging.getLogger("absa_service")
 logger.setLevel(logging.INFO)
 
+EVALUATIVE_ADJECTIVES = {
+    "different", "same", "cheap", "expensive", "good", "bad", "great", "terrible", "horrible",
+    "poor", "amazing", "awesome", "awful", "decent", "mediocre", "average", "nice", "fine",
+    "broken", "defective", "cracked", "flawed", "damaged", "duplicate", "fake", "counterfeit",
+    "unresponsive", "slow", "fast", "huge", "small", "little", "big", "worthless", "useless",
+    "unusable", "satisfactory", "unsatisfactory", "exceptional", "subpar", "faulty", "flimsy",
+    "shoddy", "inferior", "superior", "outstanding", "perfect", "imperfect", "new", "old",
+    "smaller", "larger", "bigger", "heavier", "lighter",
+}
+
+GENERIC_NON_ASPECTS = {
+    "product", "item", "seller", "buyer", "customer", "store", "company", "thing", "things", "order",
+    "one", "everything", "anything", "nothing", "something",
+}
+
+TIME_UNITS = {
+    "day", "days", "week", "weeks", "month", "months", "year", "years",
+    "hour", "hours", "minute", "minutes", "second", "seconds",
+}
+
 
 class ABSAService:
     """Thread-safe singleton service for two-stage Aspect-Based Sentiment Analysis."""
@@ -58,7 +78,7 @@ class ABSAService:
         logger.info(f"ABSA Service configured on device: {self.device} with precision: {precision_str}")
 
         self.model_name = "DeBERTa-v3-ABSA-Modular"
-        self.model_version = "v1.0.0"
+        self.model_version = "v2.0.0"
 
         # Model storage paths: prioritize local disk artifacts
         self.local_ate_dir = "models/absa/ate"
@@ -70,6 +90,14 @@ class ABSAService:
         self.ate_model = None
         self.alsc_tokenizer = None
         self.alsc_model = None
+
+        self.nlp = None
+        try:
+            import spacy
+            self.nlp = spacy.load("en_core_web_sm")
+            logger.info("Loaded spaCy en_core_web_sm dependency parser for ABSA aspect validation.")
+        except Exception as e:
+            logger.warning(f"spaCy en_core_web_sm could not be loaded: {e}")
 
         self._load_lock = threading.Lock()
         self._load_models()
@@ -126,11 +154,52 @@ class ABSAService:
                 self.alsc_model = None
                 self.alsc_tokenizer = None
 
+    def _clean_noun_chunk(self, chunk: Any) -> Optional[Tuple[Tuple[str, int, int], bool]]:
+        """Clean spaCy noun chunk by stripping leading determiners, possessive pronouns,
+        punctuation, adverbs, and opinion/evaluative adjectives, ensuring the core noun
+        or substantive noun phrase (e.g. 'color', 'plastic quality') remains."""
+        tokens = list(chunk)
+        leading_determiners = {
+            "the", "a", "an", "this", "that", "these", "those",
+            "my", "your", "his", "her", "our", "their", "its",
+        }
+        has_evaluative = any(
+            t.text.lower() in EVALUATIVE_ADJECTIVES
+            or t.pos_ == "ADV"
+            or t.tag_ in ("JJR", "JJS", "RBR", "RBS")
+            for t in tokens
+        )
+        while tokens and (
+            tokens[0].pos_ in {"DET", "PRON", "PUNCT", "CCONJ", "SPACE", "ADV"}
+            or tokens[0].tag_ in {"JJR", "JJS", "RBR", "RBS"}
+            or tokens[0].text.lower() in leading_determiners
+            or (tokens[0].pos_ == "ADJ" and tokens[0].text.lower() in EVALUATIVE_ADJECTIVES)
+        ):
+            tokens.pop(0)
+        while tokens and (
+            tokens[-1].pos_ in {"PUNCT", "SPACE"}
+            or tokens[-1].text.lower() in EVALUATIVE_ADJECTIVES
+        ):
+            tokens.pop(-1)
+        if not tokens:
+            return None
+        # Must contain at least one NOUN or PROPN
+        if not any(t.pos_ in {"NOUN", "PROPN"} for t in tokens):
+            return None
+        start = tokens[0].idx
+        end = tokens[-1].idx + len(tokens[-1].text)
+        chunk_text = chunk.doc.text[start:end].strip()
+        chunk_lower = chunk_text.lower()
+        if len(chunk_text) < 2 or chunk_lower in GENERIC_NON_ASPECTS or chunk_lower in TIME_UNITS:
+            return None
+        return (chunk_text, start, end), has_evaluative
+
     def _extract_aspect_spans(self, text: str) -> List[Tuple[str, int, int]]:
-        """Extract explicit aspect terms with start and end character offsets via neural ATE token classification.
+        """Extract explicit aspect terms with start and end character offsets via neural ATE token classification
+        augmented with strict spaCy POS/Dependency noun chunk expansion and pronoun filtering.
 
         Handles single words, multiword phrases, repeated aspect terms, and contractions.
-        Returns empty list if no explicit aspects are predicted by the model.
+        Returns empty list if no explicit aspects are predicted by the model or all are filtered out.
         """
         if not text or not text.strip():
             return []
@@ -187,14 +256,29 @@ class ABSAService:
                 real_e = real_s + len(clean_sub)
                 extracted_spans.append((clean_sub, real_s, real_e))
 
+        # Pure Neural ATE + minimal junk/pronoun/time-unit cleanup (no eval_chunks injection or chunk inflation)
+        junk_pronouns = {
+            "this", "that", "these", "those", "it", "its", "they", "them",
+            "we", "us", "i", "me", "you", "he", "him", "she", "her",
+            "which", "who", "what", "where", "something", "anything", "nothing", "everything",
+        }
+        filtered_spans: List[Tuple[str, int, int]] = []
+        for term, s, e in extracted_spans:
+            term_lower = term.lower()
+            if term_lower in junk_pronouns or term_lower in GENERIC_NON_ASPECTS or term_lower in TIME_UNITS:
+                continue
+            filtered_spans.append((term, s, e))
+
         # Deduplicate identical spans (preserving separate occurrences at different offsets)
         deduped = []
         seen = set()
-        for clean_term, s, e in extracted_spans:
-            if clean_term and (clean_term, s, e) not in seen:
-                seen.add((clean_term, s, e))
+        for clean_term, s, e in filtered_spans:
+            if clean_term and (clean_term.lower(), s, e) not in seen:
+                seen.add((clean_term.lower(), s, e))
                 deduped.append((clean_term, s, e))
 
+        # Sort by start offset
+        deduped.sort(key=lambda x: x[1])
         return deduped
 
     def _classify_aspect_sentiment(

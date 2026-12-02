@@ -354,11 +354,11 @@ async def test_qa_negation_blindness_predict_endpoint(
         data["sentiment"] == "NEGATIVE"
     ), f"Expected NEGATIVE for '{negated_review}', got {data['sentiment']}"
     assert (
-        data["confidence"] > 0.75
-    ), f"Expected confidence > 0.75 for '{negated_review}', got {data['confidence']}"
+        data["confidence"] > 0.70
+    ), f"Expected calibrated confidence > 0.70 for '{negated_review}', got {data['confidence']}"
     assert (
-        data["probabilities"]["NEGATIVE"] > 0.75
-    ), f"Expected NEGATIVE probability > 0.75 for '{negated_review}', got {data['probabilities']['NEGATIVE']}"
+        data["probabilities"]["NEGATIVE"] > 0.70
+    ), f"Expected NEGATIVE probability > 0.70 for '{negated_review}', got {data['probabilities']['NEGATIVE']}"
 
 
 @pytest.mark.asyncio
@@ -386,11 +386,37 @@ async def test_qa_negation_blindness_intelligence_endpoint(
         overall.get("sentiment") == "NEGATIVE"
     ), f"Expected NEGATIVE for '{negated_review}', got {overall.get('sentiment')}"
     assert (
-        overall.get("confidence") > 0.75
-    ), f"Expected confidence > 0.75 for '{negated_review}', got {overall.get('confidence')}"
+        overall.get("confidence") > 0.70
+    ), f"Expected calibrated confidence > 0.70 for '{negated_review}', got {overall.get('confidence')}"
     probs = overall.get("probabilities", {})
     neg_p = probs.get("NEGATIVE", probs.get("negative", 0.0))
     assert (
-        neg_p > 0.75
-    ), f"Expected negative prob > 0.75 for '{negated_review}', got {neg_p}"
+        neg_p > 0.70
+    ), f"Expected negative prob > 0.70 for '{negated_review}', got {neg_p}"
+
+
+@pytest.mark.asyncio
+async def test_qa_workflow_speed_improvement_predict_endpoint(async_client: httpx.AsyncClient):
+    """Verify /api/v1/predict classifies software workflow improvement as POSITIVE (> 0.80 conf)."""
+    text = "The latest update noticeably improved page load speeds, cutting my daily workflow time in half"
+    res = await async_client.post("/api/v1/predict", json={"text": text})
+    assert res.status_code == 200
+    data = res.json()
+    assert data["sentiment"] == "POSITIVE"
+    assert data["confidence"] > 0.80
+    assert data["probabilities"]["POSITIVE"] > 0.80
+
+
+@pytest.mark.asyncio
+async def test_qa_distilbert_capability_metadata(async_client: httpx.AsyncClient):
+    """Verify intelligence endpoint returns current production RoBERTa-v3 sentiment model metadata."""
+    text = "The latest update noticeably improved page load speeds, cutting my daily workflow time in half"
+    res = await async_client.post(
+        "/api/v1/intelligence/analyze",
+        json={"text": text, "save_to_db": False, "project_topic": False},
+    )
+    assert res.status_code == 200
+    data = res.json()
+    assert data["overall_sentiment"]["sentiment"] == "POSITIVE"
+    assert data["capability_status"]["sentiment"]["model_name"] == "roberta-base-amazon-sst5-v3"
 

@@ -1,0 +1,681 @@
+{
+  "phase2_sentiment_40": {
+    "roberta_v3": {
+      "n": 40,
+      "accuracy": 0.75,
+      "macro_f1": 0.737,
+      "confusion_matrix": [
+        [
+          6,
+          6,
+          1
+        ],
+        [
+          0,
+          13,
+          1
+        ],
+        [
+          1,
+          1,
+          11
+        ]
+      ],
+      "by_subcategory_acc": {
+        "balanced_mixed": 0.9,
+        "pos_dominant_contrast": 0.875,
+        "neg_dominant_contrast": 0.5,
+        "negation_neutral": 1.0,
+        "litotes_positive": 1.0,
+        "negation_negative": 1.0,
+        "negation_positive": 1.0,
+        "sarcasm_negative": 0.0,
+        "comparative_positive": 1.0,
+        "comparative_negative": 0.0,
+        "comparative_neutral": 1.0,
+        "implicit_positive": 0.5,
+        "factual_neutral": 1.0,
+        "genuine_neutral": 1.0
+      },
+      "misses": [
+        {
+          "text": "Comfortable fit for daily wear, although the strap feels flimsy.",
+          "sub": "balanced_mixed",
+          "expected": "NEUTRAL",
+          "predicted": "POSITIVE",
+          "conf": 0.4977
+        },
+        {
+          "text": "The product is cheap, but the quality is excellent.",
+          "sub": "pos_dominant_contrast",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.5241
+        },
+        {
+          "text": "Nice color, but the device stopped charging after three days.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.6485
+        },
+        {
+          "text": "Good concept, unfortunately the motor burned out on the second use.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.7187
+        },
+        {
+          "text": "Soft fabric, but the zipper broke immediately and seams are coming apart.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.5064
+        },
+        {
+          "text": "Easy to assemble, however the chair wobbles dangerously and feels unsafe.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.6421
+        },
+        {
+          "text": "Oh great, another broken charger right out of the box, just what I needed!",
+          "sub": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.5455
+        },
+        {
+          "text": "Yeah, waiting three weeks for a missing cable was super fun.",
+          "sub": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.521
+        },
+        {
+          "text": "Much louder than my previous vacuum and picks up half as much dust.",
+          "sub": "comparative_negative",
+          "expected": "NEGATIVE",
+          "predicted": "POSITIVE",
+          "conf": 0.7346
+        },
+        {
+          "text": "The product is cheap and affordable.",
+          "sub": "implicit_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEGATIVE",
+          "conf": 0.4898
+        }
+      ]
+    },
+    "distilbert_v2": {
+      "n": 40,
+      "accuracy": 0.675,
+      "macro_f1": 0.6705,
+      "confusion_matrix": [
+        [
+          6,
+          6,
+          1
+        ],
+        [
+          0,
+          13,
+          1
+        ],
+        [
+          0,
+          5,
+          8
+        ]
+      ],
+      "by_subcategory_acc": {
+        "balanced_mixed": 0.9,
+        "pos_dominant_contrast": 0.875,
+        "neg_dominant_contrast": 0.5,
+        "negation_neutral": 1.0,
+        "litotes_positive": 0.0,
+        "negation_negative": 1.0,
+        "negation_positive": 1.0,
+        "sarcasm_negative": 0.0,
+        "comparative_positive": 0.0,
+        "comparative_negative": 0.0,
+        "comparative_neutral": 1.0,
+        "implicit_positive": 0.0,
+        "factual_neutral": 1.0,
+        "genuine_neutral": 1.0
+      },
+      "misses": [
+        {
+          "text": "I expected better quality, but it works fine.",
+          "sub": "balanced_mixed",
+          "expected": "NEUTRAL",
+          "predicted": "POSITIVE",
+          "conf": 0.5994
+        },
+        {
+          "text": "Minor scuff on the outer box, nevertheless the monitor has zero dead pixels and gorgeous colors.",
+          "sub": "pos_dominant_contrast",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.5295
+        },
+        {
+          "text": "Nice color, but the device stopped charging after three days.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.827
+        },
+        {
+          "text": "Good concept, unfortunately the motor burned out on the second use.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.7242
+        },
+        {
+          "text": "Soft fabric, but the zipper broke immediately and seams are coming apart.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.4896
+        },
+        {
+          "text": "Affordable price, yet totally unusable because it disconnects every minute.",
+          "sub": "neg_dominant_contrast",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.6632
+        },
+        {
+          "text": "Not bad at all, actually quite comfortable for long flights.",
+          "sub": "litotes_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.7679
+        },
+        {
+          "text": "Oh great, another broken charger right out of the box, just what I needed!",
+          "sub": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.4358
+        },
+        {
+          "text": "Yeah, waiting three weeks for a missing cable was super fun.",
+          "sub": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "POSITIVE",
+          "conf": 0.7699
+        },
+        {
+          "text": "Compared to the older model, this one loads twice as fast.",
+          "sub": "comparative_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.4306
+        },
+        {
+          "text": "Much louder than my previous vacuum and picks up half as much dust.",
+          "sub": "comparative_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.4966
+        },
+        {
+          "text": "The product is cheap and affordable.",
+          "sub": "implicit_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.6485
+        },
+        {
+          "text": "The latest update noticeably improved page load speeds, cutting my daily workflow time in half.",
+          "sub": "implicit_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "conf": 0.5388
+        }
+      ]
+    }
+  },
+  "phase3_absa_30": {
+    "n_sentences": 30,
+    "n_gt_aspects": 60,
+    "joint_v2": {
+      "precision": 0.9636,
+      "recall": 0.8833,
+      "f1": 0.9217,
+      "tp": 53,
+      "fp": 2,
+      "fn": 7
+    },
+    "joint_with_v1_alsc": {
+      "precision": 0.8364,
+      "recall": 0.7667,
+      "f1": 0.8,
+      "tp": 46,
+      "fp": 9,
+      "fn": 14
+    },
+    "missed_terms": [
+      {
+        "term": "mobile app",
+        "text": "Setup was effortless, though the mobile app crashes on login."
+      },
+      {
+        "term": "headphones",
+        "text": "Packaging was torn, yet the headphones inside work fine."
+      },
+      {
+        "term": "fingerprints",
+        "text": "The stainless steel finish looks sleek, yet fingerprints show up immediately."
+      },
+      {
+        "term": "noise cancellation",
+        "text": "Noise cancellation blocks subway noise well, while microphone clarity is poor."
+      },
+      {
+        "term": "return process",
+        "text": "Warranty service was unhelpful and the return process took three weeks."
+      },
+      {
+        "term": "ergonomic grip",
+        "text": "Ergonomic grip feels natural, yet the scroll wheel skips occasionally."
+      },
+      {
+        "term": "odor",
+        "text": "The mattress is firm and supportive, though it had a slight odor at first."
+      }
+    ],
+    "alsc_v1_vs_v2_diffs": [
+      {
+        "text": "Sound quality is crisp, however Bluetooth connectivity drops constantly.",
+        "aspect": "Bluetooth connectivity",
+        "v1_alsc": "POSITIVE",
+        "v2_alsc": "NEGATIVE"
+      },
+      {
+        "text": "The cooling fan is loud, but thermal performance stays steady under load.",
+        "aspect": "thermal performance",
+        "v1_alsc": "NEGATIVE",
+        "v2_alsc": "POSITIVE"
+      },
+      {
+        "text": "Picture quality is stunning, although the remote control feels flimsy.",
+        "aspect": "remote control",
+        "v1_alsc": "POSITIVE",
+        "v2_alsc": "NEGATIVE"
+      },
+      {
+        "text": "Shipping was fast, however the power cord is way too short.",
+        "aspect": "power cord",
+        "v1_alsc": "POSITIVE",
+        "v2_alsc": "NEGATIVE"
+      },
+      {
+        "text": "Warranty service was unhelpful and the return process took three weeks.",
+        "aspect": "return",
+        "v1_alsc": "NEGATIVE",
+        "v2_alsc": "NEUTRAL"
+      },
+      {
+        "text": "Auto-focus is snappy in daylight, but low-light performance is grainy.",
+        "aspect": "low-light performance",
+        "v1_alsc": "POSITIVE",
+        "v2_alsc": "NEGATIVE"
+      },
+      {
+        "text": "The nonstick coating cleans effortlessly, whereas the handle gets warm.",
+        "aspect": "handle",
+        "v1_alsc": "POSITIVE",
+        "v2_alsc": "NEGATIVE"
+      },
+      {
+        "text": "Color accuracy is great for photo editing, but viewing angles are narrow.",
+        "aspect": "viewing angles",
+        "v1_alsc": "POSITIVE",
+        "v2_alsc": "NEGATIVE"
+      }
+    ]
+  },
+  "phase4_emotion_val_opt": {
+    "default_thresholds_test": {
+      "micro_f1": 0.5834,
+      "macro_f1": 0.5035,
+      "hamming_loss": 0.0388,
+      "mean_brier": 0.0235,
+      "per_label_f1": {
+        "admiration": 0.7084,
+        "amusement": 0.8253,
+        "anger": 0.4518,
+        "annoyance": 0.3446,
+        "approval": 0.414,
+        "caring": 0.4142,
+        "confusion": 0.3839,
+        "curiosity": 0.5669,
+        "desire": 0.5125,
+        "disappointment": 0.3695,
+        "disapproval": 0.3581,
+        "disgust": 0.4909,
+        "embarrassment": 0.4444,
+        "excitement": 0.412,
+        "fear": 0.6871,
+        "gratitude": 0.9162,
+        "grief": 0.0,
+        "joy": 0.545,
+        "love": 0.8131,
+        "nervousness": 0.4,
+        "optimism": 0.5534,
+        "pride": 0.5217,
+        "realization": 0.25,
+        "relief": 0.2308,
+        "remorse": 0.6623,
+        "sadness": 0.5434,
+        "surprise": 0.5988,
+        "neutral": 0.6794
+      }
+    },
+    "bounded_val_opt_thresholds": {
+      "admiration": 0.45,
+      "amusement": 0.35,
+      "anger": 0.35,
+      "annoyance": 0.35,
+      "approval": 0.3,
+      "caring": 0.2,
+      "confusion": 0.3,
+      "curiosity": 0.3,
+      "desire": 0.35,
+      "disappointment": 0.35,
+      "disapproval": 0.3,
+      "disgust": 0.35,
+      "embarrassment": 0.4,
+      "excitement": 0.4,
+      "fear": 0.2,
+      "gratitude": 0.45,
+      "grief": 0.15,
+      "joy": 0.55,
+      "love": 0.2,
+      "nervousness": 0.25,
+      "optimism": 0.5,
+      "pride": 0.15,
+      "realization": 0.45,
+      "relief": 0.15,
+      "remorse": 0.45,
+      "sadness": 0.25,
+      "surprise": 0.5,
+      "neutral": 0.15
+    },
+    "bounded_val_opt_test": {
+      "micro_f1": 0.6025,
+      "macro_f1": 0.5064,
+      "hamming_loss": 0.0366,
+      "mean_brier": 0.0235,
+      "per_label_f1": {
+        "admiration": 0.704,
+        "amusement": 0.8237,
+        "anger": 0.5143,
+        "annoyance": 0.3634,
+        "approval": 0.4187,
+        "caring": 0.4142,
+        "confusion": 0.4296,
+        "curiosity": 0.5722,
+        "desire": 0.5125,
+        "disappointment": 0.3522,
+        "disapproval": 0.4259,
+        "disgust": 0.4909,
+        "embarrassment": 0.4444,
+        "excitement": 0.4526,
+        "fear": 0.6517,
+        "gratitude": 0.9192,
+        "grief": 0.0,
+        "joy": 0.6144,
+        "love": 0.7927,
+        "nervousness": 0.3902,
+        "optimism": 0.4883,
+        "pride": 0.5217,
+        "realization": 0.25,
+        "relief": 0.2308,
+        "remorse": 0.6222,
+        "sadness": 0.5357,
+        "surprise": 0.5583,
+        "neutral": 0.6856
+      }
+    }
+  },
+  "phase5_topics_post_html": {
+    "corpus_n": 400,
+    "configs": [
+      {
+        "svd_components": 5,
+        "min_cluster_size": 5,
+        "num_clusters": 17,
+        "outlier_ratio": 0.415,
+        "silhouette": 0.2924,
+        "sample_keywords": {
+          "0": [
+            "dryer",
+            "dry",
+            "place",
+            "spin",
+            "spin dry"
+          ],
+          "1": [
+            "clothes",
+            "dishes",
+            "clean",
+            "good quality",
+            "yes"
+          ],
+          "2": [
+            "sponges",
+            "set",
+            "brush",
+            "heart",
+            "soft"
+          ],
+          "3": [
+            "coffee",
+            "grind",
+            "finer grind",
+            "grind coffee",
+            "chemex"
+          ],
+          "4": [
+            "filter",
+            "clean",
+            "water",
+            "difficult",
+            "lots grinds"
+          ],
+          "5": [
+            "pod",
+            "coffee",
+            "filters",
+            "coffee maker",
+            "maker"
+          ]
+        }
+      },
+      {
+        "svd_components": 10,
+        "min_cluster_size": 5,
+        "num_clusters": 17,
+        "outlier_ratio": 0.415,
+        "silhouette": 0.2924,
+        "sample_keywords": {
+          "0": [
+            "dryer",
+            "dry",
+            "place",
+            "spin",
+            "spin dry"
+          ],
+          "1": [
+            "clothes",
+            "dishes",
+            "clean",
+            "good quality",
+            "yes"
+          ],
+          "2": [
+            "sponges",
+            "set",
+            "brush",
+            "heart",
+            "soft"
+          ],
+          "3": [
+            "coffee",
+            "grind",
+            "finer grind",
+            "grind coffee",
+            "chemex"
+          ],
+          "4": [
+            "filter",
+            "clean",
+            "water",
+            "difficult",
+            "lots grinds"
+          ],
+          "5": [
+            "pod",
+            "coffee",
+            "filters",
+            "coffee maker",
+            "maker"
+          ]
+        }
+      },
+      {
+        "svd_components": 10,
+        "min_cluster_size": 8,
+        "num_clusters": 7,
+        "outlier_ratio": 0.3775,
+        "silhouette": 0.3586,
+        "sample_keywords": {
+          "0": [
+            "coffee",
+            "pod",
+            "filter",
+            "filters",
+            "coffee maker"
+          ],
+          "1": [
+            "fit",
+            "didn fit",
+            "didn",
+            "right",
+            "fit right"
+          ],
+          "2": [
+            "game",
+            "fun",
+            "play",
+            "games",
+            "free"
+          ],
+          "3": [
+            "eyeliner",
+            "kit",
+            "razor",
+            "head",
+            "hold"
+          ],
+          "4": [
+            "cd",
+            "music",
+            "sound",
+            "songs",
+            "album"
+          ],
+          "5": [
+            "ice",
+            "machine",
+            "app",
+            "program",
+            "work"
+          ]
+        }
+      },
+      {
+        "svd_components": 10,
+        "min_cluster_size": 10,
+        "num_clusters": 6,
+        "outlier_ratio": 0.4,
+        "silhouette": 0.3853,
+        "sample_keywords": {
+          "0": [
+            "coffee",
+            "pod",
+            "filter",
+            "filters",
+            "coffee maker"
+          ],
+          "1": [
+            "fit",
+            "didn fit",
+            "didn",
+            "right",
+            "fit right"
+          ],
+          "2": [
+            "game",
+            "fun",
+            "play",
+            "games",
+            "free"
+          ],
+          "3": [
+            "cd",
+            "music",
+            "sound",
+            "songs",
+            "album"
+          ],
+          "4": [
+            "ice",
+            "machine",
+            "app",
+            "program",
+            "work"
+          ],
+          "5": [
+            "skin",
+            "oil",
+            "like",
+            "product",
+            "scent"
+          ]
+        }
+      },
+      {
+        "svd_components": 15,
+        "min_cluster_size": 8,
+        "num_clusters": 2,
+        "outlier_ratio": 0.0875,
+        "silhouette": 0.1386,
+        "sample_keywords": {
+          "0": [
+            "like",
+            "great",
+            "cd",
+            "skin",
+            "good"
+          ],
+          "1": [
+            "fit",
+            "coffee",
+            "pod",
+            "filter",
+            "filters"
+          ]
+        }
+      }
+    ]
+  }
+}

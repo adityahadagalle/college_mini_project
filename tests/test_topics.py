@@ -442,3 +442,29 @@ def test_fail_fast_503_isolation(client: TestClient):
     finally:
         # Restore service
         topic_service.model = orig_model
+
+
+def test_normalize_text_and_ctfidf_strip_html_artifacts():
+    """Verify HTML tags and entities (<br>, <br/>, <br />, &lt;br /&gt;) never appear in topic keywords."""
+    from app.services.topic_service import normalize_text
+
+    raw_samples = [
+        "Great battery life!<br>Charges fast.<br/>Screen is bright.<br />No issues &amp; love it.",
+        "Good audio quality.&lt;br /&gt;&lt;p&gt;Bluetooth is solid.&lt;/p&gt;Worth the price.",
+    ]
+    for s in raw_samples:
+        cleaned = normalize_text(s)
+        assert "<br" not in cleaned.lower()
+        assert "</" not in cleaned.lower()
+        assert "&lt;" not in cleaned.lower()
+        assert "&amp;" not in cleaned.lower()
+        assert "br" not in cleaned.lower().split()
+
+    corpus = raw_samples * 5
+    labels = np.array([0, 1] * 5)
+    kw_map = topic_service._extract_c_tf_idf(corpus, labels, top_k=8)
+    for kws in kw_map.values():
+        words = {w["word"].lower() for w in kws}
+        assert "br" not in words
+        assert "lt" not in words
+        assert "amp" not in words

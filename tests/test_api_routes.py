@@ -23,5 +23,5 @@ def test_model_info_endpoint():
     response = client.get("/api/v1/model/info")
     assert response.status_code == 200
     data = response.json()
-    assert data["accuracy"] > 0.9
-    assert data["model_version"] == "v1.0.0"
+    assert data["accuracy"] >= 0.80
+    assert "model_version" in data

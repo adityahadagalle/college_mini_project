@@ -16,6 +16,7 @@ export const FileUploader: React.FC = () => {
   const [isDragOver, setIsDragOver] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const [cancelled, setCancelled] = useState<boolean>(false);
+  const [downloading, setDownloading] = useState<'csv' | 'json' | null>(null);
 
   const pollRef = useRef<NodeJS.Timeout | null>(null);
 
@@ -103,6 +104,40 @@ export const FileUploader: React.FC = () => {
     setCancelled(true);
     if (job) setJob({ ...job, status: 'FAILED' });
     showError('Batch Job Cancelled', 'Batch processing job was aborted by user.');
+  };
+
+  const handleDownloadResults = async (format: 'csv' | 'json' = 'csv') => {
+    if (!job) return;
+    setDownloading(format);
+    try {
+      const blob = await apiService.downloadBatchResults(job.job_id, format);
+      const url = window.URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.setAttribute('download', `sentiment_results_${job.job_id}.${format}`);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.URL.revokeObjectURL(url);
+      showSuccess('Download Ready', `Batch results ${format.toUpperCase()} downloaded successfully.`);
+    } catch (err: any) {
+      // Fallback: Programmatic signed URL trigger
+      try {
+        const downloadUrl = apiService.getBatchDownloadUrl(job.job_id, format);
+        const link = document.createElement('a');
+        link.href = downloadUrl;
+        link.setAttribute('download', `sentiment_results_${job.job_id}.${format}`);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        showSuccess('Download Triggered', `Downloading batch results ${format.toUpperCase()}.`);
+      } catch (fallbackErr: any) {
+        const msg = err.response?.data?.detail || err.message || 'Failed to download batch results.';
+        showError('Download Failed', msg);
+      }
+    } finally {
+      setDownloading(null);
+    }
   };
 
   const progressPercent =
@@ -245,17 +280,32 @@ export const FileUploader: React.FC = () => {
             </div>
 
             {job.status === 'COMPLETED' && (
-              <div className="flex justify-between items-center pt-2">
+              <div className="flex flex-wrap justify-between items-center gap-3 pt-2">
                 <span className="text-xs text-emerald-400 flex items-center gap-1.5 font-medium">
-                  <CheckCircle className="w-4 h-4" /> Batch processing complete
+                  <CheckCircle className="w-4 h-4" /> Batch processing complete ({job.processed_rows} rows)
                 </span>
-                <a
-                  href={apiService.getBatchDownloadUrl(job.job_id)}
-                  download
-                  className="flex items-center gap-2 bg-zinc-100 hover:bg-white text-zinc-950 text-xs font-semibold px-4 py-2 rounded-lg transition-all shadow-xs"
-                >
-                  <Download className="w-3.5 h-3.5" /> Download Results CSV
-                </a>
+                <div className="flex items-center gap-2">
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    icon={Download}
+                    loading={downloading === 'json'}
+                    onClick={() => handleDownloadResults('json')}
+                  >
+                    Download JSON
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="primary"
+                    size="sm"
+                    icon={Download}
+                    loading={downloading === 'csv'}
+                    onClick={() => handleDownloadResults('csv')}
+                  >
+                    Download Results CSV
+                  </Button>
+                </div>
               </div>
             )}
 

@@ -1,0 +1,1761 @@
+{
+  "selected_by_val_macro_f1": "p2_roberta_base",
+  "candidates": {
+    "phase1_distilbert_ref": {
+      "model_dir": "models\\sentiment_distilbert_v2_amazon_sst",
+      "model_size_mb": 256.15,
+      "batch_latency_ms_per_sample": 1.34,
+      "fitted_temperature": 1.4522,
+      "val_metrics": {
+        "n": 2121,
+        "accuracy": 0.7393,
+        "macro_precision": 0.7263,
+        "macro_recall": 0.7261,
+        "macro_f1": 0.7254,
+        "weighted_f1": 0.74,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7926,
+            "recall": 0.7256,
+            "f1-score": 0.7576,
+            "support": 769.0
+          },
+          "NEUTRAL": {
+            "precision": 0.565,
+            "recall": 0.5968,
+            "f1-score": 0.5805,
+            "support": 568.0
+          },
+          "POSITIVE": {
+            "precision": 0.8213,
+            "recall": 0.8559,
+            "f1-score": 0.8382,
+            "support": 784.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            558,
+            174,
+            37
+          ],
+          [
+            120,
+            339,
+            109
+          ],
+          [
+            26,
+            87,
+            671
+          ]
+        ],
+        "ece": 0.0299,
+        "brier": 0.3719,
+        "nll": 0.6449
+      },
+      "val_calibration": {
+        "before": {
+          "ece": 0.1068,
+          "brier": 0.3919,
+          "nll": 0.6905
+        },
+        "after": {
+          "ece": 0.0299,
+          "brier": 0.3719,
+          "nll": 0.6449
+        }
+      },
+      "test_combined_raw_calibration": {
+        "ece": 0.0915,
+        "brier": 0.3703,
+        "nll": 0.6547
+      },
+      "test_combined": {
+        "n": 3232,
+        "accuracy": 0.7438,
+        "macro_precision": 0.7169,
+        "macro_recall": 0.718,
+        "macro_f1": 0.7165,
+        "weighted_f1": 0.747,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8105,
+            "recall": 0.751,
+            "f1-score": 0.7796,
+            "support": 1253.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5006,
+            "recall": 0.5575,
+            "f1-score": 0.5275,
+            "support": 730.0
+          },
+          "POSITIVE": {
+            "precision": 0.8394,
+            "recall": 0.8455,
+            "f1-score": 0.8424,
+            "support": 1249.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            941,
+            253,
+            59
+          ],
+          [
+            180,
+            407,
+            143
+          ],
+          [
+            40,
+            153,
+            1056
+          ]
+        ],
+        "ece": 0.0513,
+        "brier": 0.3552,
+        "nll": 0.6251
+      },
+      "test_combined_confidence_buckets": [
+        {
+          "range": "[0.00, 0.50)",
+          "count": 209,
+          "accuracy": 0.4211
+        },
+        {
+          "range": "[0.50, 0.60)",
+          "count": 404,
+          "accuracy": 0.4678
+        },
+        {
+          "range": "[0.60, 0.75)",
+          "count": 721,
+          "accuracy": 0.638
+        },
+        {
+          "range": "[0.75, 0.90)",
+          "count": 1867,
+          "accuracy": 0.8763
+        },
+        {
+          "range": "[0.90, 1.00)",
+          "count": 31,
+          "accuracy": 1.0
+        }
+      ],
+      "test_amazon": {
+        "n": 1022,
+        "accuracy": 0.7896,
+        "macro_precision": 0.7932,
+        "macro_recall": 0.7897,
+        "macro_f1": 0.791,
+        "weighted_f1": 0.7909,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7994,
+            "recall": 0.7713,
+            "f1-score": 0.7851,
+            "support": 341.0
+          },
+          "NEUTRAL": {
+            "precision": 0.6932,
+            "recall": 0.7419,
+            "f1-score": 0.7167,
+            "support": 341.0
+          },
+          "POSITIVE": {
+            "precision": 0.8872,
+            "recall": 0.8559,
+            "f1-score": 0.8713,
+            "support": 340.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            263,
+            70,
+            8
+          ],
+          [
+            59,
+            253,
+            29
+          ],
+          [
+            7,
+            42,
+            291
+          ]
+        ],
+        "ece": 0.0449,
+        "brier": 0.3011,
+        "nll": 0.5388
+      },
+      "test_sst5": {
+        "n": 2210,
+        "accuracy": 0.7226,
+        "macro_precision": 0.6604,
+        "macro_recall": 0.6603,
+        "macro_f1": 0.6592,
+        "weighted_f1": 0.7278,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8149,
+            "recall": 0.7434,
+            "f1-score": 0.7775,
+            "support": 912.0
+          },
+          "NEUTRAL": {
+            "precision": 0.3438,
+            "recall": 0.3959,
+            "f1-score": 0.368,
+            "support": 389.0
+          },
+          "POSITIVE": {
+            "precision": 0.8226,
+            "recall": 0.8416,
+            "f1-score": 0.832,
+            "support": 909.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            678,
+            183,
+            51
+          ],
+          [
+            121,
+            154,
+            114
+          ],
+          [
+            33,
+            111,
+            765
+          ]
+        ],
+        "ece": 0.0588,
+        "brier": 0.3802,
+        "nll": 0.665
+      },
+      "hard_examples": [
+        {
+          "text": "The product is cheap and affordable.",
+          "category": "positive_cheap_reframing",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6485,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.156,
+            "NEUTRAL": 0.6485,
+            "POSITIVE": 0.1955
+          }
+        },
+        {
+          "text": "The product is not broken.",
+          "category": "negation_neutral_or_positive",
+          "expected": "NEUTRAL/POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.4457,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1692,
+            "NEUTRAL": 0.4457,
+            "POSITIVE": 0.3851
+          }
+        },
+        {
+          "text": "The product is cheap, but the quality is excellent.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.836,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0469,
+            "NEUTRAL": 0.1171,
+            "POSITIVE": 0.836
+          }
+        },
+        {
+          "text": "The product is different from what I expected, but I love it.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8661,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0464,
+            "NEUTRAL": 0.0875,
+            "POSITIVE": 0.8661
+          }
+        },
+        {
+          "text": "The latest update noticeably improved page load speeds, cutting my daily workflow time in half.",
+          "category": "software_praise_factual_tone",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5388,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1703,
+            "NEUTRAL": 0.5388,
+            "POSITIVE": 0.2909
+          }
+        },
+        {
+          "text": "The product arrived yesterday.",
+          "category": "pure_factual_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.756,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.1053,
+            "NEUTRAL": 0.756,
+            "POSITIVE": 0.1387
+          }
+        },
+        {
+          "text": "I expected better quality, but it works fine.",
+          "category": "mixed_lukewarm_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.5995,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.0765,
+            "NEUTRAL": 0.3241,
+            "POSITIVE": 0.5995
+          }
+        },
+        {
+          "text": "The product is excellent.",
+          "category": "strong_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8731,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0482,
+            "NEUTRAL": 0.0787,
+            "POSITIVE": 0.8731
+          }
+        },
+        {
+          "text": "The product stopped working after two days.",
+          "category": "strong_negative_defect",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.7808,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.7808,
+            "NEUTRAL": 0.1704,
+            "POSITIVE": 0.0488
+          }
+        },
+        {
+          "text": "The service was acceptable, nothing special.",
+          "category": "genuine_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6331,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.3028,
+            "NEUTRAL": 0.6331,
+            "POSITIVE": 0.0641
+          }
+        },
+        {
+          "text": "The camera quality is surprisingly good, although the battery is disappointing.",
+          "category": "mixed_sentiment",
+          "expected": "NEUTRAL/MIXED",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6773,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0612,
+            "NEUTRAL": 0.6773,
+            "POSITIVE": 0.2615
+          }
+        },
+        {
+          "text": "Oh great, another broken charger right out of the box, just what I needed!",
+          "category": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.4358,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.2433,
+            "NEUTRAL": 0.4358,
+            "POSITIVE": 0.3209
+          }
+        },
+        {
+          "text": "Delivery was delayed by five days and the box was crushed.",
+          "category": "delivery_complaint",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8599,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8599,
+            "NEUTRAL": 0.0848,
+            "POSITIVE": 0.0552
+          }
+        },
+        {
+          "text": "Compared to the older model, this one is slightly faster.",
+          "category": "comparison_mild_positive_or_neutral",
+          "expected": "POSITIVE/NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.5527,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1065,
+            "NEUTRAL": 0.3408,
+            "POSITIVE": 0.5527
+          }
+        },
+        {
+          "text": "Not worth the money at all, total waste.",
+          "category": "negation_strong_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8871,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8871,
+            "NEUTRAL": 0.0645,
+            "POSITIVE": 0.0484
+          }
+        }
+      ]
+    },
+    "p2_distilbert_focal": {
+      "model_dir": "models\\phase2_experiments\\p2_distilbert_focal",
+      "model_size_mb": 256.15,
+      "batch_latency_ms_per_sample": 1.24,
+      "fitted_temperature": 0.966,
+      "val_metrics": {
+        "n": 2121,
+        "accuracy": 0.7421,
+        "macro_precision": 0.7199,
+        "macro_recall": 0.7183,
+        "macro_f1": 0.7163,
+        "weighted_f1": 0.7348,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7524,
+            "recall": 0.8179,
+            "f1-score": 0.7838,
+            "support": 769.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5943,
+            "recall": 0.4771,
+            "f1-score": 0.5293,
+            "support": 568.0
+          },
+          "POSITIVE": {
+            "precision": 0.813,
+            "recall": 0.8597,
+            "f1-score": 0.8357,
+            "support": 784.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            629,
+            106,
+            34
+          ],
+          [
+            176,
+            271,
+            121
+          ],
+          [
+            31,
+            79,
+            674
+          ]
+        ],
+        "ece": 0.0304,
+        "brier": 0.3651,
+        "nll": 0.626
+      },
+      "val_calibration": {
+        "before": {
+          "ece": 0.0319,
+          "brier": 0.3656,
+          "nll": 0.6263
+        },
+        "after": {
+          "ece": 0.0304,
+          "brier": 0.3651,
+          "nll": 0.626
+        }
+      },
+      "test_combined_raw_calibration": {
+        "ece": 0.0612,
+        "brier": 0.3551,
+        "nll": 0.6235
+      },
+      "test_combined": {
+        "n": 3232,
+        "accuracy": 0.7503,
+        "macro_precision": 0.7146,
+        "macro_recall": 0.7129,
+        "macro_f1": 0.7133,
+        "weighted_f1": 0.7469,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7839,
+            "recall": 0.7989,
+            "f1-score": 0.7913,
+            "support": 1253.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5302,
+            "recall": 0.4808,
+            "f1-score": 0.5043,
+            "support": 730.0
+          },
+          "POSITIVE": {
+            "precision": 0.8299,
+            "recall": 0.8591,
+            "f1-score": 0.8442,
+            "support": 1249.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            1001,
+            184,
+            68
+          ],
+          [
+            227,
+            351,
+            152
+          ],
+          [
+            49,
+            127,
+            1073
+          ]
+        ],
+        "ece": 0.0563,
+        "brier": 0.354,
+        "nll": 0.6226
+      },
+      "test_combined_confidence_buckets": [
+        {
+          "range": "[0.00, 0.50)",
+          "count": 228,
+          "accuracy": 0.4211
+        },
+        {
+          "range": "[0.50, 0.60)",
+          "count": 573,
+          "accuracy": 0.5044
+        },
+        {
+          "range": "[0.60, 0.75)",
+          "count": 931,
+          "accuracy": 0.71
+        },
+        {
+          "range": "[0.75, 0.90)",
+          "count": 1273,
+          "accuracy": 0.9073
+        },
+        {
+          "range": "[0.90, 1.00)",
+          "count": 227,
+          "accuracy": 0.9868
+        }
+      ],
+      "test_amazon": {
+        "n": 1022,
+        "accuracy": 0.7877,
+        "macro_precision": 0.787,
+        "macro_recall": 0.7877,
+        "macro_f1": 0.7849,
+        "weighted_f1": 0.7848,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7552,
+            "recall": 0.8592,
+            "f1-score": 0.8038,
+            "support": 341.0
+          },
+          "NEUTRAL": {
+            "precision": 0.7406,
+            "recall": 0.6364,
+            "f1-score": 0.6845,
+            "support": 341.0
+          },
+          "POSITIVE": {
+            "precision": 0.8651,
+            "recall": 0.8676,
+            "f1-score": 0.8664,
+            "support": 340.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            293,
+            39,
+            9
+          ],
+          [
+            87,
+            217,
+            37
+          ],
+          [
+            8,
+            37,
+            295
+          ]
+        ],
+        "ece": 0.068,
+        "brier": 0.3129,
+        "nll": 0.5467
+      },
+      "test_sst5": {
+        "n": 2210,
+        "accuracy": 0.733,
+        "macro_precision": 0.6589,
+        "macro_recall": 0.6589,
+        "macro_f1": 0.6586,
+        "weighted_f1": 0.7306,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7964,
+            "recall": 0.7763,
+            "f1-score": 0.7862,
+            "support": 912.0
+          },
+          "NEUTRAL": {
+            "precision": 0.3631,
+            "recall": 0.3445,
+            "f1-score": 0.3536,
+            "support": 389.0
+          },
+          "POSITIVE": {
+            "precision": 0.8172,
+            "recall": 0.8559,
+            "f1-score": 0.8361,
+            "support": 909.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            708,
+            145,
+            59
+          ],
+          [
+            140,
+            134,
+            115
+          ],
+          [
+            41,
+            90,
+            778
+          ]
+        ],
+        "ece": 0.0541,
+        "brier": 0.3731,
+        "nll": 0.6577
+      },
+      "hard_examples": [
+        {
+          "text": "The product is cheap and affordable.",
+          "category": "positive_cheap_reframing",
+          "expected": "POSITIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.571,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.571,
+            "NEUTRAL": 0.394,
+            "POSITIVE": 0.035
+          }
+        },
+        {
+          "text": "The product is not broken.",
+          "category": "negation_neutral_or_positive",
+          "expected": "NEUTRAL/POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.4335,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1401,
+            "NEUTRAL": 0.4335,
+            "POSITIVE": 0.4263
+          }
+        },
+        {
+          "text": "The product is cheap, but the quality is excellent.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.499,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.0516,
+            "NEUTRAL": 0.499,
+            "POSITIVE": 0.4494
+          }
+        },
+        {
+          "text": "The product is different from what I expected, but I love it.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.87,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0082,
+            "NEUTRAL": 0.1218,
+            "POSITIVE": 0.87
+          }
+        },
+        {
+          "text": "The latest update noticeably improved page load speeds, cutting my daily workflow time in half.",
+          "category": "software_praise_factual_tone",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.4302,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.2829,
+            "NEUTRAL": 0.4302,
+            "POSITIVE": 0.2868
+          }
+        },
+        {
+          "text": "The product arrived yesterday.",
+          "category": "pure_factual_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5617,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.2453,
+            "NEUTRAL": 0.5617,
+            "POSITIVE": 0.193
+          }
+        },
+        {
+          "text": "I expected better quality, but it works fine.",
+          "category": "mixed_lukewarm_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.5825,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.0299,
+            "NEUTRAL": 0.3876,
+            "POSITIVE": 0.5825
+          }
+        },
+        {
+          "text": "The product is excellent.",
+          "category": "strong_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8054,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0134,
+            "NEUTRAL": 0.1812,
+            "POSITIVE": 0.8054
+          }
+        },
+        {
+          "text": "The product stopped working after two days.",
+          "category": "strong_negative_defect",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.79,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.79,
+            "NEUTRAL": 0.2015,
+            "POSITIVE": 0.0085
+          }
+        },
+        {
+          "text": "The service was acceptable, nothing special.",
+          "category": "genuine_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEGATIVE",
+          "confidence": 0.6266,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.6266,
+            "NEUTRAL": 0.3647,
+            "POSITIVE": 0.0087
+          }
+        },
+        {
+          "text": "The camera quality is surprisingly good, although the battery is disappointing.",
+          "category": "mixed_sentiment",
+          "expected": "NEUTRAL/MIXED",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5115,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.0361,
+            "NEUTRAL": 0.5115,
+            "POSITIVE": 0.4524
+          }
+        },
+        {
+          "text": "Oh great, another broken charger right out of the box, just what I needed!",
+          "category": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.4864,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.2216,
+            "NEUTRAL": 0.2921,
+            "POSITIVE": 0.4864
+          }
+        },
+        {
+          "text": "Delivery was delayed by five days and the box was crushed.",
+          "category": "delivery_complaint",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8589,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8589,
+            "NEUTRAL": 0.1308,
+            "POSITIVE": 0.0102
+          }
+        },
+        {
+          "text": "Compared to the older model, this one is slightly faster.",
+          "category": "comparison_mild_positive_or_neutral",
+          "expected": "POSITIVE/NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.6487,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0832,
+            "NEUTRAL": 0.268,
+            "POSITIVE": 0.6487
+          }
+        },
+        {
+          "text": "Not worth the money at all, total waste.",
+          "category": "negation_strong_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8631,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8631,
+            "NEUTRAL": 0.1318,
+            "POSITIVE": 0.0051
+          }
+        }
+      ]
+    },
+    "p2_distilbert_src_bal": {
+      "model_dir": "models\\phase2_experiments\\p2_distilbert_src_bal",
+      "model_size_mb": 256.15,
+      "batch_latency_ms_per_sample": 1.27,
+      "fitted_temperature": 1.5091,
+      "val_metrics": {
+        "n": 2121,
+        "accuracy": 0.7355,
+        "macro_precision": 0.719,
+        "macro_recall": 0.7193,
+        "macro_f1": 0.7188,
+        "weighted_f1": 0.7352,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.7822,
+            "recall": 0.7425,
+            "f1-score": 0.7618,
+            "support": 769.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5523,
+            "recall": 0.5581,
+            "f1-score": 0.5552,
+            "support": 568.0
+          },
+          "POSITIVE": {
+            "precision": 0.8225,
+            "recall": 0.8571,
+            "f1-score": 0.8395,
+            "support": 784.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            571,
+            165,
+            33
+          ],
+          [
+            139,
+            317,
+            112
+          ],
+          [
+            20,
+            92,
+            672
+          ]
+        ],
+        "ece": 0.0335,
+        "brier": 0.3759,
+        "nll": 0.6549
+      },
+      "val_calibration": {
+        "before": {
+          "ece": 0.1177,
+          "brier": 0.4013,
+          "nll": 0.7129
+        },
+        "after": {
+          "ece": 0.0335,
+          "brier": 0.3759,
+          "nll": 0.6549
+        }
+      },
+      "test_combined_raw_calibration": {
+        "ece": 0.1029,
+        "brier": 0.3769,
+        "nll": 0.6713
+      },
+      "test_combined": {
+        "n": 3232,
+        "accuracy": 0.745,
+        "macro_precision": 0.7188,
+        "macro_recall": 0.72,
+        "macro_f1": 0.7184,
+        "weighted_f1": 0.7485,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8144,
+            "recall": 0.7494,
+            "f1-score": 0.7805,
+            "support": 1253.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5012,
+            "recall": 0.5644,
+            "f1-score": 0.5309,
+            "support": 730.0
+          },
+          "POSITIVE": {
+            "precision": 0.8409,
+            "recall": 0.8463,
+            "f1-score": 0.8436,
+            "support": 1249.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            939,
+            252,
+            62
+          ],
+          [
+            180,
+            412,
+            138
+          ],
+          [
+            34,
+            158,
+            1057
+          ]
+        ],
+        "ece": 0.0535,
+        "brier": 0.3569,
+        "nll": 0.6303
+      },
+      "test_combined_confidence_buckets": [
+        {
+          "range": "[0.00, 0.50)",
+          "count": 194,
+          "accuracy": 0.4124
+        },
+        {
+          "range": "[0.50, 0.60)",
+          "count": 394,
+          "accuracy": 0.4975
+        },
+        {
+          "range": "[0.60, 0.75)",
+          "count": 689,
+          "accuracy": 0.6255
+        },
+        {
+          "range": "[0.75, 0.90)",
+          "count": 1922,
+          "accuracy": 0.8678
+        },
+        {
+          "range": "[0.90, 1.00)",
+          "count": 33,
+          "accuracy": 1.0
+        }
+      ],
+      "test_amazon": {
+        "n": 1022,
+        "accuracy": 0.7857,
+        "macro_precision": 0.7912,
+        "macro_recall": 0.7858,
+        "macro_f1": 0.7877,
+        "weighted_f1": 0.7876,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8006,
+            "recall": 0.7654,
+            "f1-score": 0.7826,
+            "support": 341.0
+          },
+          "NEUTRAL": {
+            "precision": 0.6783,
+            "recall": 0.7419,
+            "f1-score": 0.7087,
+            "support": 341.0
+          },
+          "POSITIVE": {
+            "precision": 0.8947,
+            "recall": 0.85,
+            "f1-score": 0.8718,
+            "support": 340.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            261,
+            73,
+            7
+          ],
+          [
+            61,
+            253,
+            27
+          ],
+          [
+            4,
+            47,
+            289
+          ]
+        ],
+        "ece": 0.0441,
+        "brier": 0.3055,
+        "nll": 0.5425
+      },
+      "test_sst5": {
+        "n": 2210,
+        "accuracy": 0.7262,
+        "macro_precision": 0.6654,
+        "macro_recall": 0.6657,
+        "macro_f1": 0.6642,
+        "weighted_f1": 0.7314,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8198,
+            "recall": 0.7434,
+            "f1-score": 0.7798,
+            "support": 912.0
+          },
+          "NEUTRAL": {
+            "precision": 0.3541,
+            "recall": 0.4087,
+            "f1-score": 0.3795,
+            "support": 389.0
+          },
+          "POSITIVE": {
+            "precision": 0.8223,
+            "recall": 0.8449,
+            "f1-score": 0.8334,
+            "support": 909.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            678,
+            179,
+            55
+          ],
+          [
+            119,
+            159,
+            111
+          ],
+          [
+            30,
+            111,
+            768
+          ]
+        ],
+        "ece": 0.0585,
+        "brier": 0.3807,
+        "nll": 0.6709
+      },
+      "hard_examples": [
+        {
+          "text": "The product is cheap and affordable.",
+          "category": "positive_cheap_reframing",
+          "expected": "POSITIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.4718,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.4718,
+            "NEUTRAL": 0.4484,
+            "POSITIVE": 0.0798
+          }
+        },
+        {
+          "text": "The product is not broken.",
+          "category": "negation_neutral_or_positive",
+          "expected": "NEUTRAL/POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.4891,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1236,
+            "NEUTRAL": 0.3873,
+            "POSITIVE": 0.4891
+          }
+        },
+        {
+          "text": "The product is cheap, but the quality is excellent.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.5507,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.0779,
+            "NEUTRAL": 0.3714,
+            "POSITIVE": 0.5507
+          }
+        },
+        {
+          "text": "The product is different from what I expected, but I love it.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8187,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0586,
+            "NEUTRAL": 0.1227,
+            "POSITIVE": 0.8187
+          }
+        },
+        {
+          "text": "The latest update noticeably improved page load speeds, cutting my daily workflow time in half.",
+          "category": "software_praise_factual_tone",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.4362,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1683,
+            "NEUTRAL": 0.3955,
+            "POSITIVE": 0.4362
+          }
+        },
+        {
+          "text": "The product arrived yesterday.",
+          "category": "pure_factual_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6977,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.1203,
+            "NEUTRAL": 0.6977,
+            "POSITIVE": 0.182
+          }
+        },
+        {
+          "text": "I expected better quality, but it works fine.",
+          "category": "mixed_lukewarm_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6482,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.1049,
+            "NEUTRAL": 0.6482,
+            "POSITIVE": 0.2469
+          }
+        },
+        {
+          "text": "The product is excellent.",
+          "category": "strong_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8455,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0608,
+            "NEUTRAL": 0.0937,
+            "POSITIVE": 0.8455
+          }
+        },
+        {
+          "text": "The product stopped working after two days.",
+          "category": "strong_negative_defect",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8295,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8295,
+            "NEUTRAL": 0.1108,
+            "POSITIVE": 0.0597
+          }
+        },
+        {
+          "text": "The service was acceptable, nothing special.",
+          "category": "genuine_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6349,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.2977,
+            "NEUTRAL": 0.6349,
+            "POSITIVE": 0.0675
+          }
+        },
+        {
+          "text": "The camera quality is surprisingly good, although the battery is disappointing.",
+          "category": "mixed_sentiment",
+          "expected": "NEUTRAL/MIXED",
+          "predicted": "NEUTRAL",
+          "confidence": 0.7313,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0672,
+            "NEUTRAL": 0.7313,
+            "POSITIVE": 0.2015
+          }
+        },
+        {
+          "text": "Oh great, another broken charger right out of the box, just what I needed!",
+          "category": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.6468,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.1403,
+            "NEUTRAL": 0.213,
+            "POSITIVE": 0.6468
+          }
+        },
+        {
+          "text": "Delivery was delayed by five days and the box was crushed.",
+          "category": "delivery_complaint",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8587,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8587,
+            "NEUTRAL": 0.0772,
+            "POSITIVE": 0.0641
+          }
+        },
+        {
+          "text": "Compared to the older model, this one is slightly faster.",
+          "category": "comparison_mild_positive_or_neutral",
+          "expected": "POSITIVE/NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.725,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.1101,
+            "NEUTRAL": 0.165,
+            "POSITIVE": 0.725
+          }
+        },
+        {
+          "text": "Not worth the money at all, total waste.",
+          "category": "negation_strong_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.877,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.877,
+            "NEUTRAL": 0.0692,
+            "POSITIVE": 0.0538
+          }
+        }
+      ]
+    },
+    "p2_roberta_base": {
+      "model_dir": "models\\phase2_experiments\\p2_roberta_base",
+      "model_size_mb": 478.95,
+      "batch_latency_ms_per_sample": 2.51,
+      "fitted_temperature": 1.3242,
+      "val_metrics": {
+        "n": 2121,
+        "accuracy": 0.7718,
+        "macro_precision": 0.7537,
+        "macro_recall": 0.7528,
+        "macro_f1": 0.7521,
+        "weighted_f1": 0.768,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.809,
+            "recall": 0.7932,
+            "f1-score": 0.8011,
+            "support": 769.0
+          },
+          "NEUTRAL": {
+            "precision": 0.6262,
+            "recall": 0.5634,
+            "f1-score": 0.5931,
+            "support": 568.0
+          },
+          "POSITIVE": {
+            "precision": 0.8259,
+            "recall": 0.9018,
+            "f1-score": 0.8622,
+            "support": 784.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            610,
+            134,
+            25
+          ],
+          [
+            124,
+            320,
+            124
+          ],
+          [
+            20,
+            57,
+            707
+          ]
+        ],
+        "ece": 0.034,
+        "brier": 0.328,
+        "nll": 0.5732
+      },
+      "val_calibration": {
+        "before": {
+          "ece": 0.0795,
+          "brier": 0.3396,
+          "nll": 0.5985
+        },
+        "after": {
+          "ece": 0.034,
+          "brier": 0.328,
+          "nll": 0.5732
+        }
+      },
+      "test_combined_raw_calibration": {
+        "ece": 0.064,
+        "brier": 0.3171,
+        "nll": 0.5517
+      },
+      "test_combined": {
+        "n": 3232,
+        "accuracy": 0.7812,
+        "macro_precision": 0.7488,
+        "macro_recall": 0.7489,
+        "macro_f1": 0.7484,
+        "weighted_f1": 0.78,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8356,
+            "recall": 0.7909,
+            "f1-score": 0.8126,
+            "support": 1253.0
+          },
+          "NEUTRAL": {
+            "precision": 0.5556,
+            "recall": 0.5479,
+            "f1-score": 0.5517,
+            "support": 730.0
+          },
+          "POSITIVE": {
+            "precision": 0.8552,
+            "recall": 0.9079,
+            "f1-score": 0.8808,
+            "support": 1249.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            991,
+            218,
+            44
+          ],
+          [
+            182,
+            400,
+            148
+          ],
+          [
+            13,
+            102,
+            1134
+          ]
+        ],
+        "ece": 0.0362,
+        "brier": 0.3079,
+        "nll": 0.5404
+      },
+      "test_combined_confidence_buckets": [
+        {
+          "range": "[0.00, 0.50)",
+          "count": 148,
+          "accuracy": 0.4257
+        },
+        {
+          "range": "[0.50, 0.60)",
+          "count": 329,
+          "accuracy": 0.4924
+        },
+        {
+          "range": "[0.60, 0.75)",
+          "count": 618,
+          "accuracy": 0.6408
+        },
+        {
+          "range": "[0.75, 0.90)",
+          "count": 1360,
+          "accuracy": 0.8441
+        },
+        {
+          "range": "[0.90, 1.00)",
+          "count": 777,
+          "accuracy": 0.973
+        }
+      ],
+      "test_amazon": {
+        "n": 1022,
+        "accuracy": 0.8063,
+        "macro_precision": 0.809,
+        "macro_recall": 0.8063,
+        "macro_f1": 0.8073,
+        "weighted_f1": 0.8072,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8421,
+            "recall": 0.7977,
+            "f1-score": 0.8193,
+            "support": 341.0
+          },
+          "NEUTRAL": {
+            "precision": 0.7091,
+            "recall": 0.7507,
+            "f1-score": 0.7293,
+            "support": 341.0
+          },
+          "POSITIVE": {
+            "precision": 0.8757,
+            "recall": 0.8706,
+            "f1-score": 0.8732,
+            "support": 340.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            272,
+            62,
+            7
+          ],
+          [
+            50,
+            256,
+            35
+          ],
+          [
+            1,
+            43,
+            296
+          ]
+        ],
+        "ece": 0.028,
+        "brier": 0.284,
+        "nll": 0.4988
+      },
+      "test_sst5": {
+        "n": 2210,
+        "accuracy": 0.7697,
+        "macro_precision": 0.6941,
+        "macro_recall": 0.6935,
+        "macro_f1": 0.6929,
+        "weighted_f1": 0.7655,
+        "per_class": {
+          "NEGATIVE": {
+            "precision": 0.8331,
+            "recall": 0.7884,
+            "f1-score": 0.8101,
+            "support": 912.0
+          },
+          "NEUTRAL": {
+            "precision": 0.4011,
+            "recall": 0.3702,
+            "f1-score": 0.385,
+            "support": 389.0
+          },
+          "POSITIVE": {
+            "precision": 0.8482,
+            "recall": 0.9219,
+            "f1-score": 0.8835,
+            "support": 909.0
+          }
+        },
+        "confusion_matrix": [
+          [
+            719,
+            156,
+            37
+          ],
+          [
+            132,
+            144,
+            113
+          ],
+          [
+            12,
+            59,
+            838
+          ]
+        ],
+        "ece": 0.0458,
+        "brier": 0.3189,
+        "nll": 0.5596
+      },
+      "hard_examples": [
+        {
+          "text": "The product is cheap and affordable.",
+          "category": "positive_cheap_reframing",
+          "expected": "POSITIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.4905,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.4905,
+            "NEUTRAL": 0.4596,
+            "POSITIVE": 0.0499
+          }
+        },
+        {
+          "text": "The product is not broken.",
+          "category": "negation_neutral_or_positive",
+          "expected": "NEUTRAL/POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6723,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.2185,
+            "NEUTRAL": 0.6723,
+            "POSITIVE": 0.1092
+          }
+        },
+        {
+          "text": "The product is cheap, but the quality is excellent.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5233,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1353,
+            "NEUTRAL": 0.5233,
+            "POSITIVE": 0.3414
+          }
+        },
+        {
+          "text": "The product is different from what I expected, but I love it.",
+          "category": "contrastive_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8534,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0513,
+            "NEUTRAL": 0.0952,
+            "POSITIVE": 0.8534
+          }
+        },
+        {
+          "text": "The latest update noticeably improved page load speeds, cutting my daily workflow time in half.",
+          "category": "software_praise_factual_tone",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.8715,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0507,
+            "NEUTRAL": 0.0778,
+            "POSITIVE": 0.8715
+          }
+        },
+        {
+          "text": "The product arrived yesterday.",
+          "category": "pure_factual_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6197,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.2665,
+            "NEUTRAL": 0.6197,
+            "POSITIVE": 0.1138
+          }
+        },
+        {
+          "text": "I expected better quality, but it works fine.",
+          "category": "mixed_lukewarm_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.7874,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0433,
+            "NEUTRAL": 0.7874,
+            "POSITIVE": 0.1692
+          }
+        },
+        {
+          "text": "The product is excellent.",
+          "category": "strong_positive",
+          "expected": "POSITIVE",
+          "predicted": "POSITIVE",
+          "confidence": 0.875,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0416,
+            "NEUTRAL": 0.0833,
+            "POSITIVE": 0.875
+          }
+        },
+        {
+          "text": "The product stopped working after two days.",
+          "category": "strong_negative_defect",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.764,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.764,
+            "NEUTRAL": 0.1995,
+            "POSITIVE": 0.0365
+          }
+        },
+        {
+          "text": "The service was acceptable, nothing special.",
+          "category": "genuine_neutral",
+          "expected": "NEUTRAL",
+          "predicted": "NEUTRAL",
+          "confidence": 0.8378,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.1013,
+            "NEUTRAL": 0.8378,
+            "POSITIVE": 0.0609
+          }
+        },
+        {
+          "text": "The camera quality is surprisingly good, although the battery is disappointing.",
+          "category": "mixed_sentiment",
+          "expected": "NEUTRAL/MIXED",
+          "predicted": "NEUTRAL",
+          "confidence": 0.6024,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.0349,
+            "NEUTRAL": 0.6024,
+            "POSITIVE": 0.3627
+          }
+        },
+        {
+          "text": "Oh great, another broken charger right out of the box, just what I needed!",
+          "category": "sarcasm_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEUTRAL",
+          "confidence": 0.5456,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.363,
+            "NEUTRAL": 0.5456,
+            "POSITIVE": 0.0914
+          }
+        },
+        {
+          "text": "Delivery was delayed by five days and the box was crushed.",
+          "category": "delivery_complaint",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8102,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8102,
+            "NEUTRAL": 0.1539,
+            "POSITIVE": 0.0359
+          }
+        },
+        {
+          "text": "Compared to the older model, this one is slightly faster.",
+          "category": "comparison_mild_positive_or_neutral",
+          "expected": "POSITIVE/NEUTRAL",
+          "predicted": "POSITIVE",
+          "confidence": 0.5386,
+          "is_uncertain": true,
+          "probabilities": {
+            "NEGATIVE": 0.1055,
+            "NEUTRAL": 0.3559,
+            "POSITIVE": 0.5386
+          }
+        },
+        {
+          "text": "Not worth the money at all, total waste.",
+          "category": "negation_strong_negative",
+          "expected": "NEGATIVE",
+          "predicted": "NEGATIVE",
+          "confidence": 0.8924,
+          "is_uncertain": false,
+          "probabilities": {
+            "NEGATIVE": 0.8924,
+            "NEUTRAL": 0.0744,
+            "POSITIVE": 0.0332
+          }
+        }
+      ]
+    }
+  }
+}

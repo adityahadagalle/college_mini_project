@@ -92,8 +92,18 @@ export const apiService = {
     return response.data;
   },
 
-  getBatchDownloadUrl: (jobId: string): string => {
-    return `${API_BASE_URL}/batch/download/${jobId}`;
+  getBatchDownloadUrl: (jobId: string, format: 'csv' | 'json' = 'csv'): string => {
+    const token = localStorage.getItem('access_token');
+    const base = `${API_BASE_URL}/batch/download/${jobId}?format=${format}`;
+    return token ? `${base}&token=${encodeURIComponent(token)}` : base;
+  },
+
+  downloadBatchResults: async (jobId: string, format: 'csv' | 'json' = 'csv'): Promise<Blob> => {
+    const response = await apiClient.get(`/batch/download/${jobId}`, {
+      params: { format },
+      responseType: 'blob',
+    });
+    return response.data;
   },
 
   // History

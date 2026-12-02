@@ -1,0 +1,6 @@
+{
+  "temperature": 1.4522,
+  "uncertainty_threshold": 0.6,
+  "val_ece_before": 0.1068,
+  "val_ece_after": 0.0299
+}
